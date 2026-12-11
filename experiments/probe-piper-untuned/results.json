@@ -1,0 +1,3475 @@
+{
+ "sr": 22050,
+ "noise_scale": 0.5,
+ "noise_w": 0.333,
+ "rows": [
+  {
+   "sid": "stop-p",
+   "ipa": "p",
+   "ids": [
+    1,
+    0,
+    28,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.221,
+   "active": 0.22,
+   "peak": 0.013,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-p",
+   "ipa": "p",
+   "ids": [
+    1,
+    0,
+    28,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.325,
+   "active": 0.325,
+   "peak": 0.019,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-p",
+   "ipa": "p",
+   "ids": [
+    1,
+    0,
+    28,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.58,
+   "active": 0.58,
+   "peak": 0.017,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-b",
+   "ipa": "b",
+   "ids": [
+    1,
+    0,
+    15,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.197,
+   "active": 0.197,
+   "peak": 0.026,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-b",
+   "ipa": "b",
+   "ids": [
+    1,
+    0,
+    15,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.313,
+   "active": 0.313,
+   "peak": 0.007,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Thanks for watching!",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-b",
+   "ipa": "b",
+   "ids": [
+    1,
+    0,
+    15,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.499,
+   "active": 0.499,
+   "peak": 0.015,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-t",
+   "ipa": "t",
+   "ids": [
+    1,
+    0,
+    32,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.279,
+   "active": 0.279,
+   "peak": 0.035,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": "Thank you."
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Thank you."
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-t",
+   "ipa": "t",
+   "ids": [
+    1,
+    0,
+    32,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.372,
+   "active": 0.371,
+   "peak": 0.038,
+   "whisper": {
+    "tiny": "2",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "It's...",
+    "base": "to"
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-t",
+   "ipa": "t",
+   "ids": [
+    1,
+    0,
+    32,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.662,
+   "active": 0.662,
+   "peak": 0.036,
+   "whisper": {
+    "tiny": "Did you?",
+    "base": "Okay."
+   },
+   "whisper_norm": {
+    "tiny": "It's...",
+    "base": "T-t-t-t"
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-d",
+   "ipa": "d",
+   "ids": [
+    1,
+    0,
+    17,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.221,
+   "active": 0.22,
+   "peak": 0.027,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-d",
+   "ipa": "d",
+   "ids": [
+    1,
+    0,
+    17,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.302,
+   "active": 0.302,
+   "peak": 0.044,
+   "whisper": {
+    "tiny": "",
+    "base": "Thank you."
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-d",
+   "ipa": "d",
+   "ids": [
+    1,
+    0,
+    17,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.546,
+   "active": 0.545,
+   "peak": 0.045,
+   "whisper": {
+    "tiny": "Okay.",
+    "base": "Okay."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Thank you."
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-ck",
+   "ipa": "k",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.244,
+   "active": 0.244,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-ck",
+   "ipa": "k",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.36,
+   "active": 0.36,
+   "peak": 0.017,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-ck",
+   "ipa": "k",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.557,
+   "active": 0.557,
+   "peak": 0.015,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-g",
+   "ipa": "ɡ",
+   "ids": [
+    1,
+    0,
+    66,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.267,
+   "active": 0.267,
+   "peak": 0.006,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-g",
+   "ipa": "ɡ",
+   "ids": [
+    1,
+    0,
+    66,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.36,
+   "active": 0.36,
+   "peak": 0.039,
+   "whisper": {
+    "tiny": "That's it.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "That's it.",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-g",
+   "ipa": "ɡ",
+   "ids": [
+    1,
+    0,
+    66,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.627,
+   "active": 0.627,
+   "peak": 0.039,
+   "whisper": {
+    "tiny": "two.",
+    "base": "to"
+   },
+   "whisper_norm": {
+    "tiny": "t",
+    "base": "two"
+   },
+   "note": ""
+  },
+  {
+   "sid": "stop-j",
+   "ipa": "dʒ",
+   "ids": [
+    1,
+    0,
+    17,
+    0,
+    108,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.476,
+   "active": 0.474,
+   "peak": 0.087,
+   "whisper": {
+    "tiny": "Okay.",
+    "base": "Two."
+   },
+   "whisper_norm": {
+    "tiny": "Okay.",
+    "base": "to"
+   },
+   "note": "not one symbol in map; split to d+ʒ"
+  },
+  {
+   "sid": "stop-j",
+   "ipa": "dʒ",
+   "ids": [
+    1,
+    0,
+    17,
+    0,
+    108,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.65,
+   "active": 0.647,
+   "peak": 0.084,
+   "whisper": {
+    "tiny": "two",
+    "base": "to"
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Two"
+   },
+   "note": "not one symbol in map; split to d+ʒ"
+  },
+  {
+   "sid": "stop-j",
+   "ipa": "dʒ",
+   "ids": [
+    1,
+    0,
+    17,
+    0,
+    108,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.138,
+   "active": 1.137,
+   "peak": 0.075,
+   "whisper": {
+    "tiny": "Injube",
+    "base": "into"
+   },
+   "whisper_norm": {
+    "tiny": "In-ch.",
+    "base": "into"
+   },
+   "note": "not one symbol in map; split to d+ʒ"
+  },
+  {
+   "sid": "digraph-ch",
+   "ipa": "tʃ",
+   "ids": [
+    1,
+    0,
+    32,
+    0,
+    96,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.464,
+   "active": 0.458,
+   "peak": 0.122,
+   "whisper": {
+    "tiny": "Ch-",
+    "base": "Choo!"
+   },
+   "whisper_norm": {
+    "tiny": "Chip.",
+    "base": "Choo!"
+   },
+   "note": "not one symbol in map; split to t+ʃ"
+  },
+  {
+   "sid": "digraph-ch",
+   "ipa": "tʃ",
+   "ids": [
+    1,
+    0,
+    32,
+    0,
+    96,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.604,
+   "active": 0.381,
+   "peak": 0.171,
+   "whisper": {
+    "tiny": "Ch-",
+    "base": "Choo!"
+   },
+   "whisper_norm": {
+    "tiny": "chill",
+    "base": "Tch!"
+   },
+   "note": "not one symbol in map; split to t+ʃ"
+  },
+  {
+   "sid": "digraph-ch",
+   "ipa": "tʃ",
+   "ids": [
+    1,
+    0,
+    32,
+    0,
+    96,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.057,
+   "active": 1.055,
+   "peak": 0.118,
+   "whisper": {
+    "tiny": "It's...",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "It's...",
+    "base": "Shit."
+   },
+   "note": "not one symbol in map; split to t+ʃ"
+  },
+  {
+   "sid": "cons-w",
+   "ipa": "w",
+   "ids": [
+    1,
+    0,
+    35,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.221,
+   "active": 0.221,
+   "peak": 0.01,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-w",
+   "ipa": "w",
+   "ids": [
+    1,
+    0,
+    35,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.372,
+   "active": 0.371,
+   "peak": 0.015,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-w",
+   "ipa": "w",
+   "ids": [
+    1,
+    0,
+    35,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.534,
+   "active": 0.534,
+   "peak": 0.055,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-y",
+   "ipa": "j",
+   "ids": [
+    1,
+    0,
+    22,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.267,
+   "active": 0.267,
+   "peak": 0.025,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-y",
+   "ipa": "j",
+   "ids": [
+    1,
+    0,
+    22,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.383,
+   "active": 0.383,
+   "peak": 0.037,
+   "whisper": {
+    "tiny": "Okay.",
+    "base": "Okay."
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Okay."
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-y",
+   "ipa": "j",
+   "ids": [
+    1,
+    0,
+    22,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.557,
+   "active": 0.557,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "extra-qu",
+   "ipa": "kw",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    35,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.36,
+   "active": 0.359,
+   "peak": 0.087,
+   "whisper": {
+    "tiny": "Okay.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": "not one symbol in map; split to k+w"
+  },
+  {
+   "sid": "extra-qu",
+   "ipa": "kw",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    35,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.511,
+   "active": 0.511,
+   "peak": 0.127,
+   "whisper": {
+    "tiny": "Go.",
+    "base": "So"
+   },
+   "whisper_norm": {
+    "tiny": "Good.",
+    "base": "So..."
+   },
+   "note": "not one symbol in map; split to k+w"
+  },
+  {
+   "sid": "extra-qu",
+   "ipa": "kw",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    35,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.906,
+   "active": 0.9,
+   "peak": 0.115,
+   "whisper": {
+    "tiny": "Go.",
+    "base": "Do."
+   },
+   "whisper_norm": {
+    "tiny": "2",
+    "base": "Dove."
+   },
+   "note": "not one symbol in map; split to k+w"
+  },
+  {
+   "sid": "extra-x",
+   "ipa": "ks",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    31,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.58,
+   "active": 0.58,
+   "peak": 0.066,
+   "whisper": {
+    "tiny": "Yes.",
+    "base": "Yes."
+   },
+   "whisper_norm": {
+    "tiny": "This.",
+    "base": "This."
+   },
+   "note": "not one symbol in map; split to k+s"
+  },
+  {
+   "sid": "extra-x",
+   "ipa": "ks",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    31,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.755,
+   "active": 0.743,
+   "peak": 0.086,
+   "whisper": {
+    "tiny": "Yes.",
+    "base": "This..."
+   },
+   "whisper_norm": {
+    "tiny": "S-",
+    "base": "Ss."
+   },
+   "note": "not one symbol in map; split to k+s"
+  },
+  {
+   "sid": "extra-x",
+   "ipa": "ks",
+   "ids": [
+    1,
+    0,
+    23,
+    0,
+    31,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.068,
+   "active": 1.067,
+   "peak": 0.077,
+   "whisper": {
+    "tiny": "Yes.",
+    "base": "This..."
+   },
+   "whisper_norm": {
+    "tiny": "Sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "base": "This..."
+   },
+   "note": "not one symbol in map; split to k+s"
+  },
+  {
+   "sid": "cons-f",
+   "ipa": "f",
+   "ids": [
+    1,
+    0,
+    19,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.197,
+   "active": 0.197,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-f",
+   "ipa": "f",
+   "ids": [
+    1,
+    0,
+    19,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.313,
+   "active": 0.313,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-f",
+   "ipa": "f",
+   "ids": [
+    1,
+    0,
+    19,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.58,
+   "active": 0.58,
+   "peak": 0.012,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-s",
+   "ipa": "s",
+   "ids": [
+    1,
+    0,
+    31,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.255,
+   "active": 0.255,
+   "peak": 0.03,
+   "whisper": {
+    "tiny": "it.",
+    "base": "to"
+   },
+   "whisper_norm": {
+    "tiny": "Thank you.",
+    "base": "to"
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-s",
+   "ipa": "s",
+   "ids": [
+    1,
+    0,
+    31,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.406,
+   "active": 0.406,
+   "peak": 0.031,
+   "whisper": {
+    "tiny": "",
+    "base": "So"
+   },
+   "whisper_norm": {
+    "tiny": "Thanks.",
+    "base": "It's"
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-s",
+   "ipa": "s",
+   "ids": [
+    1,
+    0,
+    31,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.65,
+   "active": 0.65,
+   "peak": 0.035,
+   "whisper": {
+    "tiny": "",
+    "base": "So"
+   },
+   "whisper_norm": {
+    "tiny": "See you.",
+    "base": "Ss."
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-sh",
+   "ipa": "ʃ",
+   "ids": [
+    1,
+    0,
+    96,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.197,
+   "active": 0.197,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-sh",
+   "ipa": "ʃ",
+   "ids": [
+    1,
+    0,
+    96,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.267,
+   "active": 0.267,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-sh",
+   "ipa": "ʃ",
+   "ids": [
+    1,
+    0,
+    96,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.511,
+   "active": 0.511,
+   "peak": 0.022,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "ipa": "θ",
+   "ids": [
+    1,
+    0,
+    126,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.267,
+   "active": 0.267,
+   "peak": 0.01,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "ipa": "θ",
+   "ids": [
+    1,
+    0,
+    126,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.348,
+   "active": 0.348,
+   "peak": 0.008,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "ipa": "θ",
+   "ids": [
+    1,
+    0,
+    126,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.534,
+   "active": 0.534,
+   "peak": 0.01,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-v",
+   "ipa": "v",
+   "ids": [
+    1,
+    0,
+    34,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.221,
+   "active": 0.221,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-v",
+   "ipa": "v",
+   "ids": [
+    1,
+    0,
+    34,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.313,
+   "active": 0.313,
+   "peak": 0.019,
+   "whisper": {
+    "tiny": "",
+    "base": "Thank you."
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-v",
+   "ipa": "v",
+   "ids": [
+    1,
+    0,
+    34,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.546,
+   "active": 0.545,
+   "peak": 0.031,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-z",
+   "ipa": "z",
+   "ids": [
+    1,
+    0,
+    38,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.29,
+   "active": 0.29,
+   "peak": 0.035,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "to"
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-z",
+   "ipa": "z",
+   "ids": [
+    1,
+    0,
+    38,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.372,
+   "active": 0.371,
+   "peak": 0.02,
+   "whisper": {
+    "tiny": "Thanks.",
+    "base": "So"
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Tch."
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-z",
+   "ipa": "z",
+   "ids": [
+    1,
+    0,
+    38,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.627,
+   "active": 0.627,
+   "peak": 0.018,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": "So"
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "ipa": "ð",
+   "ids": [
+    1,
+    0,
+    41,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.221,
+   "active": 0.221,
+   "peak": 0.006,
+   "whisper": {
+    "tiny": ".",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "ipa": "ð",
+   "ids": [
+    1,
+    0,
+    41,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.313,
+   "active": 0.313,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "ipa": "ð",
+   "ids": [
+    1,
+    0,
+    41,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.58,
+   "active": 0.58,
+   "peak": 0.013,
+   "whisper": {
+    "tiny": "",
+    "base": "I'm sorry."
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-zh",
+   "ipa": "ʒ",
+   "ids": [
+    1,
+    0,
+    108,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.221,
+   "active": 0.22,
+   "peak": 0.029,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-zh",
+   "ipa": "ʒ",
+   "ids": [
+    1,
+    0,
+    108,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.325,
+   "active": 0.325,
+   "peak": 0.017,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-zh",
+   "ipa": "ʒ",
+   "ids": [
+    1,
+    0,
+    108,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.511,
+   "active": 0.511,
+   "peak": 0.015,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-h",
+   "ipa": "h",
+   "ids": [
+    1,
+    0,
+    20,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.244,
+   "active": 0.244,
+   "peak": 0.042,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Thank you."
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-h",
+   "ipa": "h",
+   "ids": [
+    1,
+    0,
+    20,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.337,
+   "active": 0.337,
+   "peak": 0.032,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Thank you."
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-h",
+   "ipa": "h",
+   "ids": [
+    1,
+    0,
+    20,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.534,
+   "active": 0.534,
+   "peak": 0.049,
+   "whisper": {
+    "tiny": "",
+    "base": "Two."
+   },
+   "whisper_norm": {
+    "tiny": "It's...",
+    "base": "to"
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-m",
+   "ipa": "m",
+   "ids": [
+    1,
+    0,
+    25,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.302,
+   "active": 0.302,
+   "peak": 0.004,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-m",
+   "ipa": "m",
+   "ids": [
+    1,
+    0,
+    25,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.43,
+   "active": 0.43,
+   "peak": 0.006,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-m",
+   "ipa": "m",
+   "ids": [
+    1,
+    0,
+    25,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.766,
+   "active": 0.766,
+   "peak": 0.006,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": ".",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-n",
+   "ipa": "n",
+   "ids": [
+    1,
+    0,
+    26,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.348,
+   "active": 0.348,
+   "peak": 0.006,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-n",
+   "ipa": "n",
+   "ids": [
+    1,
+    0,
+    26,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.488,
+   "active": 0.488,
+   "peak": 0.013,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-n",
+   "ipa": "n",
+   "ids": [
+    1,
+    0,
+    26,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.731,
+   "active": 0.731,
+   "peak": 0.014,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-ng",
+   "ipa": "ŋ",
+   "ids": [
+    1,
+    0,
+    44,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.29,
+   "active": 0.29,
+   "peak": 0.004,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-ng",
+   "ipa": "ŋ",
+   "ids": [
+    1,
+    0,
+    44,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.406,
+   "active": 0.406,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "digraph-ng",
+   "ipa": "ŋ",
+   "ids": [
+    1,
+    0,
+    44,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.673,
+   "active": 0.673,
+   "peak": 0.027,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Okay.",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-l",
+   "ipa": "l",
+   "ids": [
+    1,
+    0,
+    24,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.267,
+   "active": 0.267,
+   "peak": 0.005,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-l",
+   "ipa": "l",
+   "ids": [
+    1,
+    0,
+    24,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.36,
+   "active": 0.36,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-l",
+   "ipa": "l",
+   "ids": [
+    1,
+    0,
+    24,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.592,
+   "active": 0.592,
+   "peak": 0.026,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-r",
+   "ipa": "ɹ",
+   "ids": [
+    1,
+    0,
+    88,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.244,
+   "active": 0.244,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-r",
+   "ipa": "ɹ",
+   "ids": [
+    1,
+    0,
+    88,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.383,
+   "active": 0.383,
+   "peak": 0.028,
+   "whisper": {
+    "tiny": "That's it.",
+    "base": "The"
+   },
+   "whisper_norm": {
+    "tiny": "That's it.",
+    "base": "The..."
+   },
+   "note": ""
+  },
+  {
+   "sid": "cons-r",
+   "ipa": "ɹ",
+   "ids": [
+    1,
+    0,
+    88,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.604,
+   "active": 0.604,
+   "peak": 0.028,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": ".",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-a",
+   "ipa": "æ",
+   "ids": [
+    1,
+    0,
+    39,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.279,
+   "active": 0.279,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-a",
+   "ipa": "æ",
+   "ids": [
+    1,
+    0,
+    39,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.36,
+   "active": 0.36,
+   "peak": 0.05,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "to"
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-a",
+   "ipa": "æ",
+   "ids": [
+    1,
+    0,
+    39,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.65,
+   "active": 0.65,
+   "peak": 0.065,
+   "whisper": {
+    "tiny": "",
+    "base": "The f***."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Okay."
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-e",
+   "ipa": "e",
+   "ids": [
+    1,
+    0,
+    18,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.232,
+   "active": 0.232,
+   "peak": 0.008,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-e",
+   "ipa": "e",
+   "ids": [
+    1,
+    0,
+    18,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.395,
+   "active": 0.395,
+   "peak": 0.009,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-e",
+   "ipa": "e",
+   "ids": [
+    1,
+    0,
+    18,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.557,
+   "active": 0.557,
+   "peak": 0.014,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Yeah"
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-i",
+   "ipa": "ɪ",
+   "ids": [
+    1,
+    0,
+    74,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.302,
+   "active": 0.302,
+   "peak": 0.01,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-i",
+   "ipa": "ɪ",
+   "ids": [
+    1,
+    0,
+    74,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.418,
+   "active": 0.418,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-i",
+   "ipa": "ɪ",
+   "ids": [
+    1,
+    0,
+    74,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.743,
+   "active": 0.741,
+   "peak": 0.074,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Yes.",
+    "base": "Yes"
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-o",
+   "ipa": "ɒ",
+   "ids": [
+    1,
+    0,
+    52,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.255,
+   "active": 0.255,
+   "peak": 0.019,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": "Thank you."
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-o",
+   "ipa": "ɒ",
+   "ids": [
+    1,
+    0,
+    52,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.372,
+   "active": 0.371,
+   "peak": 0.056,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-o",
+   "ipa": "ɒ",
+   "ids": [
+    1,
+    0,
+    52,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.627,
+   "active": 0.626,
+   "peak": 0.059,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-u",
+   "ipa": "ʌ",
+   "ids": [
+    1,
+    0,
+    102,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.325,
+   "active": 0.325,
+   "peak": 0.038,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-u",
+   "ipa": "ʌ",
+   "ids": [
+    1,
+    0,
+    102,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.488,
+   "active": 0.488,
+   "peak": 0.037,
+   "whisper": {
+    "tiny": "Bye.",
+    "base": "The..."
+   },
+   "whisper_norm": {
+    "tiny": "Bye.",
+    "base": "The f***."
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-u",
+   "ipa": "ʌ",
+   "ids": [
+    1,
+    0,
+    102,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.639,
+   "active": 0.639,
+   "peak": 0.041,
+   "whisper": {
+    "tiny": "Bye.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Bye.",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-oo",
+   "ipa": "ʊ",
+   "ids": [
+    1,
+    0,
+    100,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.302,
+   "active": 0.302,
+   "peak": 0.016,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-oo",
+   "ipa": "ʊ",
+   "ids": [
+    1,
+    0,
+    100,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.418,
+   "active": 0.418,
+   "peak": 0.011,
+   "whisper": {
+    "tiny": "Thank you.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "short-oo",
+   "ipa": "ʊ",
+   "ids": [
+    1,
+    0,
+    100,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.639,
+   "active": 0.639,
+   "peak": 0.041,
+   "whisper": {
+    "tiny": "",
+    "base": "fifth"
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-a",
+   "ipa": "eɪ",
+   "ids": [
+    1,
+    0,
+    164,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.244,
+   "active": 0.244,
+   "peak": 0.023,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-a",
+   "ipa": "eɪ",
+   "ids": [
+    1,
+    0,
+    164,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.395,
+   "active": 0.395,
+   "peak": 0.016,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-a",
+   "ipa": "eɪ",
+   "ids": [
+    1,
+    0,
+    164,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.627,
+   "active": 0.627,
+   "peak": 0.046,
+   "whisper": {
+    "tiny": "",
+    "base": "See?"
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Yeah."
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-e",
+   "ipa": "iː",
+   "ids": [
+    1,
+    0,
+    21,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.395,
+   "active": 0.393,
+   "peak": 0.082,
+   "whisper": {
+    "tiny": "1",
+    "base": "If"
+   },
+   "whisper_norm": {
+    "tiny": "1",
+    "base": "if"
+   },
+   "note": "not one symbol in map; split to i+ː"
+  },
+  {
+   "sid": "long-e",
+   "ipa": "iː",
+   "ids": [
+    1,
+    0,
+    21,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.476,
+   "active": 0.476,
+   "peak": 0.08,
+   "whisper": {
+    "tiny": "",
+    "base": "If..."
+   },
+   "whisper_norm": {
+    "tiny": "1",
+    "base": "If..."
+   },
+   "note": "not one symbol in map; split to i+ː"
+  },
+  {
+   "sid": "long-e",
+   "ipa": "iː",
+   "ids": [
+    1,
+    0,
+    21,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.824,
+   "active": 0.82,
+   "peak": 0.105,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "D"
+   },
+   "note": "not one symbol in map; split to i+ː"
+  },
+  {
+   "sid": "long-i",
+   "ipa": "aɪ",
+   "ids": [
+    1,
+    0,
+    161,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.267,
+   "active": 0.267,
+   "peak": 0.012,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-i",
+   "ipa": "aɪ",
+   "ids": [
+    1,
+    0,
+    161,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.337,
+   "active": 0.337,
+   "peak": 0.099,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-i",
+   "ipa": "aɪ",
+   "ids": [
+    1,
+    0,
+    161,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.639,
+   "active": 0.638,
+   "peak": 0.049,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "long-o",
+   "ipa": "əʊ",
+   "ids": [
+    1,
+    0,
+    59,
+    0,
+    100,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.58,
+   "active": 0.435,
+   "peak": 0.13,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "There."
+   },
+   "whisper_norm": {
+    "tiny": "See ya.",
+    "base": "There."
+   },
+   "note": "not one symbol in map; split to ə+ʊ"
+  },
+  {
+   "sid": "long-o",
+   "ipa": "əʊ",
+   "ids": [
+    1,
+    0,
+    59,
+    0,
+    100,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.871,
+   "active": 0.637,
+   "peak": 0.125,
+   "whisper": {
+    "tiny": "See you.",
+    "base": "there"
+   },
+   "whisper_norm": {
+    "tiny": "See you.",
+    "base": "there"
+   },
+   "note": "not one symbol in map; split to ə+ʊ"
+  },
+  {
+   "sid": "long-o",
+   "ipa": "əʊ",
+   "ids": [
+    1,
+    0,
+    59,
+    0,
+    100,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.405,
+   "active": 1.05,
+   "peak": 0.126,
+   "whisper": {
+    "tiny": "two",
+    "base": "Tear."
+   },
+   "whisper_norm": {
+    "tiny": "two",
+    "base": "Teo."
+   },
+   "note": "not one symbol in map; split to ə+ʊ"
+  },
+  {
+   "sid": "long-oo",
+   "ipa": "uː",
+   "ids": [
+    1,
+    0,
+    33,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.569,
+   "active": 0.421,
+   "peak": 0.101,
+   "whisper": {
+    "tiny": "you",
+    "base": "you"
+   },
+   "whisper_norm": {
+    "tiny": "you.",
+    "base": "You."
+   },
+   "note": "not one symbol in map; split to u+ː"
+  },
+  {
+   "sid": "long-oo",
+   "ipa": "uː",
+   "ids": [
+    1,
+    0,
+    33,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.813,
+   "active": 0.672,
+   "peak": 0.085,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "You."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "You."
+   },
+   "note": "not one symbol in map; split to u+ː"
+  },
+  {
+   "sid": "long-oo",
+   "ipa": "uː",
+   "ids": [
+    1,
+    0,
+    33,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.312,
+   "active": 1.03,
+   "peak": 0.105,
+   "whisper": {
+    "tiny": "you.",
+    "base": "You."
+   },
+   "whisper_norm": {
+    "tiny": "M",
+    "base": "You."
+   },
+   "note": "not one symbol in map; split to u+ː"
+  },
+  {
+   "sid": "aw-au",
+   "ipa": "ɔː",
+   "ids": [
+    1,
+    0,
+    54,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.372,
+   "active": 0.365,
+   "peak": 0.093,
+   "whisper": {
+    "tiny": "Bye.",
+    "base": "Bye."
+   },
+   "whisper_norm": {
+    "tiny": "Bye.",
+    "base": "Buh."
+   },
+   "note": "not one symbol in map; split to ɔ+ː"
+  },
+  {
+   "sid": "aw-au",
+   "ipa": "ɔː",
+   "ids": [
+    1,
+    0,
+    54,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.488,
+   "active": 0.185,
+   "peak": 0.089,
+   "whisper": {
+    "tiny": "Bye.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Haha.",
+    "base": "Ah."
+   },
+   "note": "not one symbol in map; split to ɔ+ː"
+  },
+  {
+   "sid": "aw-au",
+   "ipa": "ɔː",
+   "ids": [
+    1,
+    0,
+    54,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.871,
+   "active": 0.414,
+   "peak": 0.111,
+   "whisper": {
+    "tiny": "Bye.",
+    "base": "So..."
+   },
+   "whisper_norm": {
+    "tiny": "Bye!",
+    "base": "Yeah."
+   },
+   "note": "not one symbol in map; split to ɔ+ː"
+  },
+  {
+   "sid": "oi-oy",
+   "ipa": "ɔɪ",
+   "ids": [
+    1,
+    0,
+    163,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.267,
+   "active": 0.266,
+   "peak": 0.049,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "oi-oy",
+   "ipa": "ɔɪ",
+   "ids": [
+    1,
+    0,
+    163,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.383,
+   "active": 0.382,
+   "peak": 0.067,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "Yes."
+   },
+   "note": ""
+  },
+  {
+   "sid": "oi-oy",
+   "ipa": "ɔɪ",
+   "ids": [
+    1,
+    0,
+    163,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.592,
+   "active": 0.592,
+   "peak": 0.014,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "ow-ou",
+   "ipa": "aʊ",
+   "ids": [
+    1,
+    0,
+    162,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.255,
+   "active": 0.255,
+   "peak": 0.044,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": ""
+   },
+   "note": ""
+  },
+  {
+   "sid": "ow-ou",
+   "ipa": "aʊ",
+   "ids": [
+    1,
+    0,
+    162,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.441,
+   "active": 0.441,
+   "peak": 0.018,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "That's it.",
+    "base": "There."
+   },
+   "note": ""
+  },
+  {
+   "sid": "ow-ou",
+   "ipa": "aʊ",
+   "ids": [
+    1,
+    0,
+    162,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.639,
+   "active": 0.638,
+   "peak": 0.104,
+   "whisper": {
+    "tiny": "",
+    "base": "This."
+   },
+   "whisper_norm": {
+    "tiny": "this.",
+    "base": "This"
+   },
+   "note": ""
+  },
+  {
+   "sid": "r-ar",
+   "ipa": "ɑː",
+   "ids": [
+    1,
+    0,
+    51,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.476,
+   "active": 0.168,
+   "peak": 0.154,
+   "whisper": {
+    "tiny": "ah",
+    "base": "Ah."
+   },
+   "whisper_norm": {
+    "tiny": "ah",
+    "base": "Ah"
+   },
+   "note": "not one symbol in map; split to ɑ+ː"
+  },
+  {
+   "sid": "r-ar",
+   "ipa": "ɑː",
+   "ids": [
+    1,
+    0,
+    51,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.627,
+   "active": 0.436,
+   "peak": 0.147,
+   "whisper": {
+    "tiny": "A",
+    "base": "Ah"
+   },
+   "whisper_norm": {
+    "tiny": "A",
+    "base": "Ah"
+   },
+   "note": "not one symbol in map; split to ɑ+ː"
+  },
+  {
+   "sid": "r-ar",
+   "ipa": "ɑː",
+   "ids": [
+    1,
+    0,
+    51,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.068,
+   "active": 0.62,
+   "peak": 0.139,
+   "whisper": {
+    "tiny": "Ah",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Ah",
+    "base": "Ah."
+   },
+   "note": "not one symbol in map; split to ɑ+ː"
+  },
+  {
+   "sid": "r-or",
+   "ipa": "ɔː",
+   "ids": [
+    1,
+    0,
+    54,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.372,
+   "active": 0.371,
+   "peak": 0.076,
+   "whisper": {
+    "tiny": "Bye.",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Bye.",
+    "base": "Uh."
+   },
+   "note": "not one symbol in map; split to ɔ+ː"
+  },
+  {
+   "sid": "r-or",
+   "ipa": "ɔː",
+   "ids": [
+    1,
+    0,
+    54,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.511,
+   "active": 0.509,
+   "peak": 0.079,
+   "whisper": {
+    "tiny": "",
+    "base": "Yeah."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Eh."
+   },
+   "note": "not one symbol in map; split to ɔ+ː"
+  },
+  {
+   "sid": "r-or",
+   "ipa": "ɔː",
+   "ids": [
+    1,
+    0,
+    54,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.824,
+   "active": 0.795,
+   "peak": 0.126,
+   "whisper": {
+    "tiny": "5",
+    "base": "for"
+   },
+   "whisper_norm": {
+    "tiny": "5",
+    "base": "Where?"
+   },
+   "note": "not one symbol in map; split to ɔ+ː"
+  },
+  {
+   "sid": "r-er",
+   "ipa": "ɜː",
+   "ids": [
+    1,
+    0,
+    62,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.383,
+   "active": 0.375,
+   "peak": 0.079,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Uh."
+   },
+   "note": "not one symbol in map; split to ɜ+ː"
+  },
+  {
+   "sid": "r-er",
+   "ipa": "ɜː",
+   "ids": [
+    1,
+    0,
+    62,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.522,
+   "active": 0.521,
+   "peak": 0.072,
+   "whisper": {
+    "tiny": "",
+    "base": "The..."
+   },
+   "whisper_norm": {
+    "tiny": "that",
+    "base": "The..."
+   },
+   "note": "not one symbol in map; split to ɜ+ː"
+  },
+  {
+   "sid": "r-er",
+   "ipa": "ɜː",
+   "ids": [
+    1,
+    0,
+    62,
+    0,
+    122,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.952,
+   "active": 0.935,
+   "peak": 0.103,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "Yeah."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Yeah."
+   },
+   "note": "not one symbol in map; split to ɜ+ː"
+  },
+  {
+   "sid": "r-ear",
+   "ipa": "ɪə",
+   "ids": [
+    1,
+    0,
+    74,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.488,
+   "active": 0.385,
+   "peak": 0.114,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "Okay."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Okay."
+   },
+   "note": "not one symbol in map; split to ɪ+ə"
+  },
+  {
+   "sid": "r-ear",
+   "ipa": "ɪə",
+   "ids": [
+    1,
+    0,
+    74,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.755,
+   "active": 0.579,
+   "peak": 0.122,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "Yeah."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Yeah."
+   },
+   "note": "not one symbol in map; split to ɪ+ə"
+  },
+  {
+   "sid": "r-ear",
+   "ipa": "ɪə",
+   "ids": [
+    1,
+    0,
+    74,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.196,
+   "active": 0.88,
+   "peak": 0.128,
+   "whisper": {
+    "tiny": "See ya!",
+    "base": "Yeah."
+   },
+   "whisper_norm": {
+    "tiny": "See ya!",
+    "base": "Yeah"
+   },
+   "note": "not one symbol in map; split to ɪ+ə"
+  },
+  {
+   "sid": "r-air",
+   "ipa": "eə",
+   "ids": [
+    1,
+    0,
+    18,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.499,
+   "active": 0.382,
+   "peak": 0.148,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "There."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "There."
+   },
+   "note": "not one symbol in map; split to e+ə"
+  },
+  {
+   "sid": "r-air",
+   "ipa": "eə",
+   "ids": [
+    1,
+    0,
+    18,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.743,
+   "active": 0.521,
+   "peak": 0.153,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "Yeah."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Yeah"
+   },
+   "note": "not one symbol in map; split to e+ə"
+  },
+  {
+   "sid": "r-air",
+   "ipa": "eə",
+   "ids": [
+    1,
+    0,
+    18,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 1.289,
+   "active": 0.893,
+   "peak": 0.14,
+   "whisper": {
+    "tiny": "Cheers.",
+    "base": "Here."
+   },
+   "whisper_norm": {
+    "tiny": "Cheers!",
+    "base": "Yeah"
+   },
+   "note": "not one symbol in map; split to e+ə"
+  },
+  {
+   "sid": "schwa",
+   "ipa": "ə",
+   "ids": [
+    1,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.36,
+   "active": 0.347,
+   "peak": 0.097,
+   "whisper": {
+    "tiny": "that.",
+    "base": "Yeah."
+   },
+   "whisper_norm": {
+    "tiny": "that.",
+    "base": "Yeah."
+   },
+   "note": ""
+  },
+  {
+   "sid": "schwa",
+   "ipa": "ə",
+   "ids": [
+    1,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.499,
+   "active": 0.496,
+   "peak": 0.087,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "",
+    "base": "I'm sorry."
+   },
+   "note": ""
+  },
+  {
+   "sid": "schwa",
+   "ipa": "ə",
+   "ids": [
+    1,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.824,
+   "active": 0.823,
+   "peak": 0.107,
+   "whisper": {
+    "tiny": "",
+    "base": ""
+   },
+   "whisper_norm": {
+    "tiny": "Okay.",
+    "base": "Eh."
+   },
+   "note": ""
+  },
+  {
+   "sid": "r-ure",
+   "ipa": "ʊə",
+   "ids": [
+    1,
+    0,
+    100,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.0,
+   "dur": 0.395,
+   "active": 0.394,
+   "peak": 0.079,
+   "whisper": {
+    "tiny": "See you.",
+    "base": "Definitely."
+   },
+   "whisper_norm": {
+    "tiny": "See you.",
+    "base": ""
+   },
+   "note": "not one symbol in map; split to ʊ+ə"
+  },
+  {
+   "sid": "r-ure",
+   "ipa": "ʊə",
+   "ids": [
+    1,
+    0,
+    100,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 1.5,
+   "dur": 0.488,
+   "active": 0.486,
+   "peak": 0.065,
+   "whisper": {
+    "tiny": "Yeah.",
+    "base": "Okay."
+   },
+   "whisper_norm": {
+    "tiny": "Yeah.",
+    "base": "Yeah."
+   },
+   "note": "not one symbol in map; split to ʊ+ə"
+  },
+  {
+   "sid": "r-ure",
+   "ipa": "ʊə",
+   "ids": [
+    1,
+    0,
+    100,
+    0,
+    59,
+    0,
+    2
+   ],
+   "ls": 2.5,
+   "dur": 0.836,
+   "active": 0.832,
+   "peak": 0.093,
+   "whisper": {
+    "tiny": "Okay",
+    "base": "You"
+   },
+   "whisper_norm": {
+    "tiny": "Okay.",
+    "base": "Okay."
+   },
+   "note": "not one symbol in map; split to ʊ+ə"
+  }
+ ]
+}
