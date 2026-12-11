@@ -1,0 +1,79 @@
+"""Train the acoustic model on mel targets.  python train_ac.py --name r1 --steps 6000 [--stft 0.2 --voc ck/voc_ft.pt]"""
+import argparse, pickle, time, json, numpy as np, torch, torch.nn.functional as F
+from common import *
+from acoustic import Acoustic
+ap = argparse.ArgumentParser()
+ap.add_argument("--name", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--bs", type=int, default=32)
+ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--stretch", type=float, default=0.7); ap.add_argument("--edge_w", type=float, default=3.0)
+ap.add_argument("--stft", type=float, default=0.0); ap.add_argument("--voc", default="ck/voc_ft.pt"); ap.add_argument("--noconv", action="store_true")
+ap.add_argument("--methods", default="", help="comma list of converted methods to keep (default all)"); ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--f0", action="store_true"); ap.add_argument("--D", type=int, default=128); ap.add_argument("--I", type=int, default=256); ap.add_argument("--data", default="data/items.pkl")
+a = ap.parse_args(); dev = "cuda"; torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
+d = pickle.load(open(a.data, "rb")); items, sids, voices, methods = d["items"], d["sids"], d["voices"], d["methods"]
+SID = {s: i for i, s in enumerate(sids)}; VID = {v: i for i, v in enumerate(voices)}; MID = {m: i for i, m in enumerate(methods)}
+mfe = MelFE().to(dev)
+keep = set(a.methods.split(",")) if a.methods else None
+tr = [i for i in items if i["split"] == "train" and (not a.noconv or i["kind"] == "real") and (keep is None or i["kind"] == "real" or i["method"] in keep)]
+for it in tr:
+    y = torch.tensor(pad256(it["wav"]))[None].to(dev)
+    it["mel"] = mfe(y)[0].cpu(); it["wavp"] = pad256(it["wav"])
+    if a.f0:
+        from vocf0 import f0_track
+        it["mel"] = torch.cat([it["mel"], f0_track(it["wavp"], it["mel"].shape[1])], 0)
+MU, SD = -4.5, 2.5
+cnt = {}; [cnt.__setitem__(i["sid"], cnt.get(i["sid"], 0) + 1) for i in tr]
+w = np.array([1 / np.sqrt(cnt[i["sid"]]) for i in tr]); w /= w.sum()
+print("train items", len(tr), "voices", len(voices), flush=True)
+model = Acoustic(len(sids), len(voices), len(methods), a.D, a.I, f0=a.f0).to(dev); print("acoustic params", count(model), flush=True)
+opt = torch.optim.AdamW(model.parameters(), a.lr, betas=(0.9, 0.98), weight_decay=0.01)
+sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 300) * (0.5 * (1 + math.cos(math.pi * s / a.steps)) * 0.98 + 0.02))
+voc = None
+if a.stft > 0:
+    if a.f0:
+        from vocf0 import VocoderF0; voc = VocoderF0().to(dev)
+    else: voc = Vocoder().to(dev)
+    voc.load_state_dict(torch.load(a.voc, map_location=dev)["voc"]); voc.eval(); [p.requires_grad_(False) for p in voc.parameters()]
+
+
+def stretch(mel, f):
+    """hold-stretch: keep the first/last frames (onset, release), resample the middle linearly."""
+    Fn = mel.shape[1]
+    h, t = min(4, Fn // 4), min(6, Fn // 4)
+    nn_ = max(2, int(round(Fn * f))) - h - t
+    mid = mel[:, h:Fn - t]
+    if mid.shape[1] < 2 or nn_ < 2: return mel
+    mid = F.interpolate(mid[None], size=nn_, mode="linear", align_corners=True)[0]
+    return torch.cat([mel[:, :h], mid, mel[:, Fn - t:]], 1)
+
+t0 = time.time()
+for step in range(a.steps):
+    idx = rng.choice(len(tr), a.bs, p=w); mels, sidl, vl, ml, nl, plain = [], [], [], [], [], []
+    for j in idx:
+        it = tr[j]; m = it["mel"]; st = False
+        if rng.random() < a.stretch and m.shape[1] >= 8:
+            m = stretch(m, float(np.exp(rng.uniform(np.log(0.6), np.log(1.7))))); st = True
+        mels.append(m); nl.append(m.shape[1]); sidl.append(SID[it["sid"]]); vl.append(VID[it["voice"]]); ml.append(MID[it["method"]]); plain.append(not st)
+    Fm = max(nl); M = torch.zeros(a.bs, NMEL + (2 if a.f0 else 0), Fm); 
+    for b, m in enumerate(mels): M[b, :, :m.shape[1]] = m
+    M = M.to(dev); nfr = torch.tensor(nl, device=dev)[:, None]
+    pred, valid = model(torch.tensor(sidl, device=dev)[:, None], nfr, torch.tensor(vl, device=dev), torch.tensor(ml, device=dev))
+    tgt = M.clone(); tgt[:, :NMEL] = (M[:, :NMEL] - MU) / SD
+    wt = valid.float().clone()
+    for b, n in enumerate(nl):
+        wt[b, :min(4, n)] *= a.edge_w; wt[b, max(0, n - 4):n] *= a.edge_w
+    loss = (((pred[:, :NMEL] - tgt[:, :NMEL]).abs().mean(1)) * wt).sum() / wt.sum()
+    if a.f0:
+        vt = (tgt[:, NMEL + 1] > 0.5).float()
+        loss = loss + 5 * (((pred[:, NMEL] - tgt[:, NMEL]).abs() * vt * wt).sum() / (vt * wt).sum().clamp(min=1)) + 2 * (((pred[:, NMEL + 1] - tgt[:, NMEL + 1]).abs() * wt).sum() / wt.sum())
+    lst = torch.zeros(())
+    if voc is not None:
+        pm = pred[:, :NMEL] * SD + MU; ls = []
+        for b in range(a.bs):
+            if plain[b]:
+                n = nl[b]; y = fit(voc(pm[b:b + 1, :, :n], torch.stack([pred[b, NMEL] * (pred[b, NMEL + 1] > 0.5), (pred[b, NMEL + 1] > 0.5).float()])[None, :, :n]) if a.f0 else voc(pm[b:b + 1, :, :n]), (n - 1) * HOP); ref = torch.tensor(tr[idx[b]]["wavp"][:(n - 1) * HOP], device=dev)[None]
+                ls.append(mr_stft(y, fit(ref, y.shape[1])))
+        if ls: lst = torch.stack(ls).mean(); loss = loss + a.stft * lst
+    opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
+    if step % 250 == 0: print(f"step {step} l1 {loss.item():.4f} stft {float(lst):.3f} t {time.time()-t0:.0f}s", flush=True)
+torch.save({"model": model.state_dict(), "args": vars(a), "voices": voices, "methods": methods, "sids": sids, "MU": MU, "SD": SD, "D": a.D, "I": a.I, "f0": a.f0}, f"ck/ac_{a.name}.pt")
+print("saved")
