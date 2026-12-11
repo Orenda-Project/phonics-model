@@ -918,6 +918,64 @@ These methods have already failed or are ruled out [03 s1.5, 02 s6]:
 
 ---
 
+## 13. Second model: the listener (added 2026-12-11, Kamal's goal)
+
+Kamal's goal is now two models that work as a pair:
+
+| Model | Job | Status |
+|---|---|---|
+| **Speaker** (sections 6 to 9) | Given a sound id, say the sound correctly | Round 1 training |
+| **Listener** | Hear a child (or anyone) say a sound and answer: which sound was it, and was it correct | Critic v1 exists as a seed (`critic/`), far too weak |
+
+### 13.1 What the listener must do
+
+Input: up to 2 s of audio from a phone or laptop microphone, plus the sound the child was asked to say.
+Output: `correct`, `not sure`, or `try again`, with the sound it heard. It must run on the device
+(browser or low-end Android), under 30 MB (guess), and nothing the child says leaves the device.
+
+Rule carried over from Sound Garden: the listener may confirm a correct sound, but it must not
+mark a child wrong unless it is very sure. "Not sure" is a valid answer. A child wrongly told
+"wrong" is worse than a missed mistake.
+
+### 13.2 What we already know (do not repeat these)
+
+- Sound Garden spike: no existing model judges a child's single sound well. Best 58% top-1 of 43
+  sounds on real child audio. Synthetic TTS sounds did not transfer to children (13%).
+- Round 1 checker there reached 68.6% on test children on the server, but 57.2% on the real browser
+  path. Always score on the shipped path.
+- Critic v1 here: 23 to 41% top-1 on a held-out adult voice with 2 training voices.
+- Whisper and the wav2vec2 phone recogniser are near-blind on bare sounds.
+
+### 13.3 How the two models help each other
+
+1. Every real clip and every voice-converted clip that trains the speaker also trains the listener.
+   Voice conversion into child-like voices gives child-style training audio without recording children.
+   This is untested: section 13.2 says synthetic audio did not transfer, so we measure it, we do not assume it.
+2. The listener is the speaker's machine critic (the gauntlet judge). A better listener makes
+   every training round of the speaker easier to score.
+3. The speaker can generate hard examples for the listener (near-miss sounds such as f for th,
+   "buh" for b, letter names) so it learns the common mistakes.
+
+### 13.4 Data the listener needs
+
+| Data | Have | Note |
+|---|---|---|
+| Correct adult sounds, many voices | 315 real clips + voice conversion | Growing |
+| Common wrong versions (letter names, added "uh", near sounds) | 23 known-wrong clips, plus what the speaker can generate | Needs a list of real child mistakes from the teacher |
+| Real children saying isolated sounds | None of our own. Open child corpora were not found with a usable licence | The real blocker |
+| Test set of real children | None | Without it we cannot claim it works on children |
+
+Children's recordings need a separate consent step owned by Kamal (parent consent, a withdrawal
+path, storage on our machines only). Nothing in this plan records a child before that exists.
+
+### 13.5 Milestones
+
+- **L0** Retrain the critic on all adult data with speaker-held-out tests. Pass: 80% top-1 on a held-out adult voice (guess).
+- **L1** Add voice-converted child-like voices and mistake examples. Test on open child speech where the licence allows evaluation (speechocean762 child speakers). Report accept-correct and accept-wrong rates.
+- **L2** Small model that runs in the browser (distil from the big encoder, ONNX). Score on the shipped path.
+- **L3** Real child test set (needs consent step): about 20 children, 47 sounds, 2 takes, two labellers (guess). This is the only gate that lets us say "works for children".
+- **L4** Wire into Sound Garden as "confirm when heard"; marking a child wrong stays off until L3 passes 90% accept-correct at under 10% accept-wrong (the Sound Garden bar).
+
 ## Changelog: critic round 1
 
 B = research/critic-r1-build.md, F = research/critic-r1-facts.md. Fixed 52 (2 with a partly rejected point), rejected 0 whole findings.

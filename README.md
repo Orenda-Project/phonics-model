@@ -4,6 +4,11 @@ A plan to train a small model of our own that says English phonics sounds the wa
 
 **Status: research and plan only. Nothing is recorded or trained yet, and nobody has listened to any model output.**
 
+## Two models
+
+1. **Speaker:** says each phonics sound correctly (PLAN sections 6 to 9).
+2. **Listener:** hears a child say a sound and says if it was correct (PLAN section 13).
+
 ## Why
 
 No existing TTS we tried gave correct isolated phonics sounds. In three teacher reviews, letter names, lead-ins, added vowels and wrong lengths kept coming back. The best mix of TTS models reached 34 of 46 sounds approved in review 3.

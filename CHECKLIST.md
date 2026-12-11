@@ -49,6 +49,17 @@ Final gate is always Kamal and the teacher listening. Each round: build, machine
 - [ ] G5 Round 1 critic report + listen page for Kamal
 - [ ] G6 Next rounds: fix the biggest gap, retrain, re-judge (log each round below)
 
+## Listener model (Kamal's second goal, added 2026-12-11; PLAN section 13)
+
+Two models: the speaker says the sound, the listener hears a child and says if it was correct.
+
+- [ ] L0 Retrain critic on all adult data, speaker-held-out (critic v2 is being built inside round 1)
+- [ ] L1 Add child-like converted voices + mistake examples; test on open child speech
+- [ ] L2 Small browser model (ONNX), scored on the shipped path
+- [ ] L3 Real child test set (needs K8)
+- [ ] L4 Wire into Sound Garden as "confirm when heard"
+- [ ] K8 (Kamal) Consent route for recording children: parent consent, withdrawal path, who records
+
 ## Next (not started)
 
 - [ ] M1 Record the teacher, ship Plan 0 clips, calibrate gates (needs K4)
