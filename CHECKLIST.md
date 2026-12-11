@@ -45,8 +45,8 @@ Final gate is always Kamal and the teacher listening. Each round: build, machine
 - [x] G1b Voice-conversion review 2026-12-11 (`vcreview/REPORT.md`). Rules: plain Seed-VC for s sh f th h; Seed-VC f0 for v z zh (plain turns v into f); never Chatterbox for s; cut the 0.13 s start click; stops get longer. Converted voices fall into about 3 groups, no collapse. Judge test: small gain, not significant (0.250 to 0.319 top-1). Listen page: `vcreview/sample/index.html`
 - [x] G2 Existing clips manifest 2026-12-11 (`refdata/REPORT.md`): 88 real clips (41 human takes, 47 reference course), 23 known-wrong, 2627 unreviewed model takes. Teacher approval marks NOT found (they lived in browser localStorage)
 - [ ] G3 Critic v1 built 2026-12-11 (`critic/REPORT.md`), smoke test only: 2 speakers, real clips 23-41% top-1, untuned Piper 5-9%. Too weak to judge. RETRAIN on harvest data (command in critic/REPORT.md) before trusting it
-- [ ] G4 Round 1 model: Piper fine-tune on the best single voice; all 47 sounds generated
-- [ ] G5 Round 1 critic report + listen page for Kamal
+- [x] G4 Round 1 trained 2026-12-11 (`round1/REPORT.md`): Piper fine-tune on 244 clips (3.0 min) converted to the Alice voice with Kamal's Seed-VC setup (f0 variant for v z zh th-voiced). Best by judge: run A step 5500. Model 63.5 MB. 18 GB on spark in `round1/`
+- [ ] G5 Judge v2: round 1 34% top-1 / 66% top-3, untuned 2% / 13%, real 43% / 74% (47 clips each, about 7 points error; judge itself only 31% on a held-out voice). Worst: v, th-voiced, short oo, t, d, p, short e, z, long oo, schwa. Stops too long (0.8 s vs 0.4-0.5). Ordinary words no longer work. WAITING: Kamal listens to `round1/listen/index.html`
 - [ ] G6 Next rounds: fix the biggest gap, retrain, re-judge (log each round below)
 
 ## Listener model (Kamal's second goal, added 2026-12-11; PLAN section 13)
@@ -70,4 +70,5 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 ## Log
 
 - 2026-12-11: M0 started. Three builders: spark + Piper, repo + gates, licences.
+- 2026-12-11: Kamal listened to `vcreview/sample`: trial voices (open-corpus references) are worse than his Seed-VC Alice takes. Trial clips not used for training; his setup and clean references are the standard.
 - 2026-12-11: M0.1 to 0.4 and 0.6 done. Left in M0: 0.5 (consent), 0.7 (recording and review pages), 0.3c (listening).

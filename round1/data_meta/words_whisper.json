@@ -1,0 +1,74 @@
+{
+ "untuned/untuned": {
+  "bird": "Bert",
+  "cat": "Cat.",
+  "dog": "Doc",
+  "jam": "Tom",
+  "moon": "Now",
+  "queen": "Queen.",
+  "rain": "Rin",
+  "ship": "ship.",
+  "sun": "Sun",
+  "thin": "Then..."
+ },
+ "A/step250": {
+  "bird": "I'm going to let you know.",
+  "cat": "part.",
+  "dog": "or...",
+  "jam": "Damn!",
+  "moon": "One.",
+  "queen": "Queen.",
+  "rain": "R-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r-r",
+  "ship": "Yeah.",
+  "sun": "Son",
+  "thin": "Bye!"
+ },
+ "A/step2000": {
+  "bird": "Waaahhh!",
+  "cat": "Ah!",
+  "dog": "Oh!",
+  "jam": "Done!",
+  "moon": "Yeah.",
+  "queen": "We knew.",
+  "rain": "Baaaaaargh!",
+  "ship": "Yeah.",
+  "sun": "Son",
+  "thin": "Fan!"
+ },
+ "A/step5500": {
+  "bird": "Oh, yeah.",
+  "cat": "Cut!",
+  "dog": "or",
+  "jam": "Jiiinnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+  "moon": "Oh.",
+  "queen": "To win!",
+  "rain": "Ren!",
+  "ship": "J",
+  "sun": "Sun",
+  "thin": "Done!"
+ },
+ "A/step6000": {
+  "bird": "I",
+  "cat": "God!",
+  "dog": "Oh",
+  "jam": "Done!",
+  "moon": "Oon!",
+  "queen": "and ruin.",
+  "rain": "Praise.",
+  "ship": "Yeah.",
+  "sun": "SAULE!",
+  "thin": "Fan"
+ },
+ "B/step4000": {
+  "bird": "",
+  "cat": "",
+  "dog": "Bye.",
+  "jam": "John",
+  "moon": "BOOP!",
+  "queen": "for you.",
+  "rain": "Oh",
+  "ship": "Junk!",
+  "sun": "sound",
+  "thin": "FEN"
+ }
+}
