@@ -13,13 +13,13 @@ Spark folder: `~/kamal/phonics-model` (`ssh spark`, check load first, no sudo).
 
 ## M0. Set up (in progress, started 2026-12-11)
 
-- [ ] 0.1 Repo layout, `inventory/en.tsv`, `symbols.tsv`
+- [x] 0.1 Repo layout, `inventory/en.tsv` (47 sounds), `symbols.tsv` 2026-12-11, `inventory/check.py` passes
 - [ ] 0.2 Spark: folder, venv, tools, `ENV.md`
 - [ ] 0.3 Piper installed at a pinned commit, base checkpoint downloaded, `phonemes.json`
 - [ ] 0.3b Quick probe: what does untuned Piper say for a single phoneme? (clips on spark, nobody has listened)
-- [ ] 0.4 Licence table filled (PLAN section 11) + 15-minute Kaggle search
+- [x] 0.4 Licences read: `research/05-licences.md` 2026-12-11. Open: LibriTTS-R conflict (do not download), Piper/GPL question (K5), Kaggle needs a manual look, PLAN section 11 not yet updated from 05
 - [ ] 0.5 Human letter clips cut into single takes (waits on consent, item K2)
-- [ ] 0.6 `eval/gates.py` v0 + `eval/GATES-REPORT.md` on Jugnu and night-run takes
+- [x] 0.6 `eval/gates.py` v0 + `eval/GATES-REPORT.md` 2026-12-11. Selftest passes. Catches 17 of 17 known-wrong Jugnu clips but over-rejects (fails 85%+ of every source); peak gate threshold wrong for -18 LUFS clips. Gates 8, 11, 12 wait for accepted takes (M1)
 - [ ] 0.7 Recording page (`tools/record/`) and blind review page (`eval/review/`)
 
 ## Waiting on Kamal

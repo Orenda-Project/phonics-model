@@ -1,0 +1,48 @@
+sid	ipa_uk	ipa_us	class	target_ms	gate_band_s	example	notes
+stop-p	p	p	stop	400-500	0.30-0.55	pig	0.4-0.5 s (summary); "pha", short breathy release, not "puh"
+stop-b	b	b	stop	400-500	0.30-0.55	bat	"bhah"
+stop-t	t	t	stop	400-500	0.30-0.55	tap	short "tu", NOT "two"
+stop-d	d	d	stop	400-500	0.30-0.55	dog	"dha"
+stop-ck	k	k	stop	400-500	0.30-0.55	kit	"khu" (c, k, ck share it)
+stop-g	ɡ	ɡ	stop	400-500	0.30-0.55	gap	"gha"
+stop-j	dʒ	dʒ	stop_like	400-500	0.30-0.55	jam	stop-like; short "ja"
+digraph-ch	tʃ	tʃ	stop_like	400-500	0.30-0.55	chip	stop-like; "chu", no audible h
+cons-w	w	w	stop_like	400-500	0.30-0.55	wet	stop-like (ruling lists it with stops); "wah"
+cons-y	j	j	stop_like	400-500	0.30-0.55	yes	not ruled; guess: like w; ask the teacher
+extra-qu	kw	kw	combo	400-500	0.30-0.55	queen	qu = kw, "khwa"
+extra-x	ks	ks	combo	400-500	0.30-0.55	box	"ks", no "uu"
+cons-f	f	f	continuant	650-800	0.55-0.90	fan	0.65-0.8 s (summary); passed review 1
+cons-s	s	s	continuant	650-800	0.55-0.90	sun	passed review 1
+digraph-sh	ʃ	ʃ	continuant	650-800	0.55-0.90	ship	passed review 1
+digraph-th-quiet	θ	θ	continuant	650-800	0.55-0.90	thin	
+cons-v	v	v	voiced_fricative	650-800	0.55-0.90	van	pure buzz, no vowel after (ruling)
+cons-z	z	z	voiced_fricative	650-800	0.55-0.90	zip	pure buzz, no vowel after (ruling)
+digraph-th-voiced	ð	ð	voiced_fricative	650-800	0.55-0.90	feather	voiced fricative (ext); example word is our pick (no research file mentions it); buzz rule is ext
+digraph-zh	ʒ	ʒ	voiced_fricative	650-800	0.55-0.90	treasure	voiced fricative (ext); Kokoro cannot say it [03 s1.3]
+cons-h	h	h	h	350-600	0.35-0.60	hat	0.35-0.6 s (guess); breath only (ruling)
+cons-m	m	m	continuant	650-800	0.55-0.90	map	
+cons-n	n	n	continuant	650-800	0.55-0.90	net	
+digraph-ng	ŋ	ŋ	continuant	650-800	0.55-0.90	ring	
+cons-l	l	l	continuant	650-800	0.55-0.90	leg	"al" or "ul" (ruling)
+cons-r	ɹ	ɹ	continuant	650-800	0.55-0.90	red	
+short-a	æ	æ	vowel	650-800	0.55-0.90	cat	
+short-e	e	ɛ	vowel	650-800	0.55-0.90	bed	
+short-i	ɪ	ɪ	vowel	650-800	0.55-0.90	pin	
+short-o	ɒ	ɑ	vowel	650-800	0.55-0.90	hot	UK o = /ɒ/ (ruling)
+short-u	ʌ	ʌ	vowel	650-800	0.55-0.90	cup	
+short-oo	ʊ	ʊ	vowel	650-800	0.55-0.90	book	
+long-a	eɪ	eɪ	vowel	650-800	0.55-0.90	rain	vowel (diphthong); ey = long a (ruling)
+long-e	iː	i	vowel	650-800	0.55-0.90	seed	
+long-i	aɪ	aɪ	vowel	650-800	0.55-0.90	kite	vowel (diphthong)
+long-o	əʊ	oʊ	vowel	650-800	0.55-0.90	boat	vowel (diphthong)
+long-oo	uː	u	vowel	650-800	0.55-0.90	moon	
+aw-au	ɔː	ɔ	vowel	650-800	0.55-0.90	saw	
+oi-oy	ɔɪ	ɔɪ	vowel	650-800	0.55-0.90	coin	vowel (diphthong)
+ow-ou	aʊ	aʊ	vowel	650-800	0.55-0.90	cow	vowel (diphthong)
+r-ar	ɑː	ɑɹ	vowel	650-800	0.55-0.90	car	
+r-or	ɔː	ɔɹ	vowel	650-800	0.55-0.90	fork	
+r-er	ɜː	ɝ	vowel	650-800	0.55-0.90	bird	
+r-ear	ɪə	ɪɹ	vowel	650-800	0.55-0.90	ear	vowel (diphthong)
+r-air	eə	ɛɹ	vowel	650-800	0.55-0.90	hair	vowel (diphthong)
+schwa	ə	ə	vowel	650-800	0.55-0.90	sofa	0.65-0.8 s (guess, schwa may need shorter)
+r-ure	ʊə	ʊɹ	vowel	650-800	0.55-0.90	cure	vowel (diphthong); not taught in the course; optional 47th item

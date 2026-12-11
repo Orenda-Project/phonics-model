@@ -3,3 +3,5 @@
 *.onnx
 *.ckpt
 data/raw/
+.venv/
+__pycache__/
