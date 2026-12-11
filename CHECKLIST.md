@@ -58,6 +58,7 @@ Folders on spark: `~/kamal/phonics-model/round2/{data,listener,speaker_tiny,spea
 - [ ] N2 Listener v3 with source-held-out tests; real-only vs real+converted (`round2/listener/RESULTS.md`)
 - [ ] N3 Tiny speaker, own design, under 10 MB (`round2/speaker_tiny/RESULTS.md`)
 - [ ] N4 Small Piper speaker, about 20 MB, with round 1 diagnosis (`round2/speaker_piper/RESULTS.md`)
+- [ ] N1b More voices: 12-16 clean character voices x all approved source clips, via Kamal's own conversion setups, noise and drift filtered (`round2/voices/RESULTS.md`)
 - [ ] N5 Tiny listener: distil N2 into a small on-device model (ONNX)
 - [ ] N6 Cross-test: frozen listener scores both speakers against held-out real clips; harsh critic picks
 - [ ] N7 Upload best speaker + listener to the HF repo with a round note
