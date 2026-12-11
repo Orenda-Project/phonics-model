@@ -16,7 +16,7 @@ ap.add_argument("--mix", default="0.30,0.12,0.10,0.48", help="stage 2: real iso,
 ap.add_argument("--s2-lr-enc", type=float, default=2e-5); ap.add_argument("--s1-strength", type=float, default=1.0); ap.add_argument("--extra", default=os.path.join(R2, "voices", "manifest.jsonl"))
 ap.add_argument("--resume-s1", help="stage-1 checkpoint to continue stage 1 from"); ap.add_argument("--no-eval-s1", action="store_true"); ap.add_argument("--smooth", type=float, default=0.1); ap.add_argument("--conv-weight", type=float, default=0.25)
 a = ap.parse_args()
-OUT = os.path.join(V4, "runs", a.name); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(os.environ.get("RUNS_ROOT", os.path.join(V4, "runs")), a.name); os.makedirs(OUT, exist_ok=True)
 log = open(os.path.join(OUT, "train.log"), "a")
 def P_(*x):
     s = " ".join(str(i) for i in x); print(s, flush=True); log.write(s + "\n"); log.flush()

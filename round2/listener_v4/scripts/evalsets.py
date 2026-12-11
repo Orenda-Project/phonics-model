@@ -31,6 +31,7 @@ def read_meta():
         else: items[r["id"]] = dict(id=r["id"], path=os.path.join(D, r["path"]), y=NEG, kind="neg", role=s["role"], fold=None, lineage=r["lineage"], method=r["neg_type"], voice="", intended=S2I[r["intended_sid"]], flags=0)
     return items, near
 
+VAL_SPK = {"wh_n001", "wh_n002", "wh_w001", "wh_w002", "wh_w003", "wh_w004", "wh_w005", "wh_g001"}   # speakers of the VAL fold
 VAL_FOLD = 3   # real isolated clips of the small website speakers: held out of stage 2, used only for thresholds and model choice
 def stage2_items(extra_manifest=None, conv_weight=0.25, real_weight=1.0, neg_weight=0.6):
     items, near = read_meta(); out = []; cache = {}
@@ -51,6 +52,7 @@ def stage2_items(extra_manifest=None, conv_weight=0.25, real_weight=1.0, neg_wei
             if r.get("split", "train") != "train" or r.get("quality_pass") is False or r.get("qc_pass") is False or r.get("pass") is False: continue
             spk = r.get("src_speaker") or r["src_group"].split(":")[0]
             if spk in T1 or (spk == "rd_t001" and r["sid"] in T2S): continue
+            if spk in VAL_SPK: continue   # v5: converted from a validation-fold speaker = leak into the validation set
             p = r["path"] if os.path.isabs(r["path"]) else os.path.join(base, r["path"])
             try: out.append(dict(wave=load16(p), y=S2I[r["sid"]], weight=conv_weight * 0.5, kind="conv_extra", id=r["id"])); n_extra += 1
             except Exception as e: pass

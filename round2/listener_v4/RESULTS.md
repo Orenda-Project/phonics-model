@@ -87,3 +87,63 @@ All on spark in `~/kamal/phonics-model/round2/listener_v4/` (python from `~/kama
 2. `python -I scripts/train.py --enc xlsr --name X --s1-steps 800 --s2-steps 300 --bs 32 --lr-enc 3e-5` (round 1 recipe); round 3: `--resume-s1 runs/r1_xlsr/stage1.pt --s1-steps 1200`, then `--init stage1.pt --s2-steps 1000 --mix 0.45,0.15,0.10,0.30`. The evaluation (T1, T2, T3, held-out speakers, children, thresholds) runs at the end and writes `runs/X/eval_final.json`.
 3. `python -I scripts/train_tiny.py --teacher runs/X/final.pt --enc xlsr --name tinyX --steps 6000`, `scripts/export_tiny.py`, `scripts/make_export.py`. Tables: `scripts/report.py`. Data counts: `data_stats.json`.
 4. Disk used on spark at the end: see the reply (Common Phone shards and intermediate checkpoints were deleted; `work/` packs 3.3 GB, runs 1.3 GB, export 0.6 GB, hf_home 1.2 GB are kept (6.4 GB total)).
+
+---
+# v5 (started 2026-12-12; work in `v5/`, written as it goes)
+
+## v5.1 Error analysis of T1 (v4 round-3 xlsr; all 51 misses listed in `v5/T1_errors.md`)
+T1 = 102 clips from 3 sites. v4 top-1 by site: **SoundScript (wh_g002) 3 of 25 right (12%), jbdowse phonetician (wh_j001, UK) 15 of 30 (50%), Read Naturally (wh_r001, US) 34 of 47 (72%).**
+- **SoundScript is a label/content mismatch, not a model failure (very likely; not verified by ear).** Its misses are "bee"-like: b, d, p, t, v, g, k all heard as long-e or long-a, l/m/n as r-air, short vowels as the long vowel of the same letter (short-a -> long-a, short-i -> long-i, short-o -> long-o). That is what letter NAMES sound like. The model's "not a clean sound" probability averages 0.28 on these clips against 0.01 on the other sites, and the harvest ASR flagged **25 of 25** clips as "word or name heard" (12 of 30 for jbdowse, 23 of 47 for Read Naturally). The kit's own origin is unknown (harvest report: "may be synthetic"). Same in all 7 encoders of v4/v5: 4 to 20% on this source.
+- **T1 without SoundScript (77 clips): top-1 64%, top-3 90%** (v4 round 3). With it: 51% / 75%. I report both; the source is not removed from T1 elsewhere. v3's 35% also included it.
+- **jbdowse (UK) is a vowel-label mismatch.** Its misses are short-o <-> aw-au, r-ar -> short-o, r-or -> short-o, short-oo -> r-or, schwa -> short-a, r-er -> short-u: the British ɒ / ɔː / ɑː / ɜː / ʌ set mapped onto our ids (our r-ar, r-or have no r in British speech; ɔː is one vowel for both aw-au and r-or). Most of these are in the top 3. Stops without a vowel ("b", "d", "g" alone, 0.3 s) are also missed (b -> voiced th, d -> l, g -> n).
+- **Read Naturally (US)** misses are the hard ones for everybody: aw-au -> r-ar, r-er -> r (cons-r), short-u/short-o -> r-ar, f -> th, th variants, ng -> n, y -> long-e (the same y/long-e as v3), schwa -> short-o.
+- Training data side: Common Phone is British-style MFA labels (ɔː -> aw-au only, ɑː -> r-ar), speechocean762 uses American ARPAbet. So the two stage-1 corpora label the same vowels differently, which is the same mismatch the T1 UK site shows. **Do not read T1 top-1 as a clean accuracy: about a quarter of it is a source that may not be the sounds named, and another third is accent-dependent vowel labelling.**
+
+## v5.3 Does the 15-voice data help? (same stage 1, 800-step stage 2, xlsr; one run per arm)
+`round2/voices/manifest.jsonl`: 2,452 clips, only the 1,589 `train` rows used (863 `test` rows never touched). **Leak found: 748 of the 1,589 were converted from the speakers of my VAL fold (wh_g001, wh_n001/2, wh_w001-5), so the real validation clips of those speakers (VALreal) were effectively seen in other voices. This also contaminated the v4 round-2/3 models' VALreal numbers (59 to 65%) and the thresholds that use them.** Fixed in v5 (`VAL_SPK` in `scripts/evalsets.py`): extras from those speakers are dropped (841 left).
+| arm | extra voices in stage 2 | batch share real / converted / neg / replay | T1 top-1 / top-3 | T1 without SoundScript top-1 / top-3 | VAL real (80 clips) | T2 top-1 (11) | held-out child phones top-1 |
+|---|---|---|---|---|---|---|---|
+| A | none (round-1 converted only) | .45/.15/.10/.30 | 50% / 68% | 62% / 84% | 29% | 45% | 48% |
+| B | all 1,589 (leaky for VAL) | same | 47% / 70% | 60% / 86% | 69% (leak) | 55% | 48% |
+| C | all 1,589, real clips 60% of the batch | .60/.15/.08/.17 | 49% / 69% | 64% / 86% | 69% (leak) | 64% | 45% |
+| D | 841 clean extras | .45/.15/.10/.30 | 46% / 70% | 58% / 86% | 32% | 64% | 48% |
+**Finding: no measurable effect.** T1, T1 without SoundScript, child phones and clean VAL (29 vs 32%) are the same inside the noise (+-10 points); the 40-point jump on VAL in arms B and C is the leak. Real-heavy batches (C) did not beat equal batches. Converted voices still do not add real variation; the gain from v3 to v4 came from the 5,208 real speakers in stage 1.
+
+## v5.2 Verifier trained directly (arm D teacher, 3 seeds)
+
+Model: pooled 2048-d embedding + 48 logits + intended sound id -> p(correct). Hard negatives: near-miss partner (50%), classifier's top wrong sound (20%), random (30%), letter-name and added-vowel clips, silence/noise/babble, clips of other sounds. Thresholds come only from the validation pool (honest). Nobody has listened to anything; all numbers are on machine-made or website test sets.
+
+Accept-correct (AC) at a fixed accept-wrong (AW), thresholds set on validation only (honest):
+
+| | AC T1 @10% | AC T1 @5% | T1 no SoundScript @5% | T3 real AW @5% | child iso AC @5% | child near AW @5% |
+|---|---|---|---|---|---|---|
+| v3 (earlier report) | 61% (AW 13%) | 53% (8%) | n/a | | | |
+| v4 classifier p(intended) | 58% (AW 20%) | 45% (11%) | 58% | 11% | 41% | 3.4% |
+| v5 verifier | 57% (AW 19%) | 51% (14%) | 66% | 14% | 39% | 4.2% |
+
+Tuned on T1+T3 (optimistic): @10 v4 42% vs v5 47%; @5 v4 29% vs v5 40%.
+
+Finding: the trained verifier is clearly better only when thresholds are tuned on the test data; on honest thresholds it is about the same as the classifier (AUC T1 vs T3 0.74 vs 0.76). The measured accept-wrong on T3 stays 14-20% when the target was 5-10%: calibration does not transfer from validation to T3. Letter names and Jugnu-like known-wrong clips still pass (Jugnu 33-42%). The v4 numbers above use the same machinery on the arm D embeddings, so they are not the v4 numbers in v4 sections (those had a VAL leak, see v5.3).
+Caveat: honest AW on T3 above target means a "wrong" verdict is not safe to show a child.
+
+## v5.4 Tiny students with both heads (classifier + verifier), all data, teacher soft outputs
+
+Log-mel CNN (depthwise separable, ops: Conv, Gemm, Relu, ReduceMean/Max, Gather, LogSoftmax, Sigmoid: web-safe), 8,000 steps, KD from the arm D big model plus the big verifier. ONNX size, parity with torch 1e-6, one CPU thread, model only (numpy features add a few ms).
+
+| size | params | ONNX | ms / clip | T1 top1 / top3 | T1 AC@10 honest (no SoundScript) | T1 AC@5 honest | T3 AW @10 | child iso AC @5 (near AW) |
+|---|---|---|---|---|---|---|---|---|
+| 1 MB | 343k | 1.38 MB | 0.7 | 32% / 62% | 57% (71%) | 49% | 15% | 48% (9%) |
+| 3 MB | 752k | 3.01 MB | 1.6 | 40% / 65% | 60% (77%) | 47% | 14% | 49% (8%) |
+| 5 MB | 1.2M | 4.80 MB | 2.3 | 31% / 61% | 54% (68%) | 50% | 12% | 50% (10%) |
+| big (arm D) | about 300M | 633 MB fp16 | | 46% / 71% | 57% (74%) | 51% | 19% | 39% (4%) |
+
+Finding: size from 1 to 5 MB does not buy accuracy; differences are inside the noise (T1 has 102 clips, about +-10 points). All three students match the big model on accept-correct at the measured thresholds because the verifier head is weak everywhere; they are worse on plain top-1 (32-40% vs 46%). Near-sound accept-wrong at 5% is 8-10% for tiny vs 4% for big. Pick the 3 MB one if a size is needed; 1 MB is fine for a first test.
+
+## v5.5 Export
+`export/v5/`: listener_v5_tiny_{1,3,5}mb.onnx (inputs `logmel` [1,1,64,T], `sid` int64; outputs `logprobs` [1,48], `pcorrect`), listener_v4_features.py (numpy), example.py, sids.json, thresholds.json, tiny_info.json. Big-model weights stay on spark (v5/runs/armD_voices_clean/final.pt); `scorer.py` interface unchanged.
+
+## v5 Conclusion
+- Error analysis: 25 of 51 T1 misses come from one source (SoundScript, 3/25 right; letter-name-like clips); UK vowel labels explain jbdowse. T1 without SoundScript: top-1 64%, top-3 90%.
+- Trained verifier is no better than classifier on honest thresholds, better only when tuned on test data. Calibration does not transfer (T3 accept-wrong 14-19% vs target 5-10%).
+- 15-voice data: no measurable effect after the VAL leak fix. The earlier v4 VALreal numbers and thresholds were inflated by that leak.
+- What blocks telling a child "wrong": letter names and Jugnu-like clips still pass 30-40%; no test on real young children through the app mic; SoundScript and UK label mismatches; near-pair separation weak; thresholds not calibrated across sources. Nobody has listened to anything.

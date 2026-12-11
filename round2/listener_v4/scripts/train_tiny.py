@@ -14,7 +14,7 @@ ap.add_argument("--steps", type=int, default=8000); ap.add_argument("--bs", type
 ap.add_argument("--mix", default="0.12,0.06,0.04,0.78", help="real iso, converted iso, negatives, cut phones"); ap.add_argument("--T", type=float, default=2.0); ap.add_argument("--alpha", type=float, default=0.7)
 ap.add_argument("--extra", default=os.path.join(R2, "voices", "manifest.jsonl")); ap.add_argument("--hard-only", action="store_true")
 a = ap.parse_args()
-OUT = os.path.join(V4, "runs", a.name); os.makedirs(OUT, exist_ok=True); log = open(os.path.join(OUT, "train.log"), "a")
+OUT = os.path.join(os.environ.get("RUNS_ROOT", os.path.join(V4, "runs")), a.name); os.makedirs(OUT, exist_ok=True); log = open(os.path.join(OUT, "train.log"), "a")
 def P_(*x):
     s = " ".join(str(i) for i in x); print(s, flush=True); log.write(s + "\n"); log.flush()
 P_("args", vars(a)); torch.manual_seed(0)

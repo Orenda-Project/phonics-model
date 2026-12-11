@@ -23,7 +23,7 @@ class Listener(nn.Module):
         L = self.enc.config.num_hidden_layers + 1; D = self.enc.config.hidden_size
         self.lw = nn.Parameter(torch.zeros(L)); self.att = nn.Linear(D, 1)
         self.head = nn.Sequential(nn.LayerNorm(2 * D), nn.Dropout(0.2), nn.Linear(2 * D, 512), nn.GELU(), nn.Dropout(0.2), nn.Linear(512, n_out))
-    def forward(self, x, lo=None, hi=None):
+    def forward(self, x, lo=None, hi=None, return_feat=False):
         """x [B, W] normalised and placed in a fixed window; lo/hi = content sample range (None = all). returns logits [B, 48]."""
         out = self.enc(x, output_hidden_states=True)
         H = torch.stack(out.hidden_states, 0).float()                # [L, B, F, D]
@@ -36,4 +36,5 @@ class Listener(nn.Module):
         mean = (h * mf).sum(1) / mf.sum(1)
         a = self.att(h).squeeze(-1).masked_fill(~m, -1e4); a = F.softmax(a, 1)[..., None]
         att = (h * a).sum(1)
-        return self.head(torch.cat([mean, att], -1))
+        f = torch.cat([mean, att], -1)
+        return (self.head(f), f) if return_feat else self.head(f)
