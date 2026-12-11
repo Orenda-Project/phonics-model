@@ -49,6 +49,22 @@ Final gate is always Kamal and the teacher listening. Each round: build, machine
 - [ ] G5 Judge v2: round 1 34% top-1 / 66% top-3, untuned 2% / 13%, real 43% / 74% (47 clips each, about 7 points error; judge itself only 31% on a held-out voice). Worst: v, th-voiced, short oo, t, d, p, short e, z, long oo, schwa. Stops too long (0.8 s vs 0.4-0.5). Ordinary words no longer work. WAITING: Kamal listens to `round1/listen/index.html`
 - [ ] G6 Next rounds: fix the biggest gap, retrain, re-judge (log each round below)
 
+## Overnight run (Kamal 2026-12-11: "do not ask me anything till morning", both models tiny, private HF repo)
+
+Hugging Face: private model repo `oyekamal/phonics-models` (created; research tier, never public).
+Folders on spark: `~/kamal/phonics-model/round2/{data,listener,speaker_tiny,speaker_piper}`.
+
+- [ ] N1 Unified dataset from all Phonics Studio takes (5 voices, 6 methods) + real clips + negatives (`round2/data/STATS.md`)
+- [ ] N2 Listener v3 with source-held-out tests; real-only vs real+converted (`round2/listener/RESULTS.md`)
+- [ ] N3 Tiny speaker, own design, under 10 MB (`round2/speaker_tiny/RESULTS.md`)
+- [ ] N4 Small Piper speaker, about 20 MB, with round 1 diagnosis (`round2/speaker_piper/RESULTS.md`)
+- [ ] N5 Tiny listener: distil N2 into a small on-device model (ONNX)
+- [ ] N6 Cross-test: frozen listener scores both speakers against held-out real clips; harsh critic picks
+- [ ] N7 Upload best speaker + listener to the HF repo with a round note
+- [ ] N8 Morning summary + listening pages for Kamal
+
+Rule: the listener never trains on speaker output; it is frozen when judging. Kamal's ear is the final gate.
+
 ## Listener model (Kamal's second goal, added 2026-12-11; PLAN section 13)
 
 Two models: the speaker says the sound, the listener hears a child and says if it was correct.
