@@ -1,0 +1,55 @@
+list	source	speaker	accent	clips	sounds	mean_s	min_s	max_s	total_s
+main	human_ak2	spk_t001	unknown	41	23	0.548	0.295	0.938	22.5
+main	readingcraft	spk_r001	unknown	47	46	0.523	0.262	0.793	24.6
+known_wrong	jugnu	spk_j001	unknown	23	23	0.977	0.44	2.24	22.5
+unreviewed_synth	night_synth	(many)	uk	1297	46	0.516	0.1	11.68	668.7
+unreviewed_synth	night_synth	(many)	us	1330	46	0.549	0.127	7.319	730.6
+
+sid	human_takes	readingcraft	jugnu	unreviewed_uk	unreviewed_us
+stop-p	2	1	1	34	30
+stop-b	1	1	1	28	30
+stop-t	2	1	1	34	30
+stop-d	2	1	1	28	30
+stop-ck	3	1	1	28	30
+stop-g	2	1	1	28	30
+stop-j	0	1	1	34	30
+digraph-ch	0	1	0	34	30
+cons-w	1	1	1	28	30
+cons-y	2	1	1	28	30
+extra-qu	1	1	1	28	30
+extra-x	2	1	1	33	30
+cons-f	2	1	1	24	27
+cons-s	2	1	1	23	26
+digraph-sh	0	1	0	22	28
+digraph-th-quiet	0	1	0	24	25
+cons-v	2	1	0	32	30
+cons-z	0	1	0	34	30
+digraph-th-voiced	0	1	0	23	24
+digraph-zh	0	1	0	26	27
+cons-h	2	1	1	30	27
+cons-m	2	1	1	23	28
+cons-n	2	1	1	25	27
+digraph-ng	0	1	0	25	25
+cons-l	1	1	1	31	26
+cons-r	2	1	1	34	28
+short-a	1	1	1	34	30
+short-e	1	1	1	28	30
+short-i	2	1	1	25	30
+short-o	2	1	1	28	30
+short-u	2	1	1	28	30
+short-oo	0	1	0	34	30
+long-a	0	1	0	27	30
+long-e	0	1	0	26	30
+long-i	0	1	0	24	25
+long-o	0	1	0	24	28
+long-oo	0	2	0	26	29
+aw-au	0	0	0	28	30
+oi-oy	0	1	0	28	30
+ow-ou	0	1	0	28	30
+r-ar	0	1	0	28	30
+r-or	0	1	0	28	30
+r-er	0	1	0	28	30
+r-ear	0	1	0	28	30
+r-air	0	1	0	28	30
+schwa	0	1	0	28	30
+r-ure	0	1	0	0	0

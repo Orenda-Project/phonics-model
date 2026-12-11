@@ -41,8 +41,8 @@ classifier trained on real clips must recognise the model's sounds as often as h
 Final gate is always Kamal and the teacher listening. Each round: build, machine critic, listen page.
 
 - [ ] G1 Harvest pipeline + pilot on spark (`harvest/`, `sources.csv`), then scale if yield is good
-- [ ] G2 Existing clips (human, reference course, earlier model takes) into one research-tier manifest
-- [ ] G3 Sound-ID classifier (the machine critic) with held-out accuracy reported
+- [x] G2 Existing clips manifest 2026-12-11 (`refdata/REPORT.md`): 88 real clips (41 human takes, 47 reference course), 23 known-wrong, 2627 unreviewed model takes. Teacher approval marks NOT found (they lived in browser localStorage)
+- [ ] G3 Critic v1 built 2026-12-11 (`critic/REPORT.md`), smoke test only: 2 speakers, real clips 23-41% top-1, untuned Piper 5-9%. Too weak to judge. RETRAIN on harvest data (command in critic/REPORT.md) before trusting it
 - [ ] G4 Round 1 model: Piper fine-tune on the best single voice; all 47 sounds generated
 - [ ] G5 Round 1 critic report + listen page for Kamal
 - [ ] G6 Next rounds: fix the biggest gap, retrain, re-judge (log each round below)

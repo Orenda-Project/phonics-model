@@ -1,0 +1,40 @@
+{
+ "jugnu": {
+  "p_intended": {
+   "auc_real_vs_set": 0.647,
+   "ci95": [
+    0.506,
+    0.787
+   ]
+  },
+  "neg_cos_dist": {
+   "auc_real_vs_set": 0.607,
+   "ci95": [
+    0.469,
+    0.742
+   ]
+  },
+  "sounds_real_better": 12,
+  "sounds_set_better": 10,
+  "sign_test_p_one_sided": 0.4159
+ },
+ "piper_untuned": {
+  "p_intended": {
+   "auc_real_vs_set": 0.698,
+   "ci95": [
+    0.508,
+    0.857
+   ]
+  },
+  "neg_cos_dist": {
+   "auc_real_vs_set": 0.607,
+   "ci95": [
+    0.417,
+    0.769
+   ]
+  },
+  "sounds_real_better": 15,
+  "sounds_set_better": 7,
+  "sign_test_p_one_sided": 0.0669
+ }
+}

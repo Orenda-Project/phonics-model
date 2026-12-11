@@ -1,0 +1,938 @@
+{
+ "selected": {
+  "encoder": "wavlm",
+  "layer": 10,
+  "gates": 1,
+  "clf": "mlp"
+ },
+ "grid": [
+  {
+   "encoder": "wavlm",
+   "layer": 4,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.21875,
+   "top3": 0.46875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.6086956521739131,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.1951219512195122,
+     "top3": 0.3902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 4,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.15625,
+   "top3": 0.34375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.30434782608695654,
+     "top3": 0.391304347826087,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.07317073170731707,
+     "top3": 0.3170731707317073,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 4,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.21875,
+   "top3": 0.484375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.6086956521739131,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.1951219512195122,
+     "top3": 0.4146341463414634,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 4,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.171875,
+   "top3": 0.4375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.21739130434782608,
+     "top3": 0.5217391304347826,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.14634146341463414,
+     "top3": 0.3902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 6,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.234375,
+   "top3": 0.4375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.34782608695652173,
+     "top3": 0.5217391304347826,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.3902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 6,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.234375,
+   "top3": 0.40625,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.30434782608695654,
+     "top3": 0.4782608695652174,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.1951219512195122,
+     "top3": 0.36585365853658536,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 6,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.28125,
+   "top3": 0.46875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.5652173913043478,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.21951219512195122,
+     "top3": 0.4146341463414634,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 6,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.25,
+   "top3": 0.453125,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.21739130434782608,
+     "top3": 0.5217391304347826,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.2682926829268293,
+     "top3": 0.4146341463414634,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 8,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.296875,
+   "top3": 0.484375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.43478260869565216,
+     "top3": 0.5652173913043478,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.21951219512195122,
+     "top3": 0.43902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 8,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.234375,
+   "top3": 0.4375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.34782608695652173,
+     "top3": 0.4782608695652174,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.4146341463414634,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 8,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.3125,
+   "top3": 0.5,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.43478260869565216,
+     "top3": 0.5652173913043478,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.24390243902439024,
+     "top3": 0.4634146341463415,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 8,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.265625,
+   "top3": 0.46875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.6521739130434783,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.1951219512195122,
+     "top3": 0.36585365853658536,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 10,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.25,
+   "top3": 0.5625,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.6521739130434783,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.5121951219512195,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 10,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.234375,
+   "top3": 0.5625,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.6521739130434783,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.21951219512195122,
+     "top3": 0.5121951219512195,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 10,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.25,
+   "top3": 0.5625,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.6521739130434783,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.5121951219512195,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wavlm",
+   "layer": 10,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.3125,
+   "top3": 0.546875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.43478260869565216,
+     "top3": 0.6521739130434783,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.24390243902439024,
+     "top3": 0.4878048780487805,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 4,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.203125,
+   "top3": 0.46875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.6086956521739131,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.0975609756097561,
+     "top3": 0.3902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 4,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.203125,
+   "top3": 0.34375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.4782608695652174,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.0975609756097561,
+     "top3": 0.2682926829268293,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 4,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.21875,
+   "top3": 0.453125,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.43478260869565216,
+     "top3": 0.5652173913043478,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.0975609756097561,
+     "top3": 0.3902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 4,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.21875,
+   "top3": 0.375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.34782608695652173,
+     "top3": 0.5652173913043478,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.14634146341463414,
+     "top3": 0.2682926829268293,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 6,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.234375,
+   "top3": 0.359375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.30434782608695654,
+     "top3": 0.391304347826087,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.1951219512195122,
+     "top3": 0.34146341463414637,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 6,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.125,
+   "top3": 0.296875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.13043478260869565,
+     "top3": 0.43478260869565216,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.12195121951219512,
+     "top3": 0.21951219512195122,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 6,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.25,
+   "top3": 0.40625,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.391304347826087,
+     "top3": 0.43478260869565216,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.3902439024390244,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 6,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.1875,
+   "top3": 0.296875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.30434782608695654,
+     "top3": 0.43478260869565216,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.12195121951219512,
+     "top3": 0.21951219512195122,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 8,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.1875,
+   "top3": 0.34375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.43478260869565216,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.14634146341463414,
+     "top3": 0.2926829268292683,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 8,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.140625,
+   "top3": 0.265625,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.17391304347826086,
+     "top3": 0.391304347826087,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.12195121951219512,
+     "top3": 0.1951219512195122,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 8,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.1875,
+   "top3": 0.328125,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.30434782608695654,
+     "top3": 0.43478260869565216,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.12195121951219512,
+     "top3": 0.2682926829268293,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 8,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.140625,
+   "top3": 0.328125,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.13043478260869565,
+     "top3": 0.391304347826087,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.14634146341463414,
+     "top3": 0.2926829268292683,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 10,
+   "gates": 0,
+   "clf": "lr",
+   "top1": 0.21875,
+   "top3": 0.375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.30434782608695654,
+     "top3": 0.391304347826087,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.36585365853658536,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 10,
+   "gates": 0,
+   "clf": "mlp",
+   "top1": 0.15625,
+   "top3": 0.296875,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.34782608695652173,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.0975609756097561,
+     "top3": 0.2682926829268293,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 10,
+   "gates": 1,
+   "clf": "lr",
+   "top1": 0.203125,
+   "top3": 0.359375,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.43478260869565216,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.3170731707317073,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  },
+  {
+   "encoder": "wav2vec2",
+   "layer": 10,
+   "gates": 1,
+   "clf": "mlp",
+   "top1": 0.203125,
+   "top3": 0.328125,
+   "n_test": 64,
+   "per_speaker": {
+    "spk_r001": {
+     "n_test": 23,
+     "n_classes_train": 23,
+     "top1": 0.2608695652173913,
+     "top3": 0.391304347826087,
+     "train_speakers": [
+      "spk_t001"
+     ]
+    },
+    "spk_t001": {
+     "n_test": 41,
+     "n_classes_train": 46,
+     "top1": 0.17073170731707318,
+     "top3": 0.2926829268292683,
+     "train_speakers": [
+      "spk_r001"
+     ]
+    }
+   }
+  }
+ ]
+}
