@@ -529,7 +529,7 @@ Step 4, our script `models/b_piper/make_csv.py` writes the data:
 cd ~/kamal/phonics-model/ext/piper1-gpl && source .venv/bin/activate
 python3 -m piper_tts.train fit \
   --data.voice_name en_GB-phonics-spk01 \
-  --data.data_type phoneme_ids \
+  --data.dataset_type phoneme_ids \
   --data.num_symbols 256 \
   --data.phonemes_path ~/kamal/phonics-model/models/b_piper/phonemes.json \
   --data.csv_path ~/kamal/phonics-model/data/piper/spk01/metadata.csv \
@@ -577,6 +577,12 @@ Risk: VC models were trained on speech. They may smear stops, turn hiss into a w
 - Throughput on spark is unknown [02 s4.5]. E0 measures steps per second. No schedule in this plan depends on a number we have not measured.
 
 ---
+
+> **Corrections from the mechanics test (2026-12-11):** see `experiments/e0-mech/REPORT.md` for all nine.
+> The flag is `--data.dataset_type`. Add `--data.trim_silence false` for isolated clips. The CSV must
+> carry the `^ _ $` ids itself. The run crashes after epoch 1 unless Piper's UTMOS scorer can load; on
+> spark use the `TORCH_HOME` workaround in `experiments/e0-mech/train.sh`. ONNX inputs are `input`,
+> `input_lengths`, `scales` (no `sid`).
 
 ## 7. The cheapest decisive experiment first (E0, about 3 days)
 
