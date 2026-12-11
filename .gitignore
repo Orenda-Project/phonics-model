@@ -7,3 +7,10 @@ data/raw/
 __pycache__/
 experiments/*/listen/
 experiments/*/wav/
+harvest/sample/
+harvest/clips/
+harvest/audio/
+
+# webharvest (research tier, never shipped)
+webharvest/sample/
+webharvest/clips/

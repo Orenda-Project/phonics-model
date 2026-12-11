@@ -1,0 +1,21 @@
+{"src": "ncl", "file": "vowelGD13.mp4", "sid": "short-o", "nseg": 4, "segs": [[0.03, 0.52], [0.68, 0.99], [1.21, 3.17], [3.39, 3.54]], "total_s": 3.55, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ncl", "file": "vowelGD4.mp4", "sid": "short-a", "nseg": 2, "segs": [[0.04, 0.93], [1.16, 3.19]], "total_s": 3.37, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ncl", "file": "vowelGD6.mp4", "sid": "aw-au", "nseg": 3, "segs": [[1.02, 1.23], [1.39, 1.71], [2.4, 3.57]], "total_s": 4.05, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ncl", "file": "vowelGD6.mp4", "sid": "r-or", "nseg": 3, "segs": [[1.02, 1.23], [1.39, 1.71], [2.4, 3.57]], "total_s": 4.05, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ncl", "file": "vowelGDbit.mp4", "sid": "short-i", "nseg": 2, "segs": [[0.03, 0.6], [0.76, 3.64]], "total_s": 3.71, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ncl", "file": "vowelGDhorseshoe.mp4", "reason": "decode failed"}
+{"src": "ncl", "file": "vowelGDschwa.mp4", "sid": "schwa", "nseg": 4, "segs": [[0.03, 0.32], [0.48, 1.19], [1.41, 3.42], [3.58, 3.71]], "total_s": 3.71, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ncl", "file": "vowelGK3.mp4", "sid": "short-e", "nseg": 2, "segs": [[0.43, 0.49], [1.23, 2.31]], "total_s": 2.64, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "wiki", "file": "schwa2__Near-open_central_unrounded_vowel.ogg", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}
+{"src": "wiki", "file": "stop-p__Voiceless_bilabial_plosive.ogg", "sid": "stop-p", "nseg": 2, "segs": [[0.0, 0.86], [1.03, 1.49]], "total_s": 1.52, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "rn", "file": "U-Lute(1).mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}
+{"src": "rn", "file": "WH-Whip.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}
+{"src": "rn", "file": "_u-use.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}
+{"src": "ghls", "file": "c.ogg", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}
+{"src": "ghls", "file": "f.ogg", "sid": "cons-f", "nseg": 2, "segs": [[0.04, 1.35], [1.59, 1.69]], "total_s": 1.86, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ghls", "file": "k.ogg", "sid": "stop-ck", "nseg": 3, "segs": [[0.42, 0.64], [0.9, 0.97], [1.24, 1.28]], "total_s": 1.56, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ghls", "file": "m.ogg", "sid": "cons-m", "nseg": 2, "segs": [[0.15, 0.99], [1.2, 1.36]], "total_s": 1.73, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ghls", "file": "s.ogg", "sid": "cons-s", "nseg": 2, "segs": [[0.31, 0.9], [1.18, 1.38]], "total_s": 1.39, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ghls", "file": "u.ogg", "sid": "short-u", "nseg": 2, "segs": [[0.2, 1.16], [1.58, 1.7]], "total_s": 1.74, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ghls", "file": "w.ogg", "sid": "cons-w", "nseg": 2, "segs": [[0.28, 0.33], [0.52, 0.85]], "total_s": 1.47, "reason": "several unlike segments in a clip meant to be one sound"}
+{"src": "ghss", "file": "c.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}

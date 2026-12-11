@@ -1,0 +1,209 @@
+{
+ "total_clips": 227,
+ "rejected_rows": 21,
+ "speakers": [
+  "spk_g001",
+  "spk_g002",
+  "spk_j001",
+  "spk_n001",
+  "spk_n002",
+  "spk_p001",
+  "spk_r001",
+  "spk_w001",
+  "spk_w002",
+  "spk_w003",
+  "spk_w004",
+  "spk_w005"
+ ],
+ "sounds_covered": [
+  "aw-au",
+  "cons-f",
+  "cons-h",
+  "cons-l",
+  "cons-m",
+  "cons-n",
+  "cons-r",
+  "cons-s",
+  "cons-v",
+  "cons-w",
+  "cons-y",
+  "cons-z",
+  "digraph-ch",
+  "digraph-ng",
+  "digraph-sh",
+  "digraph-th-quiet",
+  "digraph-th-voiced",
+  "digraph-zh",
+  "extra-qu",
+  "extra-x",
+  "long-a",
+  "long-e",
+  "long-i",
+  "long-o",
+  "long-oo",
+  "oi-oy",
+  "ow-ou",
+  "r-air",
+  "r-ar",
+  "r-ear",
+  "r-er",
+  "r-or",
+  "r-ure",
+  "schwa",
+  "short-a",
+  "short-e",
+  "short-i",
+  "short-o",
+  "short-oo",
+  "short-u",
+  "stop-b",
+  "stop-ck",
+  "stop-d",
+  "stop-g",
+  "stop-j",
+  "stop-p",
+  "stop-t"
+ ],
+ "sounds_missing": [],
+ "per_source": {
+  "PolyU ELC Sounds Pronunciation": {
+   "clips": 45,
+   "sounds": 45,
+   "speakers": [
+    "spk_p001"
+   ],
+   "clean_clips(no gate flags)": 4,
+   "flag_rate": 0.91
+  },
+  "Newcastle University IPA Online (audio from vowel videos)": {
+   "clips": 18,
+   "sounds": 13,
+   "speakers": [
+    "spk_n001",
+    "spk_n002"
+   ],
+   "clean_clips(no gate flags)": 2,
+   "flag_rate": 0.89
+  },
+  "jbdowse.com IPA Charts with Audio": {
+   "clips": 30,
+   "sounds": 30,
+   "speakers": [
+    "spk_j001"
+   ],
+   "clean_clips(no gate flags)": 0,
+   "flag_rate": 1.0
+  },
+  "Wikimedia Commons IPA clips": {
+   "clips": 43,
+   "sounds": 35,
+   "speakers": [
+    "spk_w001",
+    "spk_w002",
+    "spk_w003",
+    "spk_w004",
+    "spk_w005"
+   ],
+   "clean_clips(no gate flags)": 2,
+   "flag_rate": 0.95
+  },
+  "Read Naturally Phonics Sounds": {
+   "clips": 47,
+   "sounds": 46,
+   "speakers": [
+    "spk_r001"
+   ],
+   "clean_clips(no gate flags)": 2,
+   "flag_rate": 0.96
+  },
+  "GitHub bblodget/Letter_Sounds": {
+   "clips": 19,
+   "sounds": 19,
+   "speakers": [
+    "spk_g001"
+   ],
+   "clean_clips(no gate flags)": 1,
+   "flag_rate": 0.95
+  },
+  "GitHub Viral169/SoundScript-Alphabet-Sound-Kit": {
+   "clips": 25,
+   "sounds": 25,
+   "speakers": [
+    "spk_g002"
+   ],
+   "clean_clips(no gate flags)": 0,
+   "flag_rate": 1.0
+  }
+ },
+ "open_cc_by_sa_clips": 43,
+ "cc_nc_clips": 18,
+ "reject_reasons": [
+  [
+   [
+    "ncl",
+    "several unlike segments in a clip meant to be one sound"
+   ],
+   7
+  ],
+  [
+   [
+    "ghls",
+    "several unlike segments in a clip meant to be one sound"
+   ],
+   6
+  ],
+  [
+   [
+    "rn",
+    "no sound id mapping (sound not in our 47 ids, or ambiguous)"
+   ],
+   3
+  ],
+  [
+   [
+    "ncl",
+    "decode failed"
+   ],
+   1
+  ],
+  [
+   [
+    "wiki",
+    "no sound id mapping (sound not in our 47 ids, or ambiguous)"
+   ],
+   1
+  ],
+  [
+   [
+    "wiki",
+    "several unlike segments in a clip meant to be one sound"
+   ],
+   1
+  ],
+  [
+   [
+    "ghls",
+    "no sound id mapping (sound not in our 47 ids, or ambiguous)"
+   ],
+   1
+  ],
+  [
+   [
+    "ghss",
+    "no sound id mapping (sound not in our 47 ids, or ambiguous)"
+   ],
+   1
+  ]
+ ],
+ "thin_sounds(<=2 clips total)": [
+  "long-a",
+  "long-i",
+  "long-o",
+  "oi-oy",
+  "ow-ou",
+  "r-ear",
+  "r-air",
+  "r-ure"
+ ],
+ "disk_mb": 1625.4
+}

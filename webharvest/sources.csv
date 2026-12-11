@@ -1,0 +1,24 @@
+site_label,url,what_the_audio_is,licence_or_terms_as_stated,accent,speaker_type,tier,status,why
+wiki,https://commons.wikimedia.org/ (via en.wikipedia.org API),one IPA clip per symbol (consonants + vowels),"CC BY-SA 3.0 (per file; one file public domain)",mixed/unstated,adult recordings by several Wikipedia volunteers (spk_w001..w005),research (openly licensed),kept,
+rn,https://readnaturally.com/phonics-sounds,"sound then example word, one mp3 per phoneme","none stated on page; footer: All rights reserved",US (unstated),adult educator (one voice assumed spk_r001),research,kept,cut with VAD to the sound only
+polyu,https://elc.polyu.edu.hk/sounds/,one mp3 per IPA symbol (44 English phonemes),none stated,British,adult (one voice assumed spk_p001),research,kept,
+ncl,https://teaching.ncl.ac.uk/ipa/,"IPA vowels held in isolation, audio taken from the site's mp4 videos; male and female",CC BY-NC 2.0 UK: may not be used for commercial purposes,British,adult male (spk_n001) and female (spk_n002) phoneticians,research (non-commercial licence),kept,consonants are in a-C-a frames so skipped
+ghls,https://github.com/bblodget/Letter_Sounds,26 ogg letter-sound files,"repo GPL-3.0; sounds folder licence not stated",unknown,unknown (maybe synthetic),research,kept,flagged: origin unknown
+ghss,https://github.com/Viral169/SoundScript-Alphabet-Sound-Kit,26 mp3 letter files,none stated,unknown,unknown (maybe synthetic),research,kept,flagged: origin unknown
+ipachart.com,https://www.ipachart.com/,mirror of Wikimedia clips,"clips credited to Wikipedia volunteers and UCLA archive",mixed,adult,research,skipped,duplicate of Wikimedia clips
+joshstephenson/PhoneticFlashCards,https://github.com/joshstephenson/PhoneticFlashCards,mp3 copies of Wikimedia IPA clips,none stated,mixed,adult,research,skipped,duplicate of Wikimedia clips
+seeingspeech.ac.uk,https://www.seeingspeech.ac.uk/,IPA chart audio,forbids AI training / machine learning,mixed,adult,none,skipped,terms forbid AI training
+kumon.com,https://www.kumon.com/resources/say-it-right-phonics-sounds-practice-for-kids/,phonics chart mp3,unknown,US,unknown,none,skipped,site answers automated clients with 403 (blocked)
+englishclub.com,https://www.englishclub.com/pronunciation/phonemic-chart-ia.htm,interactive phonemic chart,unknown,mixed,unknown,none,skipped,bot challenge (Cloudflare) so no automated access
+teachingenglish.org.uk,https://www.teachingenglish.org.uk/,phonemic chart,(c) British Council,UK,unknown,none,skipped,no audio files offered (Flash/EXE/app only); app extraction not allowed
+macmillan/onestopenglish Underhill chart,https://www.onestopenglish.com/,interactive chart (Flash/app),unknown,UK/US,adult,none,skipped,app or Flash only; no audio files; certificate error on site
+open.edu OpenLearn Teaching with Phonics,https://www.open.edu/openlearncreate/,26 phonics audio files,"all rights reserved (c) The Open University",unknown,unknown,none,skipped,403 to automated clients and rights reserved
+kaggle chaskiandroid/the-chaski-phoneme-project,https://www.kaggle.com/datasets/chaskiandroid/the-chaski-phoneme-project,1900 crowdsourced IPA phoneme recordings,CC BY 4.0,mixed,crowd volunteers (children not excluded),research,skipped,file download needs a Kaggle login
+oxford owl phonics videos,https://home.oxfordowl.co.uk/phonics-videos/,videos (no audio files),(c) Oxford University Press,UK,adult plus child,none,skipped,video only; child voice in videos
+bbc learning english,https://www.bbc.co.uk/learningenglish/,phonemic chart,(c) BBC,UK,adult,none,skipped,no audio file URLs found on current pages
+Ohio State IPA charts,https://ielp.ehe.osu.edu/?p=3854,IPA chart audio,"CC BY-NC (per search snippet; not confirmed on page)",US,adult,research,skipped,audio delivered through scripts; no stable file URLs found
+elc.polyu.edu.hk/CILL,https://elc.polyu.edu.hk/CILL/ipa.aspx,example words via text-to-speech,unknown,UK,synthetic,none,skipped,words and TTS
+archive.org (Ms Judy phonics charts etc.),https://archive.org/,spoken lessons with words,none stated,US,adult teacher,none,skipped,lessons with words; no licence
+zenodo/huggingface searches,https://zenodo.org/ ; https://huggingface.co/,no isolated English phoneme audio sets found,n/a,n/a,n/a,none,skipped,nothing relevant
+freesound.org,https://freesound.org/,no phoneme or phonics packs found by search,n/a,n/a,n/a,none,skipped,API needs a key; web search found nothing
+opengameart A-Z Male Voice,https://opengameart.org/node/12840,letter names A-Z,licence not read,unknown,adult male,none,skipped,letter names (the thing we do not want)
