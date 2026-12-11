@@ -1,0 +1,137 @@
+# Run log (read this first to resume)
+
+If a session dies, a new one reads this file, then `CHECKLIST.md`, then the newest `RESULTS.md` /
+`REPORT.md` in each folder. Nothing important lives only in chat.
+
+## Goal (Kamal, 2026-12-11)
+
+Two tiny models that help a child learn phonics sounds:
+
+1. **Speaker**: given a sound, says the isolated phonics sound correctly (never the letter name).
+2. **Listener**: hears anyone say a sound and verifies it: correct / not sure / wrong. It goes into the app.
+
+English first, other languages later. Both must be small enough to run on a phone or in a browser.
+
+## Where things are
+
+| Thing | Place |
+|---|---|
+| Plan | `PLAN.md` (section 13 = listener) |
+| Task list with ticks | `CHECKLIST.md` |
+| This log | `RUNLOG.md` |
+| GitHub (private) | `Orenda-Project/phonics-model` |
+| Hugging Face (private, research tier) | `oyekamal/phonics-models` (local `hf` CLI is logged in as oyekamal) |
+| Local repo | `~/Documents/free_work/phonics-model` |
+| Spark work folder | `ssh spark`, `~/kamal/phonics-model/` (37+ GB) |
+| Kamal's earlier references | `~/Documents/free_work/sound-garden-refs/` (read-only) |
+| Phonics Studio local build | `http://localhost:8791`, folder `sound-garden-refs/phonics-studio-local/` |
+| Kamal's conversion setups on spark | under `~/kamal/` (`seed-vc-space`, `seedvc-extra`, others; read-only, copy from them) |
+
+Audio and model weights are never in git. They are on spark, and small listening samples are in
+gitignored `*/sample/`, `*/listen/`, `*/export/` folders on the laptop.
+
+## Spark folder map (`~/kamal/phonics-model/`)
+
+| Folder | What |
+|---|---|
+| `.venv-a` | torch, whisper, librosa (general) |
+| `.venv-piper` | Piper training at commit eb3006d |
+| `probe/`, `e0-mech/` | untuned Piper probe; 30-step mechanics test (4.4 GB, `run/` can be deleted) |
+| `refdata/` | 88 real clips (41 human teacher takes, 47 reference course), negatives |
+| `webharvest/` | 227 website clips, 12 speaker labels |
+| `harvest/` | YouTube harvest, 78 clips, noisy labels: NOT used for training |
+| `critic/` | listener v1 (smoke test) |
+| `vcreview/` | conversion review; `trial/` clips rejected by Kamal's ear |
+| `round1/` | Piper medium fine-tune, 18 GB, `critic_v2/` |
+| `round2/data/` | unified dataset manifest + test split (being built) |
+| `round2/listener/` | listener v3 and tiny listener (being built) |
+| `round2/speaker_tiny/` | own tiny speaker (being built) |
+| `round2/speaker_piper/` | small Piper speaker (being built) |
+| `round2/voices/` | 12-16 new converted voices (being built) |
+
+## What Kamal decided (his words carry over to any new session)
+
+- Go on harvesting phonics audio from videos and websites, research tier, internal only.
+- Use the human teacher clips and ReadingCraft clips for training internally.
+- Voice conversion of correct real clips is the main way to make more data. His Seed-VC setup and
+  the Phonics Studio methods (kNN-VC, OpenVoice v2, CosyVoice3 VC, Praat shift) are approved by his ear.
+- Spark is ours for this training and data creation.
+- Overnight 2026-12-11: do not ask questions, keep training both models, use separate agents
+  (Sonnet builders, Opus for plans, Haiku critics), keep token use sensible.
+- Private Hugging Face model repo; both models tiny.
+
+## What Kamal heard (ear verdicts; the teacher has NOT reviewed any of this)
+
+| What | Verdict |
+|---|---|
+| Untuned Piper, one sound alone | "awful" |
+| Website sample, 92 clips | "these are perfect" |
+| His Seed-VC Alice takes and the Phonics Studio converted sets | correct, close to the sources |
+| `vcreview/trial` (fresh install, open-corpus reference voices) | worse than his Seed-VC: not used |
+| Round 1 Piper | not good: some sounds wrong, noise, some do not match the reference |
+
+## Rules that must not be broken
+
+1. The listener never trains on the speaker's output. It is frozen when it judges or guides the speaker.
+2. Tests hold out whole SOURCE clips and voices. Converted clips copy their source's timing, so a
+   voice-only split leaks.
+3. Machine scores are a progress meter. Only a human listen approves a sound. Say "nobody has listened" when true.
+4. Research tier: ReadingCraft-derived and rights-reserved website audio, and any model trained on
+   them, stay internal (spark, private repos). Never public, never shipped. A shippable model is
+   retrained on clean data only.
+5. No real names of people in repo files. No child recordings without a consent step owned by Kamal.
+6. Conversion rules (measured): plain Seed-VC for s sh f th h; Seed-VC f0 for v z zh voiced-th;
+   never Chatterbox for s; cut the 0.13 s start click; trim stops back to source length; use clean
+   12 s studio-quality reference voices and Kamal's own setup.
+7. On spark write only inside `~/kamal/phonics-model/`; never touch other people's processes; no sudo.
+
+## Timeline
+
+### 2026-12-11 day
+- Research (`research/01..05`), `PLAN.md`, critic round 1 (52 fixes), private GitHub repo.
+- M0 setup: inventory (47 sounds), gates v0, licences, spark + Piper, untuned probe, mechanics test passes.
+- Harvests: YouTube weak (78 clips); websites good (227 clips, all 47 sounds).
+- Existing clips manifest (88 real). Teacher approval marks from old reviews are lost (browser storage only).
+- Conversion review: rules in section above.
+- Round 1: Piper medium on 244 Alice-voice clips. Judge: 34% top-1 vs real 43% vs untuned 2%. Kamal's ear: not good.
+- Second goal added: listener model.
+
+### 2026-12-11 night (overnight run, items N1-N8 in CHECKLIST.md)
+Four builders started. Each writes scripts and a results file into the local repo folder named below.
+
+| Job | Checklist | Writes results to | Done when |
+|---|---|---|---|
+| Unified dataset + negatives + listener v3 + tiny listener | N1, N2, N5 | `round2/data/STATS.md`, `round2/listener/RESULTS.md`, `round2/listener/export/` | results files exist |
+| Tiny speaker, own design, under 10 MB | N3 | `round2/speaker_tiny/RESULTS.md`, `export/`, `listen/index.html` | results file exists |
+| Small Piper speaker, about 20 MB, with round 1 diagnosis | N4 | `round2/speaker_piper/RESULTS.md`, `export/`, `listen/index.html` | results file exists |
+| More voices: 12-16 characters x approved clips | N1b | `round2/voices/RESULTS.md`, `listen/index.html` | results file exists |
+
+Still to do after they land (lead does these):
+- N6 Cross-test: frozen listener scores both speakers against held-out real clips; a separate harsh
+  critic (Haiku) reads the numbers and names the biggest gap. Retrain listener with the new voices if
+  it finished before they landed.
+- N7 Upload best speaker + listener ONNX to `oyekamal/phonics-models` (`speaker/`, `listener/`),
+  add a round line to its README (date, size, data, scores, who listened).
+- N8 Morning summary for Kamal with the listening pages.
+- Commit text results with explicit paths (`git commit -- <paths>`), never audio or weights.
+
+## How to resume if everything stops
+
+1. `cd ~/Documents/free_work/phonics-model && git pull && git status` (uncommitted results from builders may be present: read them, commit text only).
+2. For each row of the night table: does its results file exist locally?
+   - Yes: read it, tick the checklist, go on to N6-N8.
+   - No: `ssh spark 'ls -lt ~/kamal/phonics-model/round2/<folder> | head; nvidia-smi'` to see how far it got
+     (logs and checkpoints are there). Start a new builder for that job and tell it to continue from
+     what is in the folder, with the same brief (the briefs are summarised in the table above and the rules section).
+3. Check nothing of ours is stuck on the GPU: `ssh spark nvidia-smi` and look only at processes under `~/kamal/phonics-model`.
+4. Then continue the checklist from the first unticked N item.
+
+## Open items for Kamal (not blocking tonight)
+
+K2 consent of the human-clip speaker for training use; K4 book the teacher (recording + review);
+K5 Piper GPL question; K6 public or not; K8 consent route for real children's recordings (needed
+before the listener may tell a child "wrong"). The teacher has not reviewed any clip or model output.
+
+## Log entries (append below, newest last)
+
+- 2026-12-11 night: RUNLOG created. Four builders running. HF repo created, only a README in it.

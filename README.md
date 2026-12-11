@@ -24,6 +24,10 @@ No existing TTS we tried gave correct isolated phonics sounds. In three teacher 
 7. **Two model routes plus a side route.** Plan A: our own small model where we give the length of each sound. Plan B: a Piper fine-tune on phoneme ids (fastest; code is GPL-3.0). Side route: voice conversion of teacher clips. We think under 30 MB is possible (our judgement, not a source): tiny-voca is 4.5 M params and 21.4 MB at FP32, and our own Plan A design is about 3.6 M params, about 7 MB at FP16.
 8. **Machines can reject a sound but cannot approve one.** Our best machine judge reached 58% top-1 on child phone audio, and Whisper only catches letter names and real words. The real gate is a blind review by the teacher with at least two listeners.
 
+## Resume
+
+Read [RUNLOG.md](RUNLOG.md) first, then [CHECKLIST.md](CHECKLIST.md).
+
 ## Files
 
 - [PLAN.md](PLAN.md): the build plan. Data protocol, model specs, the E0 experiment and its decision rule, evaluation, milestones M0-M10, risks, licences.
