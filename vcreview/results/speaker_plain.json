@@ -1,0 +1,125 @@
+{
+ "mode": "plain",
+ "output_centroid_cosdist": {
+  "out_vc_p225": {
+   "out_vc_p225": 0.0,
+   "out_vc_p232": 0.083,
+   "out_vc_p276": 0.291,
+   "out_vc_p299": 0.212,
+   "out_vc_p334": 0.173,
+   "out_vc_p345": 0.233,
+   "out_alice": 0.252
+  },
+  "out_vc_p232": {
+   "out_vc_p225": 0.083,
+   "out_vc_p232": 0.0,
+   "out_vc_p276": 0.334,
+   "out_vc_p299": 0.246,
+   "out_vc_p334": 0.058,
+   "out_vc_p345": 0.163,
+   "out_alice": 0.268
+  },
+  "out_vc_p276": {
+   "out_vc_p225": 0.291,
+   "out_vc_p232": 0.334,
+   "out_vc_p276": 0.0,
+   "out_vc_p299": 0.045,
+   "out_vc_p334": 0.327,
+   "out_vc_p345": 0.482,
+   "out_alice": 0.123
+  },
+  "out_vc_p299": {
+   "out_vc_p225": 0.212,
+   "out_vc_p232": 0.246,
+   "out_vc_p276": 0.045,
+   "out_vc_p299": 0.0,
+   "out_vc_p334": 0.264,
+   "out_vc_p345": 0.446,
+   "out_alice": 0.116
+  },
+  "out_vc_p334": {
+   "out_vc_p225": 0.173,
+   "out_vc_p232": 0.058,
+   "out_vc_p276": 0.327,
+   "out_vc_p299": 0.264,
+   "out_vc_p334": 0.0,
+   "out_vc_p345": 0.175,
+   "out_alice": 0.29
+  },
+  "out_vc_p345": {
+   "out_vc_p225": 0.233,
+   "out_vc_p232": 0.163,
+   "out_vc_p276": 0.482,
+   "out_vc_p299": 0.446,
+   "out_vc_p334": 0.175,
+   "out_vc_p345": 0.0,
+   "out_alice": 0.339
+  },
+  "out_alice": {
+   "out_vc_p225": 0.252,
+   "out_vc_p232": 0.268,
+   "out_vc_p276": 0.123,
+   "out_vc_p299": 0.116,
+   "out_vc_p334": 0.29,
+   "out_vc_p345": 0.339,
+   "out_alice": 0.0
+  }
+ },
+ "mean_pairwise_dist_6_outputs": 0.235,
+ "mean_pairwise_dist_6_real_targets_(full sentences)": 0.353,
+ "mean_dist_output_to_alice": 0.231,
+ "dist_output_to_its_own_target_real": {
+  "vc_p225": 0.195,
+  "vc_p232": 0.079,
+  "vc_p276": 0.094,
+  "vc_p299": 0.123,
+  "vc_p334": 0.133,
+  "vc_p345": 0.098
+ },
+ "dist_output_to_source_teacher_course": {
+  "vc_p225": [
+   0.18,
+   0.084
+  ],
+  "vc_p232": [
+   0.237,
+   0.093
+  ],
+  "vc_p276": [
+   0.062,
+   0.179
+  ],
+  "vc_p299": [
+   0.079,
+   0.094
+  ],
+  "vc_p334": [
+   0.241,
+   0.139
+  ],
+  "vc_p345": [
+   0.312,
+   0.257
+  ]
+ },
+ "dist_alice_out_to_alice_ref": 0.157,
+ "clip_nearest_real_target_is_own": "253 of 528",
+ "clip_assigned_to_own_voice_leave_one_out": "317 of 528",
+ "median_f0_Hz_outputs": {
+  "vc_p225": 170,
+  "vc_p232": 109,
+  "vc_p276": 227,
+  "vc_p299": 166,
+  "vc_p334": 93,
+  "vc_p345": 87,
+  "alice": 154
+ },
+ "median_f0_Hz_target_ref": {
+  "p225": 177.0,
+  "p276": 229.0,
+  "p299": 171.0,
+  "p232": 115.0,
+  "p334": 103.0,
+  "p345": 94.0
+ }
+}

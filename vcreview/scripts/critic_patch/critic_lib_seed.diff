@@ -1,0 +1,4 @@
+52c52
+<     return make_pipeline(StandardScaler(), MLPClassifier((256,), alpha=1e-2, max_iter=400, random_state=0))
+---
+>     return make_pipeline(StandardScaler(), MLPClassifier((256,), alpha=1e-2, max_iter=400, random_state=int(os.environ.get("CRITIC_SEED", 0))))

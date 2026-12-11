@@ -14,3 +14,11 @@ harvest/audio/
 # webharvest (research tier, never shipped)
 webharvest/sample/
 webharvest/clips/
+
+# voice-conversion review: listening page has reference-course-derived audio (internal only)
+vcreview/sample/
+vcreview/work/
+vcreview/trial/
+vcreview/voices/
+round1/listen/
+round1/listen_src/

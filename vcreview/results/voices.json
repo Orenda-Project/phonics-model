@@ -1,0 +1,140 @@
+{
+ "p225": {
+  "gender": "F",
+  "accent_recalled": "UK (southern England)",
+  "ref_s": 15.0,
+  "sr": 22050,
+  "median_f0": 177.0,
+  "ref_files": [
+   "p225/p225_003.wav",
+   "p225/p225_004.wav",
+   "p225/p225_005.wav"
+  ],
+  "real_eval_files": [
+   "p225/p225_006.wav",
+   "p225/p225_007.wav",
+   "p225/p225_008.wav",
+   "p225/p225_009.wav",
+   "p225/p225_010.wav",
+   "p225/p225_011.wav",
+   "p225/p225_012.wav",
+   "p225/p225_013.wav"
+  ],
+  "licence": "VCTK, CC BY 4.0 (Yamagishi et al., Univ. of Edinburgh)"
+ },
+ "p276": {
+  "gender": "F",
+  "accent_recalled": "UK (Oxford)",
+  "ref_s": 15.0,
+  "sr": 22050,
+  "median_f0": 229.0,
+  "ref_files": [
+   "p276/p276_003.wav",
+   "p276/p276_004.wav",
+   "p276/p276_005.wav"
+  ],
+  "real_eval_files": [
+   "p276/p276_006.wav",
+   "p276/p276_007.wav",
+   "p276/p276_008.wav",
+   "p276/p276_009.wav",
+   "p276/p276_010.wav",
+   "p276/p276_011.wav",
+   "p276/p276_012.wav",
+   "p276/p276_013.wav"
+  ],
+  "licence": "VCTK, CC BY 4.0 (Yamagishi et al., Univ. of Edinburgh)"
+ },
+ "p299": {
+  "gender": "F",
+  "accent_recalled": "US (California)",
+  "ref_s": 15.0,
+  "sr": 22050,
+  "median_f0": 171.0,
+  "ref_files": [
+   "p299/p299_003.wav",
+   "p299/p299_004.wav",
+   "p299/p299_005.wav"
+  ],
+  "real_eval_files": [
+   "p299/p299_006.wav",
+   "p299/p299_007.wav",
+   "p299/p299_008.wav",
+   "p299/p299_009.wav",
+   "p299/p299_010.wav",
+   "p299/p299_011.wav",
+   "p299/p299_012.wav",
+   "p299/p299_013.wav"
+  ],
+  "licence": "VCTK, CC BY 4.0 (Yamagishi et al., Univ. of Edinburgh)"
+ },
+ "p232": {
+  "gender": "M",
+  "accent_recalled": "UK (southern England)",
+  "ref_s": 15.0,
+  "sr": 22050,
+  "median_f0": 115.0,
+  "ref_files": [
+   "p232/p232_003.wav",
+   "p232/p232_004.wav",
+   "p232/p232_005.wav"
+  ],
+  "real_eval_files": [
+   "p232/p232_006.wav",
+   "p232/p232_007.wav",
+   "p232/p232_008.wav",
+   "p232/p232_009.wav",
+   "p232/p232_010.wav",
+   "p232/p232_011.wav",
+   "p232/p232_012.wav",
+   "p232/p232_013.wav"
+  ],
+  "licence": "VCTK, CC BY 4.0 (Yamagishi et al., Univ. of Edinburgh)"
+ },
+ "p334": {
+  "gender": "M",
+  "accent_recalled": "US (Michigan)",
+  "ref_s": 15.0,
+  "sr": 22050,
+  "median_f0": 103.0,
+  "ref_files": [
+   "p334/p334_003.wav",
+   "p334/p334_004.wav",
+   "p334/p334_005.wav"
+  ],
+  "real_eval_files": [
+   "p334/p334_006.wav",
+   "p334/p334_007.wav",
+   "p334/p334_008.wav",
+   "p334/p334_009.wav",
+   "p334/p334_010.wav",
+   "p334/p334_011.wav",
+   "p334/p334_012.wav",
+   "p334/p334_013.wav"
+  ],
+  "licence": "VCTK, CC BY 4.0 (Yamagishi et al., Univ. of Edinburgh)"
+ },
+ "p345": {
+  "gender": "M",
+  "accent_recalled": "US",
+  "ref_s": 15.0,
+  "sr": 22050,
+  "median_f0": 94.0,
+  "ref_files": [
+   "p345/p345_003.wav",
+   "p345/p345_004.wav",
+   "p345/p345_005.wav"
+  ],
+  "real_eval_files": [
+   "p345/p345_006.wav",
+   "p345/p345_007.wav",
+   "p345/p345_008.wav",
+   "p345/p345_009.wav",
+   "p345/p345_010.wav",
+   "p345/p345_011.wav",
+   "p345/p345_012.wav",
+   "p345/p345_013.wav"
+  ],
+  "licence": "VCTK, CC BY 4.0 (Yamagishi et al., Univ. of Edinburgh)"
+ }
+}

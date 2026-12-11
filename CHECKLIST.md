@@ -42,7 +42,7 @@ Final gate is always Kamal and the teacher listening. Each round: build, machine
 
 - [x] G1 Harvests run 2026-12-11. YouTube (`harvest/stats.md`): WEAK, 78 clips, 3 UK speakers, 28 sounds have none, about 28% labels doubtful, YouTube blocked 35 sources. Websites (`webharvest/REPORT.md`): 227 clips, 7 sources, all 47 sounds, unvetted. Nobody has listened to either
 - [x] G1c Kamal listened to the website sample (92 clips) 2026-12-11: "these are perfect". His ear only, the teacher has not checked. Website clips are approved as round 1 training data
-- [ ] G1b Voice-conversion route (Kamal's idea): review of his 204 Alice takes + 6-voice trial (`vcreview/REPORT.md`)
+- [x] G1b Voice-conversion review 2026-12-11 (`vcreview/REPORT.md`). Rules: plain Seed-VC for s sh f th h; Seed-VC f0 for v z zh (plain turns v into f); never Chatterbox for s; cut the 0.13 s start click; stops get longer. Converted voices fall into about 3 groups, no collapse. Judge test: small gain, not significant (0.250 to 0.319 top-1). Listen page: `vcreview/sample/index.html`
 - [x] G2 Existing clips manifest 2026-12-11 (`refdata/REPORT.md`): 88 real clips (41 human takes, 47 reference course), 23 known-wrong, 2627 unreviewed model takes. Teacher approval marks NOT found (they lived in browser localStorage)
 - [ ] G3 Critic v1 built 2026-12-11 (`critic/REPORT.md`), smoke test only: 2 speakers, real clips 23-41% top-1, untuned Piper 5-9%. Too weak to judge. RETRAIN on harvest data (command in critic/REPORT.md) before trusting it
 - [ ] G4 Round 1 model: Piper fine-tune on the best single voice; all 47 sounds generated
