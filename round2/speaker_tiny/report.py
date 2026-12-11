@@ -15,7 +15,7 @@ for tag in tags:
     real = {r["name"]: r for r in rows if r["set"].startswith("real_")}
     print("\nNoise, voiced sounds only (vowels, m n ng l r w y v z th-voiced zh), synthetic minus its own real reference (paired). Positive HNR difference = cleaner than real.\n")
     print("| set | n | HNR dB: model | HNR dB: real ref | paired diff | noise floor dB (10th pct frame re peak): model | real | paired diff |\n|---|---|---|---|---|---|---|---|")
-    for st in ("take", "pair", "take_conv", "pair_conv", "val_alice", "val_emma", "val_wh_p001", "val_rd_t001"):
+    for st in ("take", "pair", "take_conv", "pair_conv", "pair_v", "val_alice", "val_v01", "val_v03", "val_v08", "val_emma", "val_rd_t001"):
         rs = [r for r in rows if r["set"] == st and r.get("ref") in real and r["m"]["hnr"] is not None and real[r["ref"]]["m"]["hnr"] is not None]
         V = [r for r in rs if r["sid"] in set(json.load(open("data/vowel_voiced.json")))] if False else rs
         # voiced filter: reference voiced fraction > 0.7
@@ -39,3 +39,29 @@ for tag in tags:
         print(f"| {s} | {g(t,'p3'):.2f} | {g(rv,'p3'):.2f} | {('%.2f' % g(p,'p3')) if p else ''} | {g(t,'mcd'):.1f} | {('%.1f' % g(p,'mcd')) if p else ''} | {t['m']['dur']:.2f} | {rv['m']['dur']:.2f} | {h(t)} | {h(rv)} | {h(p)} |")
     worst.sort(reverse=True)
     print("\nWorst 10 sounds (real val p minus tiny p, biggest first):", ", ".join(f"{s} ({g:+.2f})" for g, s in worst[:10]))
+
+# ---- round 3 extras: formant movement and fricative spectra next to real clips
+for tag in tags:
+    R = json.load(open(f"out/{tag}/results.json"))["rows"]
+    sets = [s for s in ("real_val", "val_alice", "val_v01", "val_v08", "val_v03") if any(r["set"] == s for r in R)]
+    GL = ["oi-oy", "ow-ou", "long-a", "long-i", "long-o", "r-ear", "r-air", "r-ure", "long-e", "long-oo", "aw-au", "r-ar", "r-or", "r-er"]
+    print(f"\n### {tag}: formant movement, F2(80%) - F2(20%) in Hz and F1 (median over clips; real = T1 website clips). A moving sound should show |dF2| well above 0.\n")
+    print("| sound | " + " | ".join(f"{s} dF1 / dF2" for s in sets) + " |\n|---|" + "---|" * len(sets))
+    for sd in GL:
+        cells = []
+        for s in sets:
+            d1, d2 = [], []
+            for r in R:
+                if r["set"] == s and r["sid"] == sd and r["m"].get("formants"):
+                    f = r["m"]["formants"]
+                    if all(v is not None for v in (f[0][0], f[2][0], f[0][1], f[2][1])): d1.append(f[2][0] - f[0][0]); d2.append(f[2][1] - f[0][1])
+            cells.append(f"{np.median(d1):+.0f} / {np.median(d2):+.0f} (n={len(d1)})" if d1 else "")
+        print(f"| {sd} | " + " | ".join(cells) + " |")
+    print(f"\n### {tag}: fricatives and affricates, centre of gravity (Hz) / share of energy above 4 kHz\n")
+    print("| sound | " + " | ".join(sets) + " |\n|---|" + "---|" * len(sets))
+    for sd in ("cons-f", "cons-s", "digraph-sh", "digraph-th-quiet", "digraph-ch", "stop-j", "cons-h"):
+        cells = []
+        for s in sets:
+            v = [(r["m"]["cog"], r["m"]["hf4"]) for r in R if r["set"] == s and r["sid"] == sd and r["m"].get("cog")]
+            cells.append(f"{np.mean([a for a, _ in v]):.0f} / {np.mean([b for _, b in v]):.2f}" if v else "")
+        print(f"| {sd} | " + " | ".join(cells) + " |")

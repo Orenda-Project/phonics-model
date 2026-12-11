@@ -5,7 +5,7 @@ sys.path.insert(0, "pylibs")
 from common import *
 from acoustic import Acoustic
 ap = argparse.ArgumentParser(); ap.add_argument("--ac", required=True); ap.add_argument("--voc", required=True); ap.add_argument("--out", required=True); a = ap.parse_args()
-ck = torch.load(a.ac, map_location="cpu"); F0 = ck.get("f0", False); am = Acoustic(len(ck["sids"]), len(ck["voices"]), len(ck["methods"]), ck["D"], ck["I"], f0=F0); am.load_state_dict(ck["model"]); am.eval()
+ck = torch.load(a.ac, map_location="cpu"); F0 = ck.get("f0", False); am = Acoustic(len(ck["sids"]), len(ck["voices"]), len(ck["methods"]), ck["D"], ck["I"], f0=F0, glide=ck.get("glide", False)); am.load_state_dict(ck["model"]); am.eval()
 if F0:
     from vocf0 import VocoderF0; voc = VocoderF0(harm=torch.load(a.voc, map_location="cpu").get("harm", False))
 else: voc = Vocoder()

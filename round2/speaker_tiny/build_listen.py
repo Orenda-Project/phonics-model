@@ -13,11 +13,13 @@ for r in res:
     if r["set"] == "real_val" and (r["sid"] not in real or r["voice"] == "wh_r001"): real[r["sid"]] = r   # website voices only (T1)
 tiny = lambda v, s: f"val_{v}__" + real[s]["name"].replace("/", "_") + ".wav" if s in real else None
 rows = []
+r2 = f"{here}/listen/src/final2"
 for r in inv:
     s = r["sid"]; cells = []
-    for label, path in (("Real clip", real.get(s) and os.path.basename(real[s]["path"])), ("Round 1 Piper", f"piper_{s}.wav"), ("Tiny model, voice 1 (Alice-style)", tiny("alice", s)), (f"Tiny model, voice 2 ({v2})", tiny(v2, s))):
-        out = f"{wav}/{s}__{label.split(',')[0].split()[0].lower()}{'1' if 'voice 1' in label else '2' if 'voice 2' in label else ''}.wav"
-        ok = path and norm(f"{src}/{path}", out)
+    for label, d, path in (("Real clip", r2, real.get(s) and os.path.basename(real[s]["path"])), ("Round 1 Piper", r2, f"piper_{s}.wav"),
+                           ("Round 2 tiny, Alice-style", r2, tiny("alice", s)), ("Round 3 tiny, Alice-style", src, tiny("alice", s)), (f"Round 3 tiny, {v2}", src, tiny(v2, s))):
+        out = f"{wav}/{s}__{label.replace(',', '').replace(' ', '_').replace('-', '_').lower()}.wav"
+        ok = path and norm(f"{d}/{path}", out)
         cells.append((label, os.path.basename(out) if ok else None))
     rows.append((s, r["ipa_uk"], r["example"], cells))
 h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiny speaker: listening page</title><style>',
@@ -27,7 +29,7 @@ h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="vie
      'button:hover{background:#e8f0fa}button:focus-visible{outline:3px solid #b35c00;outline-offset:2px}button[aria-pressed=true]{background:#1b4f8a;color:#fff}',
      'th{font-weight:600}.snd{font-weight:600;white-space:nowrap}</style></head><body><h1>Tiny speaker: what does each version say?</h1>',
      '<p class="note">Internal research page. Nobody has listened to the tiny model yet, so no sound is marked correct. All clips are made equally loud. Real clips come from website or teacher sources only.</p>',
-     '<table><thead><tr><th>Sound</th><th>Real clip</th><th>Round 1 Piper</th><th>Tiny, voice 1</th><th>Tiny, voice 2</th></tr></thead><tbody>']
+     '<table><thead><tr><th>Sound</th><th>Real clip</th><th>Round 1 Piper</th><th>Round 2 tiny, Alice-style</th><th>Round 3 tiny, Alice-style</th><th>Round 3 tiny, voice 2</th></tr></thead><tbody>']
 for s, ipa, ex, cells in rows:
     h.append(f'<tr><td class="snd">{html.escape(ipa)}: should say /{html.escape(ipa)}/ as in {html.escape(ex)}</td>')
     for label, f in cells:

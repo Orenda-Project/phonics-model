@@ -7,7 +7,7 @@ ap.add_argument("--name", required=True); ap.add_argument("--steps", type=int, d
 ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--stretch", type=float, default=0.7); ap.add_argument("--edge_w", type=float, default=3.0)
 ap.add_argument("--stft", type=float, default=0.0); ap.add_argument("--voc", default="ck/voc_ft.pt"); ap.add_argument("--noconv", action="store_true")
 ap.add_argument("--methods", default="", help="comma list of converted methods to keep (default all)"); ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--f0", action="store_true"); ap.add_argument("--D", type=int, default=128); ap.add_argument("--I", type=int, default=256); ap.add_argument("--data", default="data/items.pkl")
+ap.add_argument("--f0", action="store_true"); ap.add_argument("--glide", action="store_true"); ap.add_argument("--glide_w", type=float, default=1.0); ap.add_argument("--delta_w", type=float, default=0.0); ap.add_argument("--D", type=int, default=128); ap.add_argument("--I", type=int, default=256); ap.add_argument("--data", default="data/items3.pkl")
 a = ap.parse_args(); dev = "cuda"; torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
 d = pickle.load(open(a.data, "rb")); items, sids, voices, methods = d["items"], d["sids"], d["voices"], d["methods"]
 SID = {s: i for i, s in enumerate(sids)}; VID = {v: i for i, v in enumerate(voices)}; MID = {m: i for i, m in enumerate(methods)}
@@ -22,9 +22,10 @@ for it in tr:
         it["mel"] = torch.cat([it["mel"], f0_track(it["wavp"], it["mel"].shape[1])], 0)
 MU, SD = -4.5, 2.5
 cnt = {}; [cnt.__setitem__(i["sid"], cnt.get(i["sid"], 0) + 1) for i in tr]
-w = np.array([1 / np.sqrt(cnt[i["sid"]]) for i in tr]); w /= w.sum()
+GLS = {"oi-oy", "ow-ou", "long-a", "long-i", "long-o", "r-ear", "r-air", "r-ure", "aw-au", "r-or"}
+w = np.array([1 / np.sqrt(cnt[i["sid"]]) * (a.glide_w if i["sid"] in GLS else 1.0) for i in tr]); w /= w.sum()
 print("train items", len(tr), "voices", len(voices), flush=True)
-model = Acoustic(len(sids), len(voices), len(methods), a.D, a.I, f0=a.f0).to(dev); print("acoustic params", count(model), flush=True)
+model = Acoustic(len(sids), len(voices), len(methods), a.D, a.I, f0=a.f0, glide=a.glide).to(dev); print("acoustic params", count(model), flush=True)
 opt = torch.optim.AdamW(model.parameters(), a.lr, betas=(0.9, 0.98), weight_decay=0.01)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 300) * (0.5 * (1 + math.cos(math.pi * s / a.steps)) * 0.98 + 0.02))
 voc = None
@@ -62,6 +63,10 @@ for step in range(a.steps):
     for b, n in enumerate(nl):
         wt[b, :min(4, n)] *= a.edge_w; wt[b, max(0, n - 4):n] *= a.edge_w
     loss = (((pred[:, :NMEL] - tgt[:, :NMEL]).abs().mean(1)) * wt).sum() / wt.sum()
+    if a.delta_w > 0:
+        dm = (wt[:, 1:] * wt[:, :-1] > 0).float()
+        dl = ((pred[:, :NMEL, 1:] - pred[:, :NMEL, :-1]) - (tgt[:, :NMEL, 1:] - tgt[:, :NMEL, :-1])).abs().mean(1)
+        loss = loss + a.delta_w * (dl * dm).sum() / dm.sum().clamp(min=1)
     if a.f0:
         vt = (tgt[:, NMEL + 1] > 0.5).float()
         loss = loss + 5 * (((pred[:, NMEL] - tgt[:, NMEL]).abs() * vt * wt).sum() / (vt * wt).sum().clamp(min=1)) + 2 * (((pred[:, NMEL + 1] - tgt[:, NMEL + 1]).abs() * wt).sum() / wt.sum())
@@ -75,5 +80,5 @@ for step in range(a.steps):
         if ls: lst = torch.stack(ls).mean(); loss = loss + a.stft * lst
     opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
     if step % 250 == 0: print(f"step {step} l1 {loss.item():.4f} stft {float(lst):.3f} t {time.time()-t0:.0f}s", flush=True)
-torch.save({"model": model.state_dict(), "args": vars(a), "voices": voices, "methods": methods, "sids": sids, "MU": MU, "SD": SD, "D": a.D, "I": a.I, "f0": a.f0}, f"ck/ac_{a.name}.pt")
+torch.save({"model": model.state_dict(), "args": vars(a), "voices": voices, "methods": methods, "sids": sids, "MU": MU, "SD": SD, "D": a.D, "I": a.I, "f0": a.f0, "glide": a.glide}, f"ck/ac_{a.name}.pt")
 print("saved")

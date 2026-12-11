@@ -10,13 +10,13 @@ import gates
 from common import *
 from acoustic import Acoustic
 ap = argparse.ArgumentParser(); ap.add_argument("--ac", required=True); ap.add_argument("--voc", required=True); ap.add_argument("--tag", required=True)
-ap.add_argument("--no_listener", action="store_true"); ap.add_argument("--no_piper", action="store_true"); a = ap.parse_args()
+ap.add_argument("--data", default="data/items3.pkl"); ap.add_argument("--no_listener", action="store_true"); ap.add_argument("--no_piper", action="store_true"); a = ap.parse_args()
 dev = "cuda"; P = os.path.expanduser("~/kamal/phonics-model")
-d = pickle.load(open("data/items.pkl", "rb")); items, sids = d["items"], d["sids"]
+d = pickle.load(open(a.data, "rb")); items, sids = d["items"], d["sids"]
 ck = torch.load(a.ac, map_location=dev); voices, methods = ck["voices"], ck["methods"]
 SID = {s: i for i, s in enumerate(sids)}; VID = {v: i for i, v in enumerate(voices)}; MID = {m: i for i, m in enumerate(methods)}
 F0 = ck.get("f0", False)
-am = Acoustic(len(sids), len(voices), len(methods), ck["D"], ck["I"], f0=F0).to(dev); am.load_state_dict(ck["model"]); am.eval()
+am = Acoustic(len(sids), len(voices), len(methods), ck["D"], ck["I"], f0=F0, glide=ck.get("glide", False)).to(dev); am.load_state_dict(ck["model"]); am.eval()
 if F0:
     from vocf0 import VocoderF0; voc = VocoderF0(harm=torch.load(a.voc, map_location="cpu").get("harm", False)).to(dev)
 else: voc = Vocoder().to(dev)
@@ -24,6 +24,8 @@ voc.load_state_dict(torch.load(a.voc, map_location=dev)["voc"]); voc.eval()
 MU, SD = ck["MU"], ck["SD"]
 out = f"out/{a.tag}"; os.makedirs(out, exist_ok=True)
 cls = {s: gates.sound_class(s) for s in sids}
+FRICSET = {"cons-s", "digraph-sh", "cons-f", "digraph-th-quiet"}
+GLIDE = {"oi-oy", "ow-ou", "long-a", "long-i", "long-o", "r-ear", "r-air", "r-ure"}
 VOICED = gates.VOICED_CONT | {"cons-v", "cons-z"} | {s for s in sids if cls[s] == "vowel"}
 
 
@@ -54,6 +56,17 @@ def meas(y, sid):
         "floor_db": float(np.percentile(m["env"], 10) - m["env"].max()), "rms_db": m["rms_db"], "lead": m["t0"]}
     if sid in ("cons-s", "digraph-sh", "cons-f", "digraph-th-quiet"):
         f, Pw = gates.spectrum(m["seg"]); r["cog"] = float((f * Pw).sum() / (Pw.sum() + 1e-12))
+    if sid in FRICSET or sid in ("digraph-ch", "stop-j", "cons-h"):
+        f, Pw = gates.spectrum(m["seg"]); r["cog"] = float((f * Pw).sum() / (Pw.sum() + 1e-12)); r["hf4"] = float(Pw[f > 4000].sum() / (Pw.sum() + 1e-12))
+    if cls[sid] == "vowel" or sid in GLIDE:
+        try:
+            import parselmouth
+            snd = parselmouth.Sound(y.astype(np.float64), sampling_frequency=SR); fm = snd.to_formant_burg(time_step=0.01, max_number_of_formants=5, maximum_formant=5500)
+            t0, t1 = m["t0"], m["t1"]; tr = []
+            for q in (0.2, 0.5, 0.8):
+                tt = t0 + q * (t1 - t0); tr.append((fm.get_value_at_time(1, tt), fm.get_value_at_time(2, tt)))
+            r["formants"] = [[None if np.isnan(v) else float(v) for v in x] for x in tr]
+        except Exception: pass
     if cls[sid] in ("stop", "stop_like", "combo"):
         r["burst"] = float((m["env"][4:] - m["env"][:-4]).max())
     return r
@@ -77,12 +90,14 @@ for k, v in real_by.items():
 for it in items:
     sp = it["split"]
     if sp in ("take", "pair", "take_conv", "pair_conv"):
+        if it["voice"] not in VID: continue
         meth = it["method"]; y = synth(it["sid"], it["voice"], meth, nfr_of(it["wav"]))
+        if sp == "pair_conv" and it["voice"].startswith("v"): sp = "pair_v"
         add(sp, it["id"].replace("/", "_"), it["sid"], it["voice"], y, it["wav"], it["id"])
         sf.write(f"{out}/REF_{sp}__{it['id'].replace('/', '_')}.wav", it["wav"], SR)
 for it in items:
     if it["split"] == "val":
-        for v, m_ in (("alice", "seedvc"), ("emma", "cosyvoice_vc"), ("wh_p001", "none"), ("rd_t001", "none")):
+        for v, m_ in tuple((v_, m_) for v_, m_ in (("alice", "seedvc"), ("v01", "seedvc"), ("v08", "seedvc"), ("v03", "seedvc"), ("emma", "cosyvoice_vc"), ("rd_t001", "none")) if v_ in VID):
             y = synth(it["sid"], v, m_, nfr_of(it["wav"])); add("val_" + v, it["id"].replace("/", "_"), it["sid"], v, y, it["wav"], it["id"])
 dur_mean = collections.defaultdict(list)
 for it in items:

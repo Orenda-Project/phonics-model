@@ -159,3 +159,44 @@ Needs `tiny_speaker_fp16.onnx` (or fp32) and `tiny_speaker_meta.json` from `expo
 ## Files
 - Local: this folder: `common.py acoustic.py vocf0.py` (models), `prep.py prep_libri.py prep_f0_libri.py` (data), `train_voc.py train_voc_f0.py train_ac.py` (training), `evaluate.py report.py copysynth.py` (scoring), `export.py say_example.py build_listen.py`. `export/final2/` (ONNX, gitignored), `listen/index.html` (gitignored; 47 rows, real clip / Piper round 1 / tiny voice 1 (Alice) / tiny voice 2 (emma), loudness-normalised, 44 px buttons; real clips from website sources only), `report_final2.md` (all tables), `critic/` is on spark only.
 - Spark `~/kamal/phonics-model/round2/speaker_tiny/`: `ck/` (every checkpoint: ac_r1, r2m, r4f0, r5; voc_pre, voc_ft, vocf0, vocf0h, vocf0s, vocH, vocH2, vocH3), `export/final` and `export/final2` (ONNX + meta + report), `out/<tag>/` (synthesized wavs and results.json per evaluation), `logs/`. **Disk used: 5.0 GB** (LibriTTS cache 2.6 GB, data cache 1.5 GB, checkpoints about 0.3 GB, out 0.4 GB). No audio or weights in git.
+
+# Round 3 (started 2026-12-12 02:30; updated as it goes)
+Goal from the coordinator: more data, moving sounds (diphthongs, long vowels), sh/ch/f, the unseen (sound, voice) pair test.
+
+## Data (round 3)
+- Added `round2/voices/manifest.jsonl`: 15 more voices (v01-v15), only `split=train` rows whose source is a train source in `splits.json` (1589 of 2452; the 863 test rows and all T1/T2-derived rows are never used).
+- My filters on the new clips: HNR of a voiced sound fell more than 6 dB below its source (23 dropped); centre of gravity of f, s, sh, th, ch, j outside 0.8x-1.25x of the source's (109 dropped; round 2 showed Alice fricatives much brighter than real: sh 4876 vs 3798 Hz, f 5830 vs 3335, s 8413 vs 4937); length over 1.8 s (200 dropped, converted clips with long tails). **1004 of 1589 new clips survive.**
+- Training set now **1461 clips (was 457), 29 voices, 7 to 50+ clips per sound (median 30)**.
+- Unseen-pair test on purpose: for each of the 15 new voices 3 (sound, voice) pairs are removed from training entirely (1 glide sound + 2 other sounds): 45 pairs (test set `pair_v`). Same official held-out T1/T2 as before.
+## Changes
+1. Acoustic model: two-target glide. One sound id in; the model has a start embedding and an end embedding blended along the sound by a smooth ramp, plus progress features up to the 8th harmonic of the position. Plus a frame-to-frame (delta) mel loss so the spectrum has to move like the real clip.
+2. Evaluation now also prints formant movement (F1, F2 at 20/50/80% of the sound) for vowels and glides, and centre of gravity and share of energy above 4 kHz for fricatives, next to real clips.
+3. Vocoder fine-tuned again on the new training clips.
+4. Variants tried after the first round-3 model (r3a): r3b = extra filter keeping converted s/sh/f only if their centre of gravity is within 0.7-1.4x of real clips; r3c = glide sounds sampled 2.5x and delta loss x3. Neither beat r3a, so r3a is the round-3 model.
+
+## Round 3 results (official T1 real clips as reference; listener v3, because no exported listener v4 exists yet; v3 is weak: 29% top-1 on real unseen-speaker clips, so these are progress numbers, not proof of correct sounds)
+Listener top-1 / top-3 of the intended sound:
+
+| set | round 2 (final2) | round 3 (final3) | real |
+|---|---|---|---|
+| Alice-style voice, T1 val (n=102 clips) | 0.42 / 0.65 | 0.48 / 0.59 | 0.29 / 0.50 (T1 real) |
+| memorised pairs ("take") | 0.48 / 0.76 | 0.57 / 0.67 | n/a |
+| length 1.0x | 0.43 | 0.45 / 0.77 | n/a |
+| unseen pair, real teacher T2 (n=19) | 0.05 | 0.11 / 0.26 | 0.53 / 0.63 |
+| unseen pair, converted T2 copies | 0.06 / 0.27 | 0.12 / 0.34 | n/a |
+| **unseen pair on purpose, 45 held-out (sound, voice) pairs, 76 clips** | 0.06 / 0.27 (round 2 never saw these voices, so only roughly comparable) | **0.22 / 0.59** | n/a |
+| other voices val: v01 / v08 / v03 / emma / rd_t001 | n/a | 0.35 / 0.23 / 0.23 / 0.16 / 0.22 | |
+
+Unseen-pair result: improved from a fail (0.05-0.06) to 0.22 top-1 / 0.59 top-3 on the 45 held-out pairs, still well under real (0.53). Real-teacher unseen pair is still weak (0.11). More voices and more clips per sound helped; it is not solved.
+
+Other numbers: DTW MCD to real 40.7 on pair_v, 55.4 on val_alice (round 2: 57; floor take-vs-take 30.3). HNR of voiced sounds: Alice-style 10.0 dB vs real 8.4 (round 2: 10.4); v01 8.8, v08 9.3, v03 13.6, emma 15.9 (too clean), rd_t001 -0.2 (noisy teacher-style voice: still the weakest voice). Noise floor (10th percentile frame re peak) of the model is 12-44 dB below real, so the output is cleaner than real clips on that measure. Speaker output is deterministic.
+
+Moving sounds (formant movement F2 at 20% to 80%, agreement with the one real T1 clip within 600 Hz, n=1 per cell so noisy): round 2 model 9 of 14 cells, round 3 first model 37 of 56. Variants r3b 38/56, r3c 35/56: no measurable difference. Matching real mostly: oi-oy, ow-ou, long-a, long-o, r-ear. Still not matching: long-i (Alice/v01 dF2 -60..-270 Hz vs real +1255), r-air, r-ure (wrong sign), aw-au, r-or (flat vs real +1140), long-e depends on voice. Honest status: the glide fix is inconclusive.
+
+Fricatives (centre of gravity, Hz, Alice-style vs real): s 8225 vs 4937, f 5635 vs 3335, sh 4689 vs 3798 (v08 3632, v03 3188 are close), th-quiet 7044 vs 4862, ch 5155 vs 5027 (ok), j (stop-j) 657 vs 1919 (weak). Cause: the conversion training targets themselves are bright; filtering them (r3b) made sh collapse to ~2200 and did not fix s or f. Not fixed.
+
+Worst sounds left (real minus tiny listener p): r-ear, long-i, long-e, oi-oy, long-a, stop-b, digraph-ch, digraph-sh, short-oo, r-ar.
+
+## Round 3 files and sizes
+`export/final3/`: tiny_speaker_fp32.onnx 9.42 MB, tiny_speaker_fp16.onnx 4.78 MB (weights fp16, cast back to fp32), 2.06 M params (acoustic 0.63 M, vocoder 1.43 M), real-time factor 0.010 (fp32) / 0.016 (fp16) on the spark CPU, ONNX vs torch max diff 4e-5 (fp32) / 0.026 (fp16). Both under the 10 MB goal. Listening page `listen/index.html` has columns: real, Round 1 Piper, Round 2 tiny, Round 3 tiny (Alice-style), Round 3 tiny (v01). Nobody has listened yet. spark folder 6.1 GB.
+Limits: listener v4 not used (no exported model); sequences of sounds not tested for blend quality; fricative brightness and moving-sound identity remain open.
