@@ -1,0 +1,12 @@
+{
+ "onnx_bytes": 905444,
+ "params": 50752,
+ "parity_max_abs": 2.86102294921875e-06,
+ "cpu_ms_2s_clip_1thread_median": 0.8907318115234375,
+ "thresholds_honest": {
+  "0.1": 0.08193960040807724,
+  "0.05": 0.13858427107334137
+ },
+ "t_low": 0.006052596028894186,
+ "mode": "waveform"
+}

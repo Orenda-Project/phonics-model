@@ -1,0 +1,8822 @@
+{
+"t1_speakers": [
+"wh_r001",
+"wh_j001",
+"wh_g002"
+],
+"t2_sounds": [
+"stop-d",
+"cons-f",
+"cons-m",
+"short-i",
+"stop-ck"
+],
+"rule": "Round 2: write the train / validation / test split ONCE so later rounds reuse it (listener/splits.json).\n   python make_split.py MANIFEST NEGATIVES OUT.json\nIdea: a converted clip copies its source's timing and pronunciation, so every clip belongs to a LINEAGE = the real speaker its source came\nfrom (rd_t001 teacher, rd_r001 reference course, wh_* website speakers). Whole lineages (or whole sounds of a lineage) are held out together\nwith everything converted from them.\n  T1  real clips of 3 held-out website speakers (wh_r001 Read Naturally US, wh_j001 jbdowse UK, wh_g002 SoundScript). Everything converted\n      from their clips is excluded from training (role excl_T1src).\n  T2  all real teacher takes (rd_t001) of 5 sounds + everything converted from those takes (T2conv).\n  T3  the held-out half of the negatives (by intended sound), plus near-miss rows made from T1/T2 real clips.\nEverything else is train; its lineages are split into 4 folds for cross-validation (layer / head selection, thresholds).",
+"items": {
+"real/rd_t001/A_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/B_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/C_1": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/C_2": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/D_1": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/D_2": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/E_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/F_1": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/F_2": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/G_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/G_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/H_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/H_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/I_1": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/I_2": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/K_1": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/L_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/M_1": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/M_2": {
+"role": "T2",
+"fold": null,
+"lineage": "rd_t001"
+},
+"real/rd_t001/N_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/N_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/O_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/O_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/P_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/P_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/Q_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/R_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/R_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/S_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/S_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/T_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/T_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/U_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/U_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/V_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/V_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/W_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/X_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/X_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/Y_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_t001/Y_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"real/rd_r001/a-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/a-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/e-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/e-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/i-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/i-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/k": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/o-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/o-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/oi": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/oo-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/oo-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/ow": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/th": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/th_v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/u-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/u-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/ure": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/rd_r001/zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"real/wh_p001/short-a_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/long-i_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/r-air_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/ow-ou_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-b_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/short-o_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/short-i_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/digraph-ch_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-d_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-j_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/short-e_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/r-ear_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/long-e_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/long-a_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-f_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-g_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-h_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/r-er_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-y_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-ck_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-l_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/r-ar_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/long-oo_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-m_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-n_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/digraph-ng_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/long-o_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/oi-oy_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/r-ure_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/aw-au_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/r-or_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-p_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-r_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-s_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/schwa_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/digraph-sh_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/short-oo_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/stop-t_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/digraph-th-quiet_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/digraph-th-voiced_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/short-u_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-v_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-w_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/cons-z_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_p001/digraph-zh_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"real/wh_n001/long-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"real/wh_n001/short-u_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"real/wh_n001/short-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"real/wh_n001/r-ar_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"real/wh_n001/long-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"real/wh_n001/r-er_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"real/wh_n002/long-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/short-o_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/short-u_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/short-a_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/r-ar_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/aw-au_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/r-or_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/long-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/r-er_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/short-i_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/short-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_n002/schwa_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"real/wh_j001/long-e_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/long-oo_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/short-i_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/short-oo_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/schwa_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/short-e_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/r-er_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/short-u_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/aw-au_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/r-or_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/short-a_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/r-ar_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/short-o_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-m_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-n_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/digraph-ng_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/stop-b_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/stop-d_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/stop-g_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-f_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-v_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/digraph-th-quiet_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/digraph-th-voiced_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-s_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-z_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/digraph-sh_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/digraph-zh_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-r_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-y_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_j001/cons-l_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_j001"
+},
+"real/wh_w002/aw-au_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w005/cons-f_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-h_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-l_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-m_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-n_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-n_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w003/cons-r_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w003"
+},
+"real/wh_w001/cons-s_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w001/cons-s_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w005/cons-v_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-w_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-w_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-y_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/cons-z_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w001/digraph-ch_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w001/digraph-ch_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w005/digraph-ng_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w001/digraph-sh_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w001/digraph-sh_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w005/digraph-th-quiet_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/digraph-th-quiet_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/digraph-th-voiced_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/digraph-th-voiced_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w001/digraph-zh_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w001/digraph-zh_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"real/wh_w002/long-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/long-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/r-ar_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/r-er_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/schwa_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/short-a_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/short-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/short-i_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/short-o_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/short-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w002/short-u_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"real/wh_w005/stop-b_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/stop-ck_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/stop-d_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w005/stop-g_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_w004/stop-j_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w004"
+},
+"real/wh_w005/stop-t_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"real/wh_r001/r-air_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/r-ar_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/aw-au_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-b_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/digraph-ch_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-d_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/r-ear_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/r-er_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-f_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-g_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-h_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-j_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/digraph-ng_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/oi-oy_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/short-oo_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/long-oo_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/r-or_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/ow-ou_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-p_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/schwa_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/digraph-sh_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-t_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/digraph-th-voiced_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/digraph-th-quiet_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/r-ure_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/extra-x_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/long-a_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/short-a_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/long-e_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/short-e_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/long-i_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/short-i_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/stop-ck_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/extra-qu_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-l_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-m_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-n_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/long-o_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/short-o_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/long-oo_2": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-r_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-s_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/short-u_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-v_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-w_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-y_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_r001/cons-z_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_r001"
+},
+"real/wh_g001/short-a_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/stop-b_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/stop-d_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/short-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/stop-g_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-h_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/short-i_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/stop-j_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-l_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-n_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/short-o_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/stop-p_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/extra-qu_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-r_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/stop-t_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-v_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/extra-x_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-y_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g001/cons-z_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"real/wh_g002/short-a_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-b_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-d_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/short-e_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-f_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-g_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-h_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/short-i_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-j_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-ck_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-l_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-m_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-n_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/short-o_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-p_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/extra-qu_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-r_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-s_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/stop-t_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/short-u_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-v_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-w_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/extra-x_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-y_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"real/wh_g002/cons-z_1": {
+"role": "T1",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/studio353/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/short-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/short-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio351/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio352/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio363/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio401/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio402/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio403/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio500/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio411/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio412/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio413/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio501/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio441/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio442/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio443/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio504/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio451/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio452/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio453/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio505/short-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/short-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/short-u": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/long-a": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/long-e": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/long-i": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/long-o": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/long-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/short-oo": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/ow-ou": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/oi-oy": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/r-ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/r-or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/r-er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/r-ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/r-air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/cons-y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/cons-z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/stop-b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio351/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio352/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio363/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio401/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio402/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio403/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio500/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio411/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio412/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio413/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio501/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio441/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio442/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio443/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio504/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio451/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio452/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio453/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio505/stop-ck": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio351/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio352/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio363/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio401/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio402/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio403/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio500/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio411/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio412/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio413/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio501/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio441/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio442/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio443/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio504/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio451/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio452/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio453/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio505/stop-d": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/stop-g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/stop-j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/stop-p": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/stop-t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/digraph-ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/digraph-sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/digraph-th-quiet": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/digraph-th-voiced": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/digraph-ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio363/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio500/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio501/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio504/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio505/digraph-zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/extra-qu": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio353/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio351/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio352/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio363/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio361/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio362/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio400/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio401/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio402/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio403/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio500/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio410/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio411/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio412/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio413/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio501/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio440/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio441/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio442/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio443/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio504/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio450/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio451/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio452/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio453/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio505/extra-x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/studio404/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/short-a": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/short-e": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio414/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio444/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio454/short-i": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio404/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/short-o": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/short-u": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-f": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-h": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-l": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-m": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-n": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-r": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-s": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-v": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-w": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/cons-y": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/stop-b": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio414/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio444/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio454/stop-ck": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio404/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio414/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio444/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio454/stop-d": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/studio404/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/stop-g": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/stop-p": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/stop-t": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/extra-qu": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio404/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio414/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio444/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/studio454/extra-x": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/A_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/B_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/C_1": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/C_2": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/D_1": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/D_2": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/E_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/F_2": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/G_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/G_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/H_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/H_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/I_1": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/I_2": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/K_1": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/L_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/M_1": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/M_2": {
+"role": "T2conv",
+"fold": null,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/N_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/N_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/O_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/O_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/P_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/Q_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/R_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/R_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/S_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/T_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/U_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/U_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/V_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/W_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/X_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/Y_1": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_t001/Y_2": {
+"role": "train",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"conv/round1/rd_r001/a-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/a-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/air": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/ar": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/b": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/ch": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/e-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/e-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/ear": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/er": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/f": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/g": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/h": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/i-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/i-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/j": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/k": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/l": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/m": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/n": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/ng": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/o-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/o-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/oi": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/oo-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/oo-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/or": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/ow": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/r": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/s": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/schwa": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/sh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/t": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/th": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/th_v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/u-long": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/u-short": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/ure": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/v": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/w": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/x": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/y": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/z": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/rd_r001/zh": {
+"role": "train",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"conv/round1/wh_g001/cons-h_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/cons-l_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/cons-r_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/cons-y_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/cons-z_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/extra-qu_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/extra-x_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/short-a_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/short-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/short-i_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/short-o_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/stop-b_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/stop-d_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/stop-g_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/stop-j_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g001/stop-t_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"conv/round1/wh_g002/cons-f_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-h_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-l_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-m_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-n_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-r_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-s_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-w_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-y_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/cons-z_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/extra-qu_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/extra-x_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/short-a_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/short-e_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/short-i_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/short-o_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/short-u_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-b_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-ck_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-d_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-g_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-j_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-p_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_g002/stop-t_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_g002"
+},
+"conv/round1/wh_j001/aw-au_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-f_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-l_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-m_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-n_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-r_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-s_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-v_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-y_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/cons-z_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/digraph-ng_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/digraph-sh_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/digraph-th-quiet_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/digraph-zh_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/long-e_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/long-oo_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/r-ar_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/r-er_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/r-or_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/schwa_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/short-a_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/short-e_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/short-i_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/short-o_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/short-oo_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/short-u_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/stop-b_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/stop-d_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_j001/stop-g_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_j001"
+},
+"conv/round1/wh_n001/long-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"conv/round1/wh_n001/long-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"conv/round1/wh_n001/r-ar_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"conv/round1/wh_n001/r-er_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"conv/round1/wh_n001/short-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"conv/round1/wh_n001/short-u_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"conv/round1/wh_n002/aw-au_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/long-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/long-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/r-ar_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/r-er_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/r-or_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/schwa_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/short-a_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/short-i_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/short-o_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/short-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_n002/short-u_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"conv/round1/wh_p001/aw-au_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-f_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-l_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-m_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-n_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-r_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-s_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-v_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-w_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/cons-y_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/digraph-ng_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/digraph-sh_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/digraph-th-quiet_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/digraph-zh_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/long-a_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/long-e_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/long-i_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/long-o_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/long-oo_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/oi-oy_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/ow-ou_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/r-air_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/r-ar_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/r-ear_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/r-er_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/r-or_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/r-ure_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/schwa_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/short-a_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/short-i_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/short-o_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/short-oo_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/short-u_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-b_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-ck_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-d_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-g_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-j_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-p_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_p001/stop-t_1": {
+"role": "train",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"conv/round1/wh_r001/long-oo_1": {
+"role": "excl_T1src",
+"fold": null,
+"lineage": "wh_r001"
+},
+"conv/round1/wh_w001/cons-s_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w001/cons-s_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w001/digraph-ch_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w001/digraph-ch_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w001/digraph-sh_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w001/digraph-sh_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w001/digraph-zh_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"conv/round1/wh_w002/aw-au_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/long-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/long-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/r-ar_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/r-er_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/schwa_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/short-a_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/short-e_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/short-i_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/short-o_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/short-oo_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w002/short-u_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"conv/round1/wh_w003/cons-r_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w003"
+},
+"conv/round1/wh_w004/stop-j_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w004"
+},
+"conv/round1/wh_w005/cons-f_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-h_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-l_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-m_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-n_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-v_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-w_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-w_2": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-y_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/cons-z_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/digraph-ng_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/stop-b_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/stop-ck_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/stop-d_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/stop-g_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"conv/round1/wh_w005/stop-t_1": {
+"role": "train",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/jugnu/a": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/b": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/c": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/d": {
+"role": "val",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/e": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/f": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/g": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/h": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/i": {
+"role": "val",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/j": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/l": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/m": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/n": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/o": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/p": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/q": {
+"role": "val",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/r": {
+"role": "val",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/s": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/t": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/u": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/w": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/x": {
+"role": "T3",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/jugnu/y": {
+"role": "train",
+"fold": null,
+"lineage": "jugnu"
+},
+"neg/piper/letter_name__b_stop-b__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__b_stop-b__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__b_stop-b__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__b_stop-b__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__b_stop-b__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__b_stop-b__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__c_stop-ck__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__c_stop-ck__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__c_stop-ck__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__c_stop-ck__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__c_stop-ck__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__c_stop-ck__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__d_stop-d__v0": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__d_stop-d__v1": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__d_stop-d__v2": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__d_stop-d__v3": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__d_stop-d__v4": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__d_stop-d__v5": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__f_cons-f__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__f_cons-f__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__f_cons-f__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__f_cons-f__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__f_cons-f__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__f_cons-f__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__g_stop-g__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__g_stop-g__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__g_stop-g__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__g_stop-g__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__g_stop-g__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__g_stop-g__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__h_cons-h__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__h_cons-h__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__h_cons-h__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__h_cons-h__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__h_cons-h__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__h_cons-h__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__j_stop-j__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__j_stop-j__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__j_stop-j__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__j_stop-j__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__j_stop-j__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__j_stop-j__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__k_stop-ck__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__k_stop-ck__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__k_stop-ck__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__k_stop-ck__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__k_stop-ck__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__k_stop-ck__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__l_cons-l__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__l_cons-l__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__l_cons-l__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__l_cons-l__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__l_cons-l__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__l_cons-l__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__m_cons-m__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__m_cons-m__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__m_cons-m__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__m_cons-m__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__m_cons-m__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__m_cons-m__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__n_cons-n__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__n_cons-n__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__n_cons-n__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__n_cons-n__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__n_cons-n__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__n_cons-n__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__p_stop-p__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__p_stop-p__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__p_stop-p__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__p_stop-p__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__p_stop-p__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__p_stop-p__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__q_extra-qu__v0": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__q_extra-qu__v1": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__q_extra-qu__v2": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__q_extra-qu__v3": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__q_extra-qu__v4": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__q_extra-qu__v5": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__r_cons-r__v0": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__r_cons-r__v1": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__r_cons-r__v2": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__r_cons-r__v3": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__r_cons-r__v4": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__r_cons-r__v5": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__s_cons-s__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__s_cons-s__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__s_cons-s__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__s_cons-s__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__s_cons-s__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__s_cons-s__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__t_stop-t__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__t_stop-t__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__t_stop-t__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__t_stop-t__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__t_stop-t__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__t_stop-t__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__v_cons-v__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__v_cons-v__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__v_cons-v__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__v_cons-v__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__v_cons-v__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__v_cons-v__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__w_cons-w__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__w_cons-w__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__w_cons-w__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__w_cons-w__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__w_cons-w__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__w_cons-w__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__x_extra-x__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__x_extra-x__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__x_extra-x__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__x_extra-x__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__x_extra-x__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__x_extra-x__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__y_cons-y__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__y_cons-y__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__y_cons-y__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__y_cons-y__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__y_cons-y__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__y_cons-y__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__z_cons-z__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__z_cons-z__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__z_cons-z__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__z_cons-z__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__z_cons-z__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__z_cons-z__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__a_short-a__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__a_short-a__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__a_short-a__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__a_short-a__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__a_short-a__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__a_short-a__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__e_short-e__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__e_short-e__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__e_short-e__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__e_short-e__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__e_short-e__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__e_short-e__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__i_short-i__v0": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__i_short-i__v1": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__i_short-i__v2": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__i_short-i__v3": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__i_short-i__v4": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__i_short-i__v5": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__o_short-o__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__o_short-o__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__o_short-o__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__o_short-o__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__o_short-o__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__o_short-o__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__u_short-u__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__u_short-u__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__u_short-u__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__u_short-u__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__u_short-u__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/letter_name__u_short-u__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__buh_stop-b__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__buh_stop-b__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__buh_stop-b__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__buh_stop-b__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__buh_stop-b__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__buh_stop-b__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__puh_stop-p__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__puh_stop-p__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__puh_stop-p__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__puh_stop-p__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__puh_stop-p__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__puh_stop-p__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__tuh_stop-t__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__tuh_stop-t__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__tuh_stop-t__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__tuh_stop-t__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__tuh_stop-t__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__tuh_stop-t__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__duh_stop-d__v0": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__duh_stop-d__v1": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__duh_stop-d__v2": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__duh_stop-d__v3": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__duh_stop-d__v4": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__duh_stop-d__v5": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__kuh_stop-ck__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__kuh_stop-ck__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__kuh_stop-ck__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__kuh_stop-ck__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__kuh_stop-ck__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__kuh_stop-ck__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__guh_stop-g__v0": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__guh_stop-g__v1": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__guh_stop-g__v2": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__guh_stop-g__v3": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__guh_stop-g__v4": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__guh_stop-g__v5": {
+"role": "T3",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__juh_stop-j__v0": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__juh_stop-j__v1": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__juh_stop-j__v2": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__juh_stop-j__v3": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__juh_stop-j__v4": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__juh_stop-j__v5": {
+"role": "train",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__chuh_digraph-ch__v0": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__chuh_digraph-ch__v1": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__chuh_digraph-ch__v2": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__chuh_digraph-ch__v3": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__chuh_digraph-ch__v4": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/piper/added_vowel__chuh_digraph-ch__v5": {
+"role": "val",
+"fold": null,
+"lineage": "piper"
+},
+"neg/near/rd_t001/B_1__as__stop-p": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/C_1__as__stop-g": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/C_2__as__stop-g": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/D_1__as__stop-t": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/D_2__as__stop-t": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/E_1__as__short-i": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/F_1__as__digraph-th-quiet": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/F_2__as__digraph-th-quiet": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/G_1__as__stop-ck": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/G_2__as__stop-ck": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/I_1__as__short-e": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/I_2__as__short-e": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/K_1__as__stop-g": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/M_1__as__cons-n": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/M_2__as__cons-n": {
+"role": "T3",
+"fold": null,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/N_1__as__cons-m": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/N_2__as__cons-m": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/P_1__as__stop-b": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/P_2__as__stop-b": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/S_1__as__cons-z": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/S_2__as__cons-z": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/T_1__as__stop-d": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/T_2__as__stop-d": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/V_1__as__digraph-th-voiced": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_t001/V_2__as__digraph-th-voiced": {
+"role": "calib",
+"fold": 2,
+"lineage": "rd_t001"
+},
+"neg/near/rd_r001/b__as__stop-p": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/d__as__stop-t": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/e-short__as__short-i": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/f__as__digraph-th-quiet": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/g__as__stop-ck": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/i-short__as__short-e": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/k__as__stop-g": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/m__as__cons-n": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/n__as__cons-m": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/p__as__stop-b": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/s__as__cons-z": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/t__as__stop-d": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/th__as__cons-f": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/th_v__as__cons-v": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/v__as__digraph-th-voiced": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/rd_r001/z__as__cons-s": {
+"role": "calib",
+"fold": 0,
+"lineage": "rd_r001"
+},
+"neg/near/wh_p001/stop-b_1__as__stop-p": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/short-i_1__as__short-e": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/stop-d_1__as__stop-t": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/short-e_1__as__short-i": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/cons-f_1__as__digraph-th-quiet": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/stop-g_1__as__stop-ck": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/stop-ck_1__as__stop-g": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/cons-m_1__as__cons-n": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/cons-n_1__as__cons-m": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/stop-p_1__as__stop-b": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/cons-s_1__as__cons-z": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/stop-t_1__as__stop-d": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/digraph-th-quiet_1__as__cons-f": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/digraph-th-voiced_1__as__cons-v": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/cons-v_1__as__digraph-th-voiced": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_p001/cons-z_1__as__cons-s": {
+"role": "calib",
+"fold": 1,
+"lineage": "wh_p001"
+},
+"neg/near/wh_n001/short-e_1__as__short-i": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_n001"
+},
+"neg/near/wh_n002/short-i_1__as__short-e": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_n002"
+},
+"neg/near/wh_j001/short-i_1__as__short-e": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/short-e_1__as__short-i": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/cons-m_1__as__cons-n": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/cons-n_1__as__cons-m": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/stop-b_1__as__stop-p": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/stop-d_1__as__stop-t": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/stop-g_1__as__stop-ck": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/cons-f_1__as__digraph-th-quiet": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/cons-v_1__as__digraph-th-voiced": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/digraph-th-quiet_1__as__cons-f": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/digraph-th-voiced_1__as__cons-v": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/cons-s_1__as__cons-z": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_j001/cons-z_1__as__cons-s": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_j001"
+},
+"neg/near/wh_w005/cons-f_1__as__digraph-th-quiet": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/cons-m_1__as__cons-n": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/cons-n_1__as__cons-m": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/cons-n_2__as__cons-m": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w001/cons-s_1__as__cons-z": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"neg/near/wh_w001/cons-s_2__as__cons-z": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w001"
+},
+"neg/near/wh_w005/cons-v_1__as__digraph-th-voiced": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/cons-z_1__as__cons-s": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/digraph-th-quiet_1__as__cons-f": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/digraph-th-quiet_2__as__cons-f": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/digraph-th-voiced_1__as__cons-v": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/digraph-th-voiced_2__as__cons-v": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w002/short-e_1__as__short-i": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"neg/near/wh_w002/short-i_1__as__short-e": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w002"
+},
+"neg/near/wh_w005/stop-b_1__as__stop-p": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/stop-ck_1__as__stop-g": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/stop-d_1__as__stop-t": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/stop-g_1__as__stop-ck": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_w005/stop-t_1__as__stop-d": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_w005"
+},
+"neg/near/wh_r001/stop-b_1__as__stop-p": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/stop-d_1__as__stop-t": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/cons-f_1__as__digraph-th-quiet": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/stop-g_1__as__stop-ck": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/stop-p_1__as__stop-b": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/stop-t_1__as__stop-d": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/digraph-th-voiced_1__as__cons-v": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/digraph-th-quiet_1__as__cons-f": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/short-e_1__as__short-i": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/short-i_1__as__short-e": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/stop-ck_1__as__stop-g": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/cons-m_1__as__cons-n": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/cons-n_1__as__cons-m": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/cons-s_1__as__cons-z": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/cons-v_1__as__digraph-th-voiced": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_r001/cons-z_1__as__cons-s": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_r001"
+},
+"neg/near/wh_g001/stop-b_1__as__stop-p": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/stop-d_1__as__stop-t": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/short-e_1__as__short-i": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/stop-g_1__as__stop-ck": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/short-i_1__as__short-e": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/cons-n_1__as__cons-m": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/stop-p_1__as__stop-b": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/stop-t_1__as__stop-d": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/cons-v_1__as__digraph-th-voiced": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g001/cons-z_1__as__cons-s": {
+"role": "calib",
+"fold": 3,
+"lineage": "wh_g001"
+},
+"neg/near/wh_g002/stop-b_1__as__stop-p": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/stop-d_1__as__stop-t": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/short-e_1__as__short-i": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/cons-f_1__as__digraph-th-quiet": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/stop-g_1__as__stop-ck": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/short-i_1__as__short-e": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/stop-ck_1__as__stop-g": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/cons-m_1__as__cons-n": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/cons-n_1__as__cons-m": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/stop-p_1__as__stop-b": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/cons-s_1__as__cons-z": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/stop-t_1__as__stop-d": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/cons-v_1__as__digraph-th-voiced": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+},
+"neg/near/wh_g002/cons-z_1__as__cons-s": {
+"role": "T3",
+"fold": null,
+"lineage": "wh_g002"
+}
+}
+}

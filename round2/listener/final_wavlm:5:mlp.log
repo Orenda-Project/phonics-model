@@ -1,0 +1,3 @@
+real_only wavlm 5 mlp T1 top1 0.30392156862745096 AC@10 honest 0.5
+real_conv wavlm 5 mlp T1 top1 0.29411764705882354 AC@10 honest 0.5882352941176471
+real_aug_ctrl wavlm 5 mlp T1 top1 0.3431372549019608 AC@10 honest 0.5098039215686274

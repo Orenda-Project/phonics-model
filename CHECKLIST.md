@@ -54,12 +54,13 @@ Final gate is always Kamal and the teacher listening. Each round: build, machine
 Hugging Face: private model repo `oyekamal/phonics-models` (created; research tier, never public).
 Folders on spark: `~/kamal/phonics-model/round2/{data,listener,speaker_tiny,speaker_piper}`.
 
-- [ ] N1 Unified dataset from all Phonics Studio takes (5 voices, 6 methods) + real clips + negatives (`round2/data/STATS.md`)
-- [ ] N2 Listener v3 with source-held-out tests; real-only vs real+converted (`round2/listener/RESULTS.md`)
+- [x] N1 DONE 2026-12-12 (`round2/data/STATS.md`): 1403 rows (315 real, 1088 converted in 5 voices, 7 methods), 358 negatives, 19% of converted flagged for drift. 8 sounds have only 3 real clips. Test split: `round2/listener/splits.json`
+- [x] N2 Listener v3 DONE (`round2/listener/RESULTS.md`): WEAK. Unseen website speakers: 35% top-1, 53% top-3. Verification: accepts about 55-61% of correct clips at about 10% wrong accepted. Converted data did not help on unseen real speakers. Confuses m/n, d/g, k/t. Tiny version: 0.9 MB ONNX, same top-1, weaker verification
+- [ ] N2b Listener v4: pretrain on many real speakers (phones cut from open aligned speech incl. child speech; reuse earlier Sound Garden checker work on spark), then fine-tune on isolated clips
 - [ ] N3 Tiny speaker, own design, under 10 MB (`round2/speaker_tiny/RESULTS.md`)
 - [ ] N4 Small Piper speaker, about 20 MB, with round 1 diagnosis (`round2/speaker_piper/RESULTS.md`)
 - [ ] N1b More voices: 12-16 clean character voices x all approved source clips, via Kamal's own conversion setups, noise and drift filtered (`round2/voices/RESULTS.md`)
-- [ ] N5 Tiny listener: distil N2 into a small on-device model (ONNX)
+- [x] N5 Tiny listener v3: `round2/listener/export/tiny_distill.onnx` 0.9 MB (to be redone from v4)
 - [ ] N6 Cross-test: frozen listener scores both speakers against held-out real clips; harsh critic picks
 - [ ] N7 Upload best speaker + listener to the HF repo with a round note
 - [ ] N8 Morning summary + listening pages for Kamal

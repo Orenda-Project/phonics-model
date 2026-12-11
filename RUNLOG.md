@@ -135,3 +135,4 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 ## Log entries (append below, newest last)
 
 - 2026-12-11 night: RUNLOG created. Four builders running. HF repo created, only a README in it.
+- 2026-12-12 early: N1 dataset + listener v3 landed. Listener weak (35% top-1 on unseen speakers; converted voices do not help it generalise). Cause: too few REAL speakers per sound (about 6 clips each). Started listener v4: pretrain on thousands of real speakers from open aligned speech, reuse the Sound Garden checker work under ~/kamal/sound-garden-judge and sound-garden-listen. Scorer for speaker builders: `round2/listener/scorer.py` (v3).

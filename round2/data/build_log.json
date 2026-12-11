@@ -1,0 +1,423 @@
+{
+ "real": 315,
+ "owner_match": {
+  "human-cons-f": {
+   "sid": "cons-f",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/F_1",
+   "ncc": 1.228
+  },
+  "human-cons-h": {
+   "sid": "cons-h",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/H_1",
+   "ncc": 1.128
+  },
+  "human-cons-l": {
+   "sid": "cons-l",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/L_1",
+   "ncc": 1.155
+  },
+  "human-cons-m": {
+   "sid": "cons-m",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/M_1",
+   "ncc": 1.141
+  },
+  "human-cons-n": {
+   "sid": "cons-n",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/N_1",
+   "ncc": 1.142
+  },
+  "human-cons-r": {
+   "sid": "cons-r",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/R_1",
+   "ncc": 1.191
+  },
+  "human-cons-s": {
+   "sid": "cons-s",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/S_1",
+   "ncc": 1.008
+  },
+  "human-cons-v": {
+   "sid": "cons-v",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/V_1",
+   "ncc": 1.201
+  },
+  "human-cons-w": {
+   "sid": "cons-w",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/W_1",
+   "ncc": 1.158
+  },
+  "human-cons-y": {
+   "sid": "cons-y",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/Y_1",
+   "ncc": 1.152
+  },
+  "human-extra-qu": {
+   "sid": "extra-qu",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/Q_1",
+   "ncc": 1.16
+  },
+  "human-extra-x": {
+   "sid": "extra-x",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/X_1",
+   "ncc": 1.129
+  },
+  "human-short-a": {
+   "sid": "short-a",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/A_1",
+   "ncc": 1.172
+  },
+  "human-short-e": {
+   "sid": "short-e",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/E_1",
+   "ncc": 0.108
+  },
+  "human-short-i": {
+   "sid": "short-i",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/I_1",
+   "ncc": 1.229
+  },
+  "human-short-o": {
+   "sid": "short-o",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/O_1",
+   "ncc": 1.21
+  },
+  "human-short-u": {
+   "sid": "short-u",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/U_1",
+   "ncc": 1.145
+  },
+  "human-stop-b": {
+   "sid": "stop-b",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/B_1",
+   "ncc": 1.217
+  },
+  "human-stop-ck": {
+   "sid": "stop-ck",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/K_1",
+   "ncc": 1.206
+  },
+  "human-stop-d": {
+   "sid": "stop-d",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/D_1",
+   "ncc": 1.189
+  },
+  "human-stop-g": {
+   "sid": "stop-g",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/G_1",
+   "ncc": 1.231
+  },
+  "human-stop-p": {
+   "sid": "stop-p",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/P_2",
+   "ncc": 0.306
+  },
+  "human-stop-t": {
+   "sid": "stop-t",
+   "spk": "rd_t001",
+   "real_id": "real/rd_t001/T_1",
+   "ncc": 1.183
+  },
+  "rc-a-long": {
+   "sid": "long-a",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/a-long",
+   "ncc": 1.252
+  },
+  "rc-a-short": {
+   "sid": "short-a",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/a-short",
+   "ncc": 1.291
+  },
+  "rc-air": {
+   "sid": "r-air",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/air",
+   "ncc": 1.261
+  },
+  "rc-ar": {
+   "sid": "r-ar",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/ar",
+   "ncc": 1.292
+  },
+  "rc-b": {
+   "sid": "stop-b",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/b",
+   "ncc": 1.304
+  },
+  "rc-ch": {
+   "sid": "digraph-ch",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/ch",
+   "ncc": 1.304
+  },
+  "rc-d": {
+   "sid": "stop-d",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/d",
+   "ncc": 1.279
+  },
+  "rc-e-long": {
+   "sid": "long-e",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/e-long",
+   "ncc": 1.24
+  },
+  "rc-e-short": {
+   "sid": "short-e",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/e-short",
+   "ncc": 1.304
+  },
+  "rc-ear": {
+   "sid": "r-ear",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/ear",
+   "ncc": 1.292
+  },
+  "rc-er": {
+   "sid": "r-er",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/er",
+   "ncc": 1.266
+  },
+  "rc-f": {
+   "sid": "cons-f",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/f",
+   "ncc": 1.304
+  },
+  "rc-g": {
+   "sid": "stop-g",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/g",
+   "ncc": 1.304
+  },
+  "rc-h": {
+   "sid": "cons-h",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/h",
+   "ncc": 1.304
+  },
+  "rc-i-long": {
+   "sid": "long-i",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/i-long",
+   "ncc": 1.216
+  },
+  "rc-i-short": {
+   "sid": "short-i",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/i-short",
+   "ncc": 1.304
+  },
+  "rc-j": {
+   "sid": "stop-j",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/j",
+   "ncc": 1.304
+  },
+  "rc-k": {
+   "sid": "stop-ck",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/k",
+   "ncc": 1.304
+  },
+  "rc-l": {
+   "sid": "cons-l",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/l",
+   "ncc": 1.213
+  },
+  "rc-m": {
+   "sid": "cons-m",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/m",
+   "ncc": 1.208
+  },
+  "rc-n": {
+   "sid": "cons-n",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/n",
+   "ncc": 1.193
+  },
+  "rc-ng": {
+   "sid": "digraph-ng",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/ng",
+   "ncc": 1.194
+  },
+  "rc-o-long": {
+   "sid": "long-o",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/o-long",
+   "ncc": 1.232
+  },
+  "rc-o-short": {
+   "sid": "short-o",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/o-short",
+   "ncc": 1.304
+  },
+  "rc-oi": {
+   "sid": "oi-oy",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/oi",
+   "ncc": 1.266
+  },
+  "rc-oo-long": {
+   "sid": "long-oo",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/oo-long",
+   "ncc": 1.224
+  },
+  "rc-oo-short": {
+   "sid": "short-oo",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/oo-short",
+   "ncc": 1.304
+  },
+  "rc-or": {
+   "sid": "r-or",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/or",
+   "ncc": 1.279
+  },
+  "rc-ow": {
+   "sid": "ow-ou",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/ow",
+   "ncc": 1.243
+  },
+  "rc-p": {
+   "sid": "stop-p",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/p",
+   "ncc": 1.398
+  },
+  "rc-qu": {
+   "sid": "extra-qu",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/qu",
+   "ncc": 1.304
+  },
+  "rc-r": {
+   "sid": "cons-r",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/r",
+   "ncc": 1.232
+  },
+  "rc-s": {
+   "sid": "cons-s",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/s",
+   "ncc": 1.187
+  },
+  "rc-schwa": {
+   "sid": "schwa",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/schwa",
+   "ncc": 1.304
+  },
+  "rc-sh": {
+   "sid": "digraph-sh",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/sh",
+   "ncc": 1.191
+  },
+  "rc-t": {
+   "sid": "stop-t",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/t",
+   "ncc": 1.304
+  },
+  "rc-th": {
+   "sid": "digraph-th-quiet",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/th",
+   "ncc": 1.266
+  },
+  "rc-th_v": {
+   "sid": "digraph-th-voiced",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/th_v",
+   "ncc": 1.207
+  },
+  "rc-u-short": {
+   "sid": "short-u",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/u-short",
+   "ncc": 1.464
+  },
+  "rc-v": {
+   "sid": "cons-v",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/v",
+   "ncc": 1.198
+  },
+  "rc-w": {
+   "sid": "cons-w",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/w",
+   "ncc": 1.292
+  },
+  "rc-x": {
+   "sid": "extra-x",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/x",
+   "ncc": 1.292
+  },
+  "rc-y": {
+   "sid": "cons-y",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/y",
+   "ncc": 1.243
+  },
+  "rc-z": {
+   "sid": "cons-z",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/z",
+   "ncc": 1.224
+  },
+  "rc-zh": {
+   "sid": "digraph-zh",
+   "spk": "rd_r001",
+   "real_id": "real/rd_r001/zh",
+   "ncc": 1.208
+  }
+ },
+ "click_cut_applied": 92,
+ "round1_converted": 244,
+ "drift_errors": 0,
+ "negatives": {
+  "jugnu_known_wrong": 23,
+  "letter_name": 156,
+  "added_vowel": 48,
+  "near_miss": 131
+ },
+ "manifest_rows": 1403
+}
