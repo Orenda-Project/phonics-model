@@ -19,3 +19,68 @@
 {"src": "ghls", "file": "u.ogg", "sid": "short-u", "nseg": 2, "segs": [[0.2, 1.16], [1.58, 1.7]], "total_s": 1.74, "reason": "several unlike segments in a clip meant to be one sound"}
 {"src": "ghls", "file": "w.ogg", "sid": "cons-w", "nseg": 2, "segs": [[0.28, 0.33], [0.52, 0.85]], "total_s": 1.47, "reason": "several unlike segments in a clip meant to be one sound"}
 {"src": "ghss", "file": "c.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)"}
+{"src": "bz", "file": "public__sounds__Phase5__Ew1.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__Ew2.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__Ey.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__Ph.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__U-E1.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__U-e2.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__Ue1.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__Ue2.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__Phase5__Wh.m4a", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "bz", "file": "public__sounds__e.m4a", "sid": "short-e", "nseg": 2, "segs": [[0.12, 0.94], [1.11, 1.35]], "total_s": 1.37, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "bz", "file": "public__sounds__i.m4a", "sid": "short-i", "nseg": 2, "segs": [[0.12, 1.1], [1.29, 1.4]], "total_s": 1.41, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"path": "clips2/spk_w102/stop-t_1.wav", "sid": "stop-t", "ipa": "t", "spk": "spk_w102", "accent": "unknown", "source": "GitHub yougotwill/phonics-esl", "url": "https://github.com/yougotwill/phonics-esl/tree/master/public/resources/sounds/group1/t.mp3", "site_label": "t", "licence": "none stated", "duration_s": 0.2, "cut": "repeated sound takes, example word skipped by position", "asr_text": "en.  kathryn  i'll be right back to you.  we'll have a look at the  next slide.  the second slide is right  on the bottom of the slide.  there's a lot of work to do  with the idea that the  slide is not open for the  slide.  there's a lot of work to do  with the slide.  but we're going to do a  slide.  it's a little bit different.", "gates": {"1 length": {"passed": false, "value": 0.175}, "2a lead silence": {"passed": true, "value": 0.01}, "2b ends in decay": {"passed": true, "value": -33.6}, "2c peak": {"passed": true, "value": -6.0}, "2d clipping": {"passed": true, "value": 0}, "2e active RMS": {"passed": true, "value": -24.100000381469727}, "3 one segment": {"passed": true, "value": 1}, "4a burst present": {"passed": true, "value": 45.4}, "4b release short": {"passed": true, "value": 0.0}, "5 unvoiced": {"passed": true, "value": 0.18}, "10 letter name": {"passed": false, "value": "en.  kathryn  i'll be right back to you.  we'll have a look at the  next slide.  the second slide is right  on the bottom of the slide.  there's a lot of work to do  with the idea that the  slide is not open for the  slide.  there's a lot of work to do  with the slide.  but we're going to do a  slide.  it's a little bit different."}, "11 phone recogniser": {"passed": null, "value": null}, "12 closeness": {"passed": null, "value": null}}, "flags": ["gate:1 length", "asr:word-or-name-heard(soft)"], "tier": "research", "round": 2, "open_licence": false, "gate_impl": "gates.py v0 with autocorrelation shim for Praat (approximate voicing/HNR)", "reason": "letter name heard: en.  kathryn  i'll be right back to you.  we'll have a look at the  next slide.  the second slide is right  on the bottom of the slide.  there's a lot of work to do  with the idea that the  slide is not open for the  slide.  there's a lot of work to do  with the slide.  but we're going to do a  slide.  it's a little bit different."}
+{"src": "od", "file": "a-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "awww.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "b-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "bell.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "buzzer.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "c-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "charge.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "d-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "e-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "f-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "g-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "h-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "i-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "j-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "k-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "l-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "m-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "n-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "o-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "p-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "q-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "q-sound.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "r-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "s-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "says.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "siren.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "t-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "u-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "v-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "victory1.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "victory2.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "w-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "whichLetterSays-2.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "whichLetterSays.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "whistle.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "wrong.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "x-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "y-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "od", "file": "z-name.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "jy", "file": "audio__soundletter__a.m4a", "sid": "short-a", "nseg": 4, "segs": [[1.08, 1.85], [2.56, 3.42], [4.4, 5.02], [5.35, 6.63]], "total_s": 7.06, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__b.m4a", "sid": "stop-b", "nseg": 4, "segs": [[0.12, 1.4], [1.55, 3.66], [3.83, 5.68], [5.95, 6.02]], "total_s": 6.04, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__d.m4a", "sid": "stop-d", "nseg": 4, "segs": [[0.11, 0.64], [0.8, 1.85], [2.01, 2.76], [3.22, 4.7]], "total_s": 4.74, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__g.m4a", "sid": "stop-g", "nseg": 5, "segs": [[0.05, 0.96], [1.25, 1.54], [1.71, 2.73], [2.88, 4.0], [4.35, 5.31]], "total_s": 5.31, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__o.m4a", "sid": "short-o", "nseg": 4, "segs": [[0.14, 1.0], [1.68, 2.72], [3.22, 3.86], [4.14, 4.5]], "total_s": 4.93, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__p.m4a", "sid": "stop-p", "nseg": 4, "segs": [[0.05, 0.2], [0.4, 2.53], [2.78, 3.51], [3.72, 4.2]], "total_s": 4.33, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__r.m4a", "sid": "cons-r", "nseg": 3, "segs": [[0.1, 0.2], [0.51, 1.9], [2.06, 4.53]], "total_s": 4.54, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__u.m4a", "sid": "short-u", "nseg": 8, "segs": [[0.26, 0.36], [0.53, 0.99], [1.2, 1.39], [1.62, 1.77], [1.98, 2.19], [2.39, 2.62], [3.05, 3.76], [4.1, 4.58]], "total_s": 4.65, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__w.m4a", "sid": "cons-w", "nseg": 4, "segs": [[0.07, 0.29], [0.47, 1.22], [1.76, 2.54], [3.2, 4.54]], "total_s": 5.1, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__x.m4a", "sid": "extra-x", "nseg": 6, "segs": [[0.72, 1.44], [2.02, 2.36], [2.51, 2.93], [3.43, 4.14], [4.63, 4.68], [4.83, 5.46]], "total_s": 5.72, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__y.m4a", "sid": "cons-y", "nseg": 5, "segs": [[0.27, 0.54], [0.86, 1.31], [1.58, 2.71], [3.04, 4.11], [4.44, 4.95]], "total_s": 4.99, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "jy", "file": "audio__soundletter__z.m4a", "sid": "cons-z", "nseg": 5, "segs": [[0.05, 1.27], [1.46, 1.61], [1.78, 3.48], [3.66, 4.49], [4.74, 5.58]], "total_s": 5.82, "reason": "several unlike segments in a clip meant to be one sound", "round": 2}
+{"src": "oo", "file": "Gz_new.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}
+{"src": "oo", "file": "yoo_new.mp3", "reason": "no sound id mapping (sound not in our 47 ids, or ambiguous)", "round": 2}

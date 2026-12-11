@@ -115,3 +115,60 @@ Only 2 clips (PolyU and Read Naturally, nobody else): long-a, long-i, long-o, oi
 
 On spark: `clips/`, `manifest.jsonl`, `rejects.jsonl`, `stats.json`, `coverage.csv`, `sources.csv`, `scripts/` (download, cut, gates, stats), `raw/` (original downloads, 11 MB).
 Local copy (text only): `manifest.jsonl`, `rejects.jsonl`, `stats.json`, `coverage.csv`, `sources.csv`, `sample_list.json`, `scripts/`, `sample/` (git-ignored with `clips/`).
+
+---
+
+# Round 2 (owner asleep; internal research tier, on spark only)
+
+Goal: more real speakers, each with a full or near-full set, plus the 8 thin sounds and US accents. About 30 web searches/fetches used of the ~50 budget. New clips are in `clips2/spk_w1xx/` on spark; rows in `manifest.jsonl` carry `"round": 2` and `"open_licence"`. Sources.csv has a `round` column; each round 2 row was written before that source was downloaded.
+
+## Sources kept (6) and new speakers (6, labels spk_w101 to spk_w106)
+
+| Source | Speaker | Accent | Clips | Sounds covered | Terms as stated |
+|---|---|---|---|---|---|
+| Oxford Owl Phonics "Sounds (phonemes)" page (one mp3 per phoneme) | spk_w106 | UK | 47 | 47 of 47 | none stated; (c) Oxford University Press; robots allows |
+| GitHub Masoud-EAL/LearntoRead (IPA phoneme wavs) | spk_w103 | British | 44 | 44 | none stated (GitHub "Other") |
+| GitHub Tabishsohail/buzzphonics (phase 2/3/5 m4a) | spk_w101 | UK | 55 | 43 | repo MIT; audio terms not separately stated |
+| GitHub yougotwill/phonics-esl (sound, repeats, word) | spk_w102 | not stated | 209 (about 5 takes per sound) | 41 | none stated |
+| GitHub OddbeakerLLC/phonics-speed-challenge | spk_w104 | not stated | 25 | 24 | repo GPL-2.0; audio terms not separately stated |
+| GitHub joy48poop/letter-sounds | spk_w105 | not stated | 14 | 13 | none stated |
+
+**New clips: 394** (the 209 from phonics-esl are repeat takes of one speaker, so about 41 distinct sounds). Round 2 clips cover all 47 sound ids. 49 clips had no automatic flag; most have at least one soft gate or Whisper flag (the v0 gates are guesses, see Round 1 limits). 65 items were rejected (50 not in our 47 ids, 14 multi-segment, 1 letter name); see `rejects.jsonl`.
+
+## The 8 thin sounds (new clips by speaker)
+
+| Sound | w101 | w102 | w103 | w106 | new total | was |
+|---|---|---|---|---|---|---|
+| long-a | 3 | 5 | 1 | 1 | 10 | 2 |
+| long-i | 3 | 5 | 1 | 1 | 10 | 2 |
+| long-o | 3 | 5 | 1 | 1 | 10 | 2 |
+| oi-oy | 2 | 5 | 1 | 1 | 9 | 2 |
+| ow-ou | 2 | 5 | 1 | 1 | 9 | 2 |
+| r-ear | 1 | 0 | 1 | 1 | 3 | 2 |
+| r-air | 1 | 0 | 0 | 1 | 2 | 2 |
+| r-ure | 1 | 0 | 0 | 1 | 2 | 2 |
+
+Real new speakers per thin sound: long-a/i/o, oi, ow now have 4 new voices (w102 only gives repeats of one voice). The three r-vowels (ear, air, ure) only have 2 to 3 new voices: still the thinnest.
+
+## Licensing
+
+Openly licensed share of round 2: **0 of 394**. Two repos carry MIT or GPL-2.0 for the code, but nothing says the audio is under it, so all round 2 clips are research-only. Overall (round 1 + 2): 43 CC BY-SA 3.0 and 18 CC BY-NC of 621 clips, about 10% open.
+
+## Skipped in round 2 (reason)
+
+toipa.org (robots Content-Signal `ai-train=no`); AMEP letter sounds (login, CC BY-ND); Western Cape Education eresource, phonicsinternational.com, curriculumassociates.com (403 bot block); Jolly Learning and Old Dalby school (video/song only); VoxForge, UCLA SPAPL, MIT OCW (words or CV syllables, not isolated sounds); Kaggle Chaski (login to download); several GitHub apps that use TTS voices (onatm/phonicorn, mzgh330/phonics-audio) or copy the Wikimedia files, or had no audio.
+
+## Honest limits for round 2
+
+- Nobody has listened to round 2. The sample page has a "Round 2" heading with 94 clips (up to 2 per sound, Oxford Owl, LearntoRead, buzzphonics).
+- No US-accent speaker found. UK or British: w101, w103, w106. w102, w104, w105 accents are not stated (listen before relying on them).
+- GitHub sets have unknown origin: some may be synthetic or text-to-speech. I could not tell. Check by ear before use.
+- LearntoRead uses IPA labels (no eə, ʊə, ə files), so r-air and r-ure have no w103 clip.
+- phonics-esl (w102) was cut by position (example word dropped); a few cuts may be off.
+- Process slip: during downloads two `gh_dl` chains ran at the same time for a short while, so for that period it was not strictly one request at a time (different hosts' files, still 2 s pauses per chain).
+- Downloads are to spark `raw2/`; GitHub source URLs include repo owner handles (public repo names) as provenance; no real names were written by me.
+- The v0 gates and Whisper flags are soft information only (80-100% of clips carry some flag).
+
+## Files (round 2)
+
+Spark: `clips2/`, `raw2/`, `manifest.jsonl` (621 rows, 394 round 2), `rejects.jsonl` (86), `sources.csv` (35 rows), `proc2a.log`, `proc2b.log`. Local text copy updated (`manifest.jsonl`, `rejects.jsonl`, `sources.csv`, `scripts/` refreshed with `run_round2.py`, `gh_dl.py`, `oo_dl.py`, `addsrc.py`, `process.py`); `sample/` and `clips2/` are git-ignored. Nothing committed.

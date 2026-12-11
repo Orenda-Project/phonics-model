@@ -45,14 +45,15 @@ def run(srckey,SOURCES):
     man=open(f"{out}/manifest.jsonl","a"); rej=open(f"{out}/rejects.jsonl","a")
     cnt={}
     tmp=tempfile.mkdtemp(dir=f"{out}/raw")
-    def reject(d): rej.write(json.dumps(d,ensure_ascii=False)+"\n"); rej.flush()
-    for fn in sorted(os.listdir(f"{out}/raw/{S['dir']}")):
+    def reject(d):
+        d["round"]=S.get("round",1); rej.write(json.dumps(d,ensure_ascii=False)+"\n"); rej.flush()
+    for fn in sorted(os.listdir(f"{out}/{S.get('rawroot','raw')}/{S['dir']}")):
         ms=S["map"](fn)
         if ms and not isinstance(ms,list): ms=[ms]
         if not ms:
             reject({"src":srckey,"file":fn,"reason":"no sound id mapping (sound not in our 47 ids, or ambiguous)"}); continue
         wav=f"{tmp}/{fn}.wav"
-        try: conv(f"{out}/raw/{S['dir']}/{fn}",wav)
+        try: conv(f"{out}/{S.get('rawroot','raw')}/{S['dir']}/{fn}",wav)
         except Exception as ex:
             reject({"src":srckey,"file":fn,"reason":"decode failed"}); continue
         y,_=sf.read(wav,dtype="float32")
@@ -66,6 +67,10 @@ def run(srckey,SOURCES):
                     takes=[segs[0]]; cut="first segment before example word"
                 else:
                     reject({**info,"reason":"sound+word not cleanly separable (segments=%d)"%len(segs)}); continue
+            elif S.get('pick'):
+                takes=S['pick'](fn,segs)
+                if not takes: reject({**info,'reason':'pick rule found no clean takes (segments=%d)'%len(segs)}); continue
+                cut='repeated sound takes, example word skipped by position'
             elif len(segs)==1:
                 takes=[segs[0]]
             else:
@@ -76,8 +81,8 @@ def run(srckey,SOURCES):
                     reject({**info,"reason":"several unlike segments in a clip meant to be one sound"}); continue
             for a,b in takes:
                 cnt[(spk,sid)]=cnt.get((spk,sid),0)+1
-                os.makedirs(f"{out}/clips/{spk}",exist_ok=True)
-                rel=f"clips/{spk}/{sid}_{cnt[(spk,sid)]}.wav"
+                os.makedirs(f"{out}/{S.get('clipsroot','clips')}/{spk}",exist_ok=True)
+                rel=f"{S.get('clipsroot','clips')}/{spk}/{sid}_{cnt[(spk,sid)]}.wav"
                 dur=write_clip(y,a,b,f"{out}/{rel}")
                 res=gates.run_gates(f"{out}/{rel}",sid,with_asr=True)
                 gv={r["gate"]:{"passed":r["passed"],"value":r["value"]} for r in res}
@@ -91,11 +96,11 @@ def run(srckey,SOURCES):
                 if gv.get("10 letter name",{}).get("passed") is False: flags.append("asr:word-or-name-heard(soft)")
                 if not words: flags.append("asr:nothing-heard")
                 row={"path":rel,"sid":sid,"ipa":IPA[sid][0],"spk":spk,"accent":S["accent"],"source":S["label"],"url":S["url"](fn),
-                     "site_label":label,"licence":S["licence"],"duration_s":round(dur,3),"cut":cut,"asr_text":asr,"gates":gv,"flags":flags,"tier":"research",
+                     "site_label":label,"licence":S["licence"],"duration_s":round(dur,3),"cut":cut,"asr_text":asr,"gates":gv,"flags":flags,"tier":"research","round":S.get("round",1),"open_licence":S.get("open",False),
                      "gate_impl":"gates.py v0 with autocorrelation shim for Praat (approximate voicing/HNR)"}
                 if hard:
                     reject({**row,"reason":"; ".join(hard)})
-                    os.rename(f"{out}/{rel}",f"{out}/clips/{spk}/_rejected_{os.path.basename(rel)}")
+                    os.rename(f"{out}/{rel}",f"{out}/{S.get('clipsroot','clips')}/{spk}/_rejected_{os.path.basename(rel)}")
                 else:
                     man.write(json.dumps(row,ensure_ascii=False)+"\n"); man.flush()
     print(srckey,"done",sum(cnt.values()),"clips")
