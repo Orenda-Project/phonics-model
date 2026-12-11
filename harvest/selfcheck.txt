@@ -1,0 +1,40 @@
+clips/spk_h004/stop-ck_2.wav       stop-ck            cues=O+T+S    whisper="" phones= flags=no_target
+clips/spk_h004/cons-m_2.wav        cons-m             cues=O+P      whisper="mm." phones=n flags=word,no_target
+clips/spk_h004/cons-w_3.wav        cons-w             cues=O+P+T+C  whisper="wuh" phones=w a flags=-
+clips/spk_h004/long-e_1.wav        long-e             cues=O+P      whisper="it." phones=i d flags=word
+clips/spk_h004/cons-m_3.wav        cons-m             cues=O+P      whisper="hmm" phones=m i flags=word
+clips/spk_h004/stop-t_1.wav        stop-t             cues=O+P      whisper="tch!" phones= flags=no_target
+clips/spk_h004/stop-t_2.wav        stop-t             cues=O+P      whisper="tch!" phones= flags=no_target
+clips/spk_h004/short-o_1.wav       short-o            cues=O+P      whisper="huh?" phones=ɑ flags=word
+clips/spk_h004/cons-s_16.wav       cons-s             cues=O+A      whisper="" phones= flags=no_target
+clips/spk_h004/cons-s_13.wav       cons-s             cues=O+A      whisper="" phones= flags=no_target
+clips/spk_h004/cons-s_15.wav       cons-s             cues=O+A      whisper="" phones= flags=no_target
+clips/spk_h017/cons-s_1.wav        cons-s             cues=O+T+A    whisper="ssssss" phones= flags=no_target
+clips/spk_h004/long-i_1.wav        long-i             cues=O+P      whisper="aye." phones=aɪ flags=word
+clips/spk_h004/long-e_5.wav        long-e             cues=O+P      whisper="e" phones=i flags=-
+clips/spk_h004/cons-w_5.wav        cons-w             cues=O+P+T+C  whisper="wha?" phones=w a flags=-
+clips/spk_h004/cons-n_5.wav        cons-n             cues=O+T+S    whisper="hmm?" phones= flags=word,no_target
+clips/spk_h004/cons-m_5.wav        cons-m             cues=O+S      whisper="hmm." phones= flags=word,no_target
+clips/spk_h004/stop-ck_1.wav       stop-ck            cues=O+T      whisper="" phones= flags=no_target
+clips/spk_h017/cons-s_2.wav        cons-s             cues=O+P+A    whisper="ehhhhh..." phones= flags=no_target
+clips/spk_h004/cons-n_3.wav        cons-n             cues=O+W+T    whisper="" phones= flags=no_target
+clips/spk_h004/long-i_3.wav        long-i             cues=O+P      whisper="i" phones=aɪ flags=-
+clips/spk_h004/long-e_6.wav        long-e             cues=O+P      whisper="e" phones=i flags=-
+clips/spk_h004/cons-r_1.wav        cons-r             cues=O+T      whisper="er" phones= flags=word,no_target
+clips/spk_h004/short-i_1.wav       short-i            cues=O~+T+C   whisper="oh!" phones= flags=word,no_target
+clips/spk_h004/short-e_5.wav       short-e            cues=O+W+P+T  whisper="eh?" phones=ɛ flags=word
+clips/spk_h004/cons-s_2.wav        cons-s             cues=O+A+C    whisper="" phones= flags=no_target
+clips/spk_h004/stop-t_4.wav        stop-t             cues=O+W+P    whisper="tch!" phones=t flags=-
+clips/spk_h004/cons-s_4.wav        cons-s             cues=O+A+C    whisper="" phones= flags=no_target
+clips/spk_h017/stop-p_1.wav        stop-p             cues=O+P+T    whisper="pah!" phones= flags=word,no_target
+clips/spk_h004/short-e_2.wav       short-e            cues=O+T      whisper="oh." phones= flags=word,no_target
+clips/spk_h004/stop-t_5.wav        stop-t             cues=O+W+P    whisper="tch!" phones=t flags=-
+clips/spk_h004/cons-s_14.wav       cons-s             cues=O+A      whisper="heh" phones= flags=word,no_target
+clips/spk_h001/short-e_2.wav       short-e            cues=O+P      whisper="ah." phones=ɛ flags=word
+clips/spk_h004/cons-n_2.wav        cons-n             cues=O+P      whisper="hmm?" phones= flags=word,no_target
+clips/spk_h004/cons-n_6.wav        cons-n             cues=O~+T+S   whisper="hmm." phones= flags=word,no_target
+clips/spk_h004/short-e_1.wav       short-e            cues=O+T      whisper="oh." phones= flags=word,no_target
+clips/spk_h004/stop-b_1.wav        stop-b             cues=O+P+T    whisper="" phones= flags=no_target
+clips/spk_h004/cons-s_11.wav       cons-s             cues=O+A+C    whisper="pfft!" phones= flags=no_target
+clips/spk_h004/cons-s_1.wav        cons-s             cues=O+A+S    whisper="pfft!" phones= flags=no_target
+clips/spk_h004/cons-w_6.wav        cons-w             cues=O+P+T+C  whisper="wah" phones=w aː flags=word
