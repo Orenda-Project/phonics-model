@@ -59,7 +59,7 @@ Folders on spark: `~/kamal/phonics-model/round2/{data,listener,speaker_tiny,spea
 - [ ] N2b Listener v4: pretrain on many real speakers (phones cut from open aligned speech incl. child speech; reuse earlier Sound Garden checker work on spark), then fine-tune on isolated clips
 - [ ] N3 Tiny speaker, own design, under 10 MB (`round2/speaker_tiny/RESULTS.md`)
 - [ ] N4 Small Piper speaker, about 20 MB, with round 1 diagnosis (`round2/speaker_piper/RESULTS.md`)
-- [ ] N1b More voices: 12-16 clean character voices x all approved source clips, via Kamal's own conversion setups, noise and drift filtered (`round2/voices/RESULTS.md`)
+- [x] N1b More voices DONE 2026-12-12 (`round2/voices/RESULTS.md`): 15 voices (8 women, 7 men, UK and US, 2 child-friendly), 4725 clips made, 2452 kept (52%), 863 of those marked test. Weakest under conversion: voiced th, v, zh, p, k. Nobody has listened. Listen page: `round2/voices/listen/index.html`
 - [x] N5 Tiny listener v3: `round2/listener/export/tiny_distill.onnx` 0.9 MB (to be redone from v4)
 - [ ] N6 Cross-test: frozen listener scores both speakers against held-out real clips; harsh critic picks
 - [ ] N7 Upload best speaker + listener to the HF repo with a round note
