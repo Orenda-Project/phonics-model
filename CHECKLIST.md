@@ -26,13 +26,26 @@ Spark folder: `~/kamal/phonics-model` (`ssh spark`, check load first, no sudo).
 
 ## Waiting on Kamal
 
-- [ ] K1 Go or no-go: download third-party phonics videos to spark (internal research only)
+- [x] K1 GO from Kamal 2026-12-11: harvest phonics videos to spark, research tier, internal only. He also said: use everything we have (human Drive clips, ReadingCraft, spark) to train; these stay research tier until K2 and licences are settled
 - [ ] K2 Consent of the human-clip speaker for training and calibration use
 - [ ] K3 Which Taleemabad channels and Drive folders we own outright
 - [ ] K4 Book the teacher: sitting 1 about 40 min, sitting 2 about 75 min; consent form signed
 - [ ] K5 GPL question for the Piper route (or accept "only our own model ships")
 - [ ] K6 Will the dataset and repo be public later?
 - [ ] K7 The 12 unapproved UK sounds from review 3, if remembered (file lost)
+
+## Gauntlet run (started 2026-12-11, Kamal: "do not stop, train it properly")
+
+Bar: the human teacher clips and the private reference-course clips. Measurable half: a sound-ID
+classifier trained on real clips must recognise the model's sounds as often as held-out real ones.
+Final gate is always Kamal and the teacher listening. Each round: build, machine critic, listen page.
+
+- [ ] G1 Harvest pipeline + pilot on spark (`harvest/`, `sources.csv`), then scale if yield is good
+- [ ] G2 Existing clips (human, reference course, earlier model takes) into one research-tier manifest
+- [ ] G3 Sound-ID classifier (the machine critic) with held-out accuracy reported
+- [ ] G4 Round 1 model: Piper fine-tune on the best single voice; all 47 sounds generated
+- [ ] G5 Round 1 critic report + listen page for Kamal
+- [ ] G6 Next rounds: fix the biggest gap, retrain, re-judge (log each round below)
 
 ## Next (not started)
 
