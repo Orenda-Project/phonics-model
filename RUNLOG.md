@@ -200,3 +200,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 ## 2026-12-12 RULE from Kamal: keep spark safe, no extra load
 - On spark: ONE of our training jobs at a time, 2-4 data workers, check load first, checkpoint often. No parallel ladders there (we had 7 runs with 8 workers each when it crashed). Extra runs go to Colab or the laptop.
 - When spark returns: do D4 backup first (light: file copy), then resume listener v7 run B only (the one with children's data); run A after it, not beside it. Do NOT run speaker r7 resume_all.sh there (it starts four trainings).
+
+## 2026-12-12 Kamal: "when spark is live start the training, speaker and listener"
+- Supersedes my "no speaker training on spark" note, within his light-load rule. Plan when the watcher fires:
+  1. uptime + nvidia-smi check; D4 backup (file copy).
+  2. Listener v7: ONE run (B, with children's data) from runs/B/step.txt, --workers 3.
+  3. Speaker r7: ONE student vocoder run (the ~13 MB pruned rung), --workers 3, checkpoints every 500 steps. Not resume_all.sh (four runs).
+  So at most 2 of our jobs on spark at once; further rungs go to Colab/laptop or wait their turn.
