@@ -159,3 +159,11 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Tiny v6 1/3 MB are WORSE than v5 tiny 3 MB (3500 steps, wrong teacher). App keeps v5 tiny. Big model only on spark: round2/listener_v6/export/listener_v6.pt (and _c3.pt).
 - NNCES children set was reported "not downloaded" by the builder but it IS complete on spark (12 GB); unused so far. Assessment set has no audio. US word set skipped (licence doubt).
 - Next: D2b listener v7 (proper tiny distil, phone-audio thresholds, NNCES, UK voice); speaker r5 still training vocoders.
+
+## 2026-12-12 afternoon: speaker r5 landed
+- Vocoder ladder (r4, retrain on clean speech, 2x, 4x, HiFi-GAN V3, iSTFTNet, source-filter): none beat r4; UTMOS ~1.4 for all vs 1.94 real. Runs were stopped at ~6k of 12k steps (shared GPU), so not a full-budget test. r4 vocoder kept.
+- Changed: pitch wobble 224 -> 155 cents (real ~146), schwa/short-oo shortened, Piper length-only recipe pass. Listener top-1 0.60 -> 0.62 (noise).
+- Finding: machine measures (UTMOS etc.) do NOT predict Kamal's "robotic" ticks. Only his ear can judge robotic. Stop optimising UTMOS.
+- Chaski gave the speaker 272 clean clips but no g, th, ng, v, z, zh.
+- Export: speaker_tiny/export/final5 (fp16 4.79 MB) -> HF speaker/tiny_r5. Page: round2/speaker_r5/listen/index.html (55 cards).
+- Next (D1c): staged listening page to locate the robotic source; Piper b/g retrain.
