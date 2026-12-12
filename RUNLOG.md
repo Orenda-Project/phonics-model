@@ -176,3 +176,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Piper: higher noise made it worse; b fixed only by strong retrain which broke ch; g not fixed; not exported.
 - Robotic meter: best single measures AUC 0.74-0.78 on Kamal's ticks, ~0.67 cross-validated; relative meter only.
 - Next D1d: pretrained full-size vocoder copy-synthesis test, then distil.
+
+## 2026-12-12 15:00: speaker r7 PARTIAL, spark OFFLINE since ~13:10
+- Spark unreachable (tailscale "offline"); not ours to restart. Listener v7 runs A/B/C (tiny distil from v6 c5; B and C include NNCES children) and speaker r7 student vocoders were mid-training. r7 students had no checkpoint (lost ~800 steps).
+- r7 ceiling test DONE (listener v6 verifier-ok on real clips, human/ReadingCraft): real 0.83/0.89; our tiny vocoder 0.17/0.43; HiFi-GAN universal 0.74/0.83; BigVGAN v2 0.74/0.89; BigVGAN base 0.74/0.87; Vocos 0.57/0.85; Griffin-Lim 0.61/0.80. A ~14 M-param vocoder keeps the score; int8/fp16 cost nothing. Listener also passes Griffin-Lim, so this is necessary, not proof.
+- BigVGAN behind the r5 acoustic model: ok 0.02 -> the blurred predicted mel is the next limit (vocoder must be trained on predicted/degraded mels, or acoustic model sharpened).
+- HiFi-GAN universal weights: licence not stated on the mirror -> unverified for shipping. BigVGAN is MIT.
+- RESUME when spark is back: round2/speaker_r7/scripts/resume_all.sh, then eval_rungs.sh p176 p248 p352 h512, collect_r7.py + r4 build_review_page.py, export7.py. Listener v7: restart train_tiny7.py from checkpoints (see round2/listener_v7/scripts, logs).
