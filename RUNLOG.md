@@ -214,3 +214,8 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Export round2/speaker_tiny/export/final7 (ONNX surgery on final5). Page round2/speaker_r7/listen/index.html (47 sounds: reference, r5, r7; 10 sounds with old-vs-new copy pairs).
 - p248 (6.7 MB) training on the laptop, ETA ~21:30. Scratch: /tmp/claude-1000/s/305642130852/scratchpad/r7 (ck_p352.pt).
 - Next biggest gap: the acoustic model's flat mel (sharpen it / train it with a GAN on mels / predict residual detail), not the vocoder.
+
+## 2026-12-12 20:25: Kamal: stop training on the laptop, wait for spark
+- Killed p248 (6.7 MB vocoder) at ~step 2,700; checkpoint at step 2,500 kept: /tmp/claude-1000/s/305642130852/scratchpad/r7/ck_p248.pt (scratchpad can be cleared by a reboot; ck_p352.pt there too, already exported as final7).
+- RULE: no training on Kamal's laptop without asking first. Laptop disk 1.8 GB free.
+- Everything is paused for spark. Watcher b72eqree5 fires when spark answers. Then: load check, read system logs for why it went down, D4 backup, ONE listener v7 run (B from step.txt, 3 workers) + ONE speaker run, light.
