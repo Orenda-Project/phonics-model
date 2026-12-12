@@ -1,0 +1,1154 @@
+{
+ "round": "r6",
+ "title": "Speaker round 6: where does it start to sound robotic?",
+ "faults": [
+  "robotic",
+  "background noise"
+ ],
+ "sounds": [
+  {
+   "sid": "stop-p",
+   "letters": "p",
+   "example": "pig",
+   "ipa": "p",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/stop-p.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/stop-p.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/stop-p.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/stop-p.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/stop-p.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/stop-p.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/stop-p.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "letters": "b",
+   "example": "bat",
+   "ipa": "b",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/stop-b.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/stop-b.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/stop-b.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/stop-b.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/stop-b.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/stop-b.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "c7h_piper_bg",
+     "label": "7h. Piper retrained a little with real b and g clips",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7h_piper_bg/stop-b.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-g",
+   "letters": "g",
+   "example": "gap",
+   "ipa": "\u0261",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/stop-g.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/stop-g.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/stop-g.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/stop-g.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/stop-g.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/stop-g.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "c7h_piper_bg",
+     "label": "7h. Piper retrained a little with real b and g clips",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7h_piper_bg/stop-g.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-t",
+   "letters": "t",
+   "example": "tap",
+   "ipa": "t",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/stop-t.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/stop-t.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/stop-t.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/stop-t.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/stop-t.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/stop-t.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/stop-t.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "letters": "s",
+   "example": "sun",
+   "ipa": "s",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/cons-s.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-s.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/cons-s.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/cons-s.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/cons-s.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/cons-s.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/cons-s.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "letters": "f",
+   "example": "fan",
+   "ipa": "f",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/cons-f.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-f.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/cons-f.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/cons-f.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/cons-f.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/cons-f.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/cons-f.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "letters": "sh",
+   "example": "ship",
+   "ipa": "\u0283",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (ReadingCraft clip)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/digraph-sh.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/digraph-sh.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/digraph-sh.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/digraph-sh.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/digraph-sh.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/digraph-sh.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/digraph-sh.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-m",
+   "letters": "m",
+   "example": "map",
+   "ipa": "m",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/cons-m.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-m.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/cons-m.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/cons-m.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/cons-m.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/cons-m.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/cons-m.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-n",
+   "letters": "n",
+   "example": "net",
+   "ipa": "n",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/cons-n.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-n.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/cons-n.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/cons-n.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/cons-n.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/cons-n.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/cons-n.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-l",
+   "letters": "l",
+   "example": "leg",
+   "ipa": "l",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/cons-l.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-l.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/cons-l.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/cons-l.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/cons-l.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/cons-l.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/cons-l.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "short-a",
+   "letters": "a",
+   "example": "cat",
+   "ipa": "\u00e6",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/short-a.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/short-a.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/short-a.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/short-a.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/short-a.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/short-a.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/short-a.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "long-i",
+   "letters": "igh, i-e",
+   "example": "kite",
+   "ipa": "a\u026a",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (ReadingCraft clip)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/long-i.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/long-i.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/long-i.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/long-i.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/long-i.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/long-i.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/long-i.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "short-o",
+   "letters": "o",
+   "example": "hot",
+   "ipa": "\u0252",
+   "refs": [],
+   "models": [
+    {
+     "key": "s1_real",
+     "label": "1. Real recording (human teacher take)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s1_real/short-o.wav",
+     "note": "A real person. The model's target of quality."
+    },
+    {
+     "key": "s2_real_voc",
+     "label": "2. The same real recording through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/short-o.wav",
+     "note": "Real clip turned into a mel picture and pitch, then audio again by our tiny vocoder. No acoustic model."
+    },
+    {
+     "key": "s3_train",
+     "label": "3. A typical training clip (Alice voice, voice-converted)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s3_train/short-o.wav",
+     "note": "What the models were taught to copy."
+    },
+    {
+     "key": "s4_train_voc",
+     "label": "4. That training clip through our vocoder only",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s4_train_voc/short-o.wav",
+     "note": "Same step as 2, on the training clip."
+    },
+    {
+     "key": "s5_tiny",
+     "label": "5. Tiny model, round 5 (Alice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s5_tiny/short-o.wav",
+     "note": "Acoustic model + vocoder, 4.8 MB."
+    },
+    {
+     "key": "s6_piper",
+     "label": "6. Piper model, round 5 recipe",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/s6_piper/short-o.wav",
+     "note": "VITS, 19.5 MB, noise settings as round 5."
+    },
+    {
+     "key": "c7a_real_ft",
+     "label": "7a. Tiny trained on real recordings only (fine-tuned at low rate; ReadingCraft voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7a_real_ft/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "c7b_sharp",
+     "label": "7b. Tiny trained to keep the mel sharper (variance + GAN loss; Alice voice)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7b_sharp/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "c7c_real_sharp",
+     "label": "7c. Tiny: real recordings only + sharper mel",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7c_real_sharp/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "c7d_pitch",
+     "label": "7d. Tiny round 5 with natural pitch jitter added",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7d_pitch/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "c7e_real_sharp_pitch",
+     "label": "7e. Tiny 7c plus natural pitch jitter",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7e_real_sharp_pitch/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "c7f_piper_n667",
+     "label": "7f. Piper with more randomness (noise 0.667 / 0.8)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7f_piper_n667/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "c7g_piper_n40",
+     "label": "7g. Piper with some randomness (noise 0.4 / 0.5)",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r6/listen_raw/c7g_piper_n40/short-o.wav",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "intro": "Tell me at which step it starts to sound robotic. Each card is one sound. Play the clips from 1 to 6 in order: 1 a real recording, 2 the same recording played back through our small vocoder (the part that turns a picture of the sound into audio), 3 a typical clip the models learned from (a voice-converted clip, Alice voice), 4 that clip through the same vocoder, 5 our tiny model (round 5), 6 our Piper model (round 5). Then 7a to 7h are new tries. For every clip press Correct, Close or Wrong for the SOUND, and tick robotic and/or background noise if you hear them. Real recordings can be ticked too (so we know your baseline). Nothing is pre-marked. Download my review saves speaker_r6_review_<date>.json: put it in round2/reviews/."
+}

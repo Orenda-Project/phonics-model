@@ -1,0 +1,23 @@
+train items 1691 voices 30
+acoustic params 632274
+init from ck/ac_v5c.pt
+/home/taleemabad/kamal/phonics-model/round2/speaker_tiny/../speaker_r6/scripts/train_ac6.py:119: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if step % 250 == 0: print(f"step {step} loss {loss.item():.4f} gv {float(gvl):.3f} gan_g {float(gl):.3f} d {float(dl_):.3f} t {time.time()-t0:.0f}s", flush=True)
+step 0 loss 1.9797 gv 0.127 gan_g 0.000 d 0.000 t 1s
+step 250 loss 1.4843 gv 0.115 gan_g 0.000 d 0.000 t 29s
+step 500 loss 1.7269 gv 0.118 gan_g 0.824 d 0.560 t 64s
+step 750 loss 2.1693 gv 0.122 gan_g 0.870 d 0.387 t 100s
+step 1000 loss 2.3269 gv 0.122 gan_g 0.827 d 0.473 t 136s
+step 1250 loss 1.6458 gv 0.103 gan_g 0.703 d 0.535 t 174s
+step 1500 loss 1.9020 gv 0.144 gan_g 0.850 d 0.401 t 213s
+step 1750 loss 2.2200 gv 0.115 gan_g 0.704 d 0.494 t 252s
+step 2000 loss 2.2476 gv 0.122 gan_g 1.042 d 0.396 t 290s
+step 2250 loss 2.3850 gv 0.117 gan_g 0.973 d 0.396 t 327s
+step 2500 loss 1.7795 gv 0.110 gan_g 0.819 d 0.413 t 363s
+step 2750 loss 1.5622 gv 0.089 gan_g 0.794 d 0.433 t 400s
+step 3000 loss 2.1070 gv 0.098 gan_g 0.861 d 0.395 t 438s
+step 3250 loss 1.7462 gv 0.112 gan_g 0.871 d 0.354 t 474s
+step 3500 loss 2.0599 gv 0.093 gan_g 1.158 d 0.371 t 508s
+step 3750 loss 1.7982 gv 0.104 gan_g 0.771 d 0.363 t 542s
+saved

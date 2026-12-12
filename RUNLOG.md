@@ -167,3 +167,12 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Chaski gave the speaker 272 clean clips but no g, th, ng, v, z, zh.
 - Export: speaker_tiny/export/final5 (fp16 4.79 MB) -> HF speaker/tiny_r5. Page: round2/speaker_r5/listen/index.html (55 cards).
 - Next (D1c): staged listening page to locate the robotic source; Piper b/g retrain.
+
+## 2026-12-12 midday: speaker r6 landed (spark rebooted ~11:55, no files lost; listener v7 builder restarted its runs)
+- Staged page round2/speaker_r6/listen/index.html: real -> real through vocoder -> training clip -> model output, for Kamal to say where robotic starts.
+- Key machine finding (listener v6 verifier): real clips 0.83-0.89 accepted; SAME clips through the tiny vocoder only 0.17-0.43; tiny r5 output 0.19. So the vocoder is the measured bottleneck (r5 ladder runs were all half-trained tiny ones).
+- Acoustic mel is flatter than targets (0.43x roughness); r5 pitch smoothing removed micro-variation (0.57x real), fixed-seed jitter restores it.
+- Candidate 7c (real-only fine-tune + sharper mel): top-1 0.43 / ok 0.32 vs r5 0.40 / 0.19 -> final6. INTERNAL ONLY (ReadingCraft clips in training; memorises few real clips).
+- Piper: higher noise made it worse; b fixed only by strong retrain which broke ch; g not fixed; not exported.
+- Robotic meter: best single measures AUC 0.74-0.78 on Kamal's ticks, ~0.67 cross-validated; relative meter only.
+- Next D1d: pretrained full-size vocoder copy-synthesis test, then distil.

@@ -1,0 +1,14 @@
+train items 425 voices 30
+acoustic params 632274
+init from ck/ac_v5c.pt
+step 0 loss 1.5758 gv 0.000 gan_g 0.000 d 0.000 t 1s
+step 250 loss 1.2635 gv 0.000 gan_g 0.000 d 0.000 t 22s
+step 500 loss 1.4842 gv 0.000 gan_g 0.000 d 0.000 t 49s
+step 750 loss 1.7830 gv 0.000 gan_g 0.000 d 0.000 t 77s
+step 1000 loss 1.7202 gv 0.000 gan_g 0.000 d 0.000 t 106s
+step 1250 loss 1.3015 gv 0.000 gan_g 0.000 d 0.000 t 134s
+step 1500 loss 1.7728 gv 0.000 gan_g 0.000 d 0.000 t 163s
+step 1750 loss 1.5386 gv 0.000 gan_g 0.000 d 0.000 t 192s
+step 2000 loss 1.4492 gv 0.000 gan_g 0.000 d 0.000 t 223s
+step 2250 loss 1.6692 gv 0.000 gan_g 0.000 d 0.000 t 254s
+saved

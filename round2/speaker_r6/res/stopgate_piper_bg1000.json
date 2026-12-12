@@ -1,0 +1,1 @@
+{"stop-p": {"draws": 1, "passed": true}, "stop-b": {"draws": 1, "passed": true}, "stop-t": {"draws": 1, "passed": true}, "stop-d": {"draws": 1, "passed": true}, "stop-ck": {"draws": 1, "passed": true}, "stop-g": {"draws": 1, "passed": false}, "stop-j": {"draws": 1, "passed": true}, "digraph-ch": {"draws": 1, "passed": true}}
