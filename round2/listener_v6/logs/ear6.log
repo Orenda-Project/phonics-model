@@ -1,0 +1,13 @@
+{'correct': 27, 'close': 126, 'wrong': 35} 31
+| listener | accept correct @10 | accept close @10 | accept WRONG @10 | accept WRONG @5 | accept wrong (12 hard sounds) @10 | AUC correct vs wrong | AUC correct+close vs wrong |
+|---|---|---|---|---|---|---|---|
+| v4_big | 70 | 23 | 3 | 0 | 3 | 0.91 | 0.82 |
+| v5_armD_big | 74 | 53 | 11 | 3 | 10 | 0.92 | 0.81 |
+| v6_c3_classifier | 63 | 19 | 0 | 0 | 0 | 0.89 | 0.78 |
+| v6_c5_classifier (+Chaski) | 33 | 8 | 3 | 0 | 3 | 0.92 | 0.78 |
+| v6_c3_verifier (big) | 78 | 25 | 0 | 0 | 0 | 0.92 | 0.78 |
+| v6_c5_verifier (+Chaski, big) = CHOSEN | 63 | 25 | 0 | 0 | 0 | 0.90 | 0.80 |
+| v4_tiny 1MB | 78 | 50 | 9 | 3 | 6 | 0.92 | 0.81 |
+| v5_tiny 3MB (verifier head) | 78 | 63 | 23 | 9 | 23 | 0.86 | 0.79 |
+| v6_tiny 1MB (verifier head) | 63 | 39 | 6 | 0 | 3 | 0.89 | 0.76 |
+| v6_tiny 3MB (verifier head) | 81 | 51 | 14 | 3 | 13 | 0.90 | 0.77 |

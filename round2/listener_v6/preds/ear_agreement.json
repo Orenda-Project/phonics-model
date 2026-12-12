@@ -1,0 +1,128 @@
+{
+ "v4_big": {
+  "AUC_correct_vs_wrong": 0.9058201058201059,
+  "AUC_correct_or_close_vs_wrong": 0.8201680672268907,
+  "accept_correct@0.1": 0.7037037037037037,
+  "accept_close@0.1": 0.23015873015873015,
+  "accept_wrong@0.1": 0.02857142857142857,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.03225806451612903,
+  "accept_correct@0.05": 0.37037037037037035,
+  "accept_close@0.05": 0.11904761904761904,
+  "accept_wrong@0.05": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v5_armD_big": {
+  "AUC_correct_vs_wrong": 0.9174603174603174,
+  "AUC_correct_or_close_vs_wrong": 0.8117647058823529,
+  "accept_correct@0.1": 0.7407407407407407,
+  "accept_close@0.1": 0.5317460317460317,
+  "accept_wrong@0.1": 0.11428571428571428,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.0967741935483871,
+  "accept_correct@0.05": 0.7407407407407407,
+  "accept_close@0.05": 0.373015873015873,
+  "accept_wrong@0.05": 0.02857142857142857,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v6_c3_classifier": {
+  "AUC_correct_vs_wrong": 0.8899470899470899,
+  "AUC_correct_or_close_vs_wrong": 0.7818860877684407,
+  "accept_correct@0.1": 0.6296296296296297,
+  "accept_close@0.1": 0.19047619047619047,
+  "accept_wrong@0.1": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.0,
+  "accept_correct@0.05": 0.3333333333333333,
+  "accept_close@0.05": 0.10317460317460317,
+  "accept_wrong@0.05": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v6_c5_classifier (+Chaski)": {
+  "AUC_correct_vs_wrong": 0.9174603174603174,
+  "AUC_correct_or_close_vs_wrong": 0.7785247432306256,
+  "accept_correct@0.1": 0.3333333333333333,
+  "accept_close@0.1": 0.07936507936507936,
+  "accept_wrong@0.1": 0.02857142857142857,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.03225806451612903,
+  "accept_correct@0.05": 0.25925925925925924,
+  "accept_close@0.05": 0.03968253968253968,
+  "accept_wrong@0.05": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v6_c3_verifier (big)": {
+  "AUC_correct_vs_wrong": 0.9216931216931217,
+  "AUC_correct_or_close_vs_wrong": 0.7759103641456583,
+  "accept_correct@0.1": 0.7777777777777778,
+  "accept_close@0.1": 0.24603174603174602,
+  "accept_wrong@0.1": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.0,
+  "accept_correct@0.05": 0.7037037037037037,
+  "accept_close@0.05": 0.11904761904761904,
+  "accept_wrong@0.05": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v6_c5_verifier (+Chaski, big) = CHOSEN": {
+  "AUC_correct_vs_wrong": 0.8962962962962963,
+  "AUC_correct_or_close_vs_wrong": 0.7981325863678805,
+  "accept_correct@0.1": 0.6296296296296297,
+  "accept_close@0.1": 0.25396825396825395,
+  "accept_wrong@0.1": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.0,
+  "accept_correct@0.05": 0.5555555555555556,
+  "accept_close@0.05": 0.12698412698412698,
+  "accept_wrong@0.05": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v4_tiny 1MB": {
+  "AUC_correct_vs_wrong": 0.9164021164021164,
+  "AUC_correct_or_close_vs_wrong": 0.8067226890756303,
+  "accept_correct@0.1": 0.7777777777777778,
+  "accept_close@0.1": 0.5,
+  "accept_wrong@0.1": 0.08571428571428572,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.06451612903225806,
+  "accept_correct@0.05": 0.5185185185185185,
+  "accept_close@0.05": 0.30952380952380953,
+  "accept_wrong@0.05": 0.02857142857142857,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.03225806451612903
+ },
+ "v5_tiny 3MB (verifier head)": {
+  "AUC_correct_vs_wrong": 0.8645502645502645,
+  "AUC_correct_or_close_vs_wrong": 0.7932773109243697,
+  "accept_correct@0.1": 0.7777777777777778,
+  "accept_close@0.1": 0.626984126984127,
+  "accept_wrong@0.1": 0.22857142857142856,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.22580645161290322,
+  "accept_correct@0.05": 0.7407407407407407,
+  "accept_close@0.05": 0.48412698412698413,
+  "accept_wrong@0.05": 0.08571428571428572,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.06451612903225806
+ },
+ "v6_tiny 1MB (verifier head)": {
+  "AUC_correct_vs_wrong": 0.8931216931216931,
+  "AUC_correct_or_close_vs_wrong": 0.7637721755368814,
+  "accept_correct@0.1": 0.6296296296296297,
+  "accept_close@0.1": 0.3888888888888889,
+  "accept_wrong@0.1": 0.05714285714285714,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.03225806451612903,
+  "accept_correct@0.05": 0.48148148148148145,
+  "accept_close@0.05": 0.20634920634920634,
+  "accept_wrong@0.05": 0.0,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "v6_tiny 3MB (verifier head)": {
+  "AUC_correct_vs_wrong": 0.8994708994708994,
+  "AUC_correct_or_close_vs_wrong": 0.7703081232492998,
+  "accept_correct@0.1": 0.8148148148148148,
+  "accept_close@0.1": 0.5079365079365079,
+  "accept_wrong@0.1": 0.14285714285714285,
+  "accept_wrong_on_12_hard_sounds@0.1": 0.12903225806451613,
+  "accept_correct@0.05": 0.4444444444444444,
+  "accept_close@0.05": 0.19047619047619047,
+  "accept_wrong@0.05": 0.02857142857142857,
+  "accept_wrong_on_12_hard_sounds@0.05": 0.0
+ },
+ "_counts": {
+  "correct": 27,
+  "close": 126,
+  "wrong": 35
+ },
+ "_wrong_on_hard": 31
+}

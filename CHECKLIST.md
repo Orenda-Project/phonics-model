@@ -98,5 +98,6 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 ## Day run 2026-12-12 (Kamal: do not stop)
 - [x] D1 Speaker round 4 2026-12-12 (`round2/speaker_r4/RESULTS.md`, review page `round2/speaker_r4/listen/index.html`, reviews go in `round2/reviews/`): stops by listener: Piper 1/7 -> 5/7 (recipe only: shorter stops + gate, all 47: 60% -> 68%), tiny Alice 1/7 -> 3/7. Noise floor gated (tiny -46 dB, Piper -60 dB). ROBOTIC NOT FIXED in tiny: its small sound generator is the cause (real clip through it already sounds degraded). Still wrong: Piper b g; tiny g ck. UNHEARD
 - [ ] D1b Speaker round 5: replace/upgrade the tiny speaker's sound generator (robotic), Piper b and g
-- [ ] D2 Listener v6: clean the test set, more real isolated speakers from open sources, letter-name and noise negatives; output `round2/listener_v6/RESULTS.md`
+- [x] D2 Listener v6 (done 2026-12-12: target NOT met, 67% correct accepted; tiny students worse than v5 tiny, keep v5 tiny in app): clean the test set, more real isolated speakers from open sources, letter-name and noise negatives; output `round2/listener_v6/RESULTS.md`
+- [ ] D2b Listener v7: distil tiny properly from the v6 chosen model (8000+ steps), calibrate thresholds for phone-quality audio (Chaski accept only 43%), use NNCES children (download finished), fix UK voice
 - [ ] D3 Cross-test again with the new listener and new speakers; upload both to HF; loop while scores still move

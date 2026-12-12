@@ -1,0 +1,23 @@
+args {'name': 'c5_chk', 'data': 'hil,r2,r3,chk', 'steps': 800, 'bs': 32, 'init': '/home/taleemabad/kamal/phonics-model/round2/listener_v4/v5/runs/s1_xlsr/stage1.pt', 'mix': '', 'lr_enc': 2e-05, 'smooth': 0.1, 'workers': 12, 'seed': 0}
+train real clips web 1524 hillenbrand 1140 speakers 154 vowel tails 579
+mix [0.22, 0.14, 0.08, 0.14, 0.42]
+step 50/800 loss 2.972 acc 0.301 116s
+step 100/800 loss 2.440 acc 0.414 233s
+step 150/800 loss 2.371 acc 0.439 341s
+step 200/800 loss 2.372 acc 0.441 448s
+step 250/800 loss 2.316 acc 0.433 555s
+step 300/800 loss 2.257 acc 0.480 662s
+step 350/800 loss 2.232 acc 0.489 769s
+step 400/800 loss 2.248 acc 0.481 876s
+step 450/800 loss 2.180 acc 0.503 984s
+step 500/800 loss 2.186 acc 0.496 1091s
+step 550/800 loss 2.146 acc 0.520 1198s
+step 600/800 loss 2.110 acc 0.523 1305s
+step 650/800 loss 2.192 acc 0.508 1412s
+step 700/800 loss 2.149 acc 0.516 1519s
+step 750/800 loss 2.154 acc 0.511 1626s
+step 800/800 loss 2.154 acc 0.530 1734s
+saved; scoring
+c5_chk[p] T1c top1 66 top3 87 AC10 17 AC5 12 | Hchild top1 97 AC10 72 | Hadult top1 96 | macroAW10 5 AW5 3 LNrej10 100 | LN:0 AV:5 NEAR:0 ART:15 | SS 0 | childPh 50
+ 
+done

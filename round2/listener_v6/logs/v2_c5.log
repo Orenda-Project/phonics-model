@@ -1,0 +1,7 @@
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+rows 81800 {np.str_('true'): 26640, np.str_('true_phone'): 40000, np.str_('bad'): 15160}
+seed 0 loss 0.3654
+seed 1 loss 0.367
+seed 2 loss 0.3656
+saved ver_c5_chk

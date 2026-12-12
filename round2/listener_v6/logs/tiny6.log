@@ -1,0 +1,67 @@
+args {'teacher': 'runs/c3_hil_r2_r3/final.pt', 'enc': 'xlsr', 'verifier': 'runs/c3_hil_r2_r3/verifier.pt', 'name': 't6', 'data': 'hil,r2,r3', 'steps': 3500, 'bs': 64, 'lr': 0.002, 'workers': 14, 'mix': '', 'T': 2.0, 'sizes': '1mb,3mb', 'no_eval': False}
+train real clips web 941 hillenbrand 1140 speakers 114 vowel tails 579
+mix [0.22, 0.14, 0.08, 0.14, 0.42]
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+/home/taleemabad/kamal/sound-garden-listen/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+step 100/3500 1mb:2.941 3mb:2.910 26s
+step 200/3500 1mb:2.849 3mb:2.735 51s
+step 300/3500 1mb:2.681 3mb:2.434 76s
+step 400/3500 1mb:2.461 3mb:2.278 100s
+step 500/3500 1mb:2.331 3mb:2.184 125s
+step 600/3500 1mb:2.236 3mb:2.101 150s
+step 700/3500 1mb:2.169 3mb:2.049 175s
+step 800/3500 1mb:2.140 3mb:1.984 200s
+step 900/3500 1mb:2.110 3mb:1.963 225s
+step 1000/3500 1mb:2.053 3mb:1.924 249s
+step 1100/3500 1mb:2.025 3mb:1.862 274s
+step 1200/3500 1mb:1.993 3mb:1.838 299s
+step 1300/3500 1mb:1.952 3mb:1.805 326s
+step 1400/3500 1mb:1.945 3mb:1.789 353s
+step 1500/3500 1mb:1.920 3mb:1.768 379s
+step 1600/3500 1mb:1.904 3mb:1.754 406s
+step 1700/3500 1mb:1.891 3mb:1.731 431s
+step 1800/3500 1mb:1.844 3mb:1.704 456s
+step 1900/3500 1mb:1.854 3mb:1.692 480s
+step 2000/3500 1mb:1.826 3mb:1.686 505s
+step 2100/3500 1mb:1.826 3mb:1.666 530s
+step 2200/3500 1mb:1.785 3mb:1.634 555s
+step 2300/3500 1mb:1.795 3mb:1.632 589s
+step 2400/3500 1mb:1.760 3mb:1.610 622s
+step 2500/3500 1mb:1.778 3mb:1.622 647s
+step 2600/3500 1mb:1.754 3mb:1.596 671s
+step 2700/3500 1mb:1.774 3mb:1.608 696s
+step 2800/3500 1mb:1.743 3mb:1.583 721s
+step 2900/3500 1mb:1.737 3mb:1.577 745s
+step 3000/3500 1mb:1.730 3mb:1.568 771s
+step 3100/3500 1mb:1.711 3mb:1.555 835s
+step 3200/3500 1mb:1.722 3mb:1.564 972s
+step 3300/3500 1mb:1.723 3mb:1.556 1066s
+step 3400/3500 1mb:1.735 3mb:1.554 1228s
+step 3500/3500 1mb:1.724 3mb:1.560 1393s
+training done
