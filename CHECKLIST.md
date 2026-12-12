@@ -65,9 +65,9 @@ Folders on spark: `~/kamal/phonics-model/round2/{data,listener,speaker_tiny,spea
 - [x] N4 Small Piper speaker 2026-12-12 (`round2/speaker_piper/RESULTS.md`): 19.5 MB int8 ONNX (alba medium quantised; no English x_low base exists). Round 1 causes found: Piper's default noise settings, noisy converted clips, wrong symbol for short e, too few clips. Judge: round 2 0.37/0.73 vs real 0.43/0.75; NOT clearly better than round 1 with calm settings (0.45/0.65). Stops now 0.41 s. Faults: ch k t p hiss, z loses buzz. Nobody has listened. Listen: `round2/speaker_piper/listen/index.html`. On HF: `speaker/piper_r2b/`
 - [x] N1b More voices DONE 2026-12-12 (`round2/voices/RESULTS.md`): 15 voices (8 women, 7 men, UK and US, 2 child-friendly), 4725 clips made, 2452 kept (52%), 863 of those marked test. Weakest under conversion: voiced th, v, zh, p, k. Nobody has listened. Listen page: `round2/voices/listen/index.html`
 - [x] N5 Tiny listener v3: `round2/listener/export/tiny_distill.onnx` 0.9 MB (to be redone from v4)
-- [ ] N6 Cross-test: frozen listener scores both speakers against held-out real clips; harsh critic picks
-- [ ] N7 Upload best speaker + listener to the HF repo with a round note
-- [ ] N8 Morning summary + listening pages for Kamal
+- [x] N6 Cross-test 2026-12-12 (`round2/crosstest/RESULTS.md`, page `round2/crosstest/listen/index.html`): listener hears Piper r2b 60% top-1, tiny r3 Alice 51%, real unseen clips 52% (64% without the doubtful source). Piper vs tiny Alice: no measurable difference (inside noise). Tiny's other voices are clearly worse (32-40%). Both fail: b, g, p, ck, j, ch, l, schwa, short oo, short u. Stops are the weak class (each speaker gets 1 of 7). Listener never flags noise, so it cannot judge the noise Kamal heard
+- [x] N7 HF private repo has: speaker/piper_r2b, speaker/tiny_r2, speaker/tiny_r3, listener/v3_tiny, v4_tiny, v5_tiny, README with a line per round
+- [x] N8 Morning summary given in chat 2026-12-12; pages to hear: round2/crosstest/listen, round2/speaker_piper/listen, round2/speaker_tiny/listen, round2/voices/listen, webharvest/sample (Round 2 part)
 
 Rule: the listener never trains on speaker output; it is frozen when judging. Kamal's ear is the final gate.
 
