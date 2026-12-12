@@ -183,3 +183,11 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - BigVGAN behind the r5 acoustic model: ok 0.02 -> the blurred predicted mel is the next limit (vocoder must be trained on predicted/degraded mels, or acoustic model sharpened).
 - HiFi-GAN universal weights: licence not stated on the mirror -> unverified for shipping. BigVGAN is MIT.
 - RESUME when spark is back: round2/speaker_r7/scripts/resume_all.sh, then eval_rungs.sh p176 p248 p352 h512, collect_r7.py + r4 build_review_page.py, export7.py. Listener v7: restart train_tiny7.py from checkpoints (see round2/listener_v7/scripts, logs).
+
+## 2026-12-12 15:10: listener v7 INTERIM (spark offline, hard-rebooted twice today)
+- Tiny distil A/B stopped at step 2500/8000; checkpoints on spark only. Resume: train_tiny7.py --init A --start $(cat runs/A/step.txt) (B same with --packs work/nnces), then export_tiny7.py, eval_model7.sh, make_export7.py, report7.py, rewrite RESULTS.md.
+- Calibrated big model (v6 c5): T1c 74% accepted / 7% wrong; Chaski held-out 56% / 14%; NNCES child cuts 43% / 9%. Chaski ceiling is NOT thresholds: clips with consonant + added vowel are labelled correct there (Chaski "correct" != teacher ruling).
+- NNCES: CC0, 43,512 phone cuts, 50 children (35/5/10 split). Child-trained verifier: child accept 43% -> 71% at 11% wrong, but Chaski falls 56% -> 33%. Labels not ear-checked.
+- US-words Kaggle set: skipped for good (scraped from a commercial site).
+- Ear agreement (big + new verifier): accepts 59% of Kamal's correct, 28% close, 3% wrong.
+- Target (80% at 10%) still not met by any model.
