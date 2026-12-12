@@ -1,0 +1,2015 @@
+{
+ "sounds": [
+  {
+   "sid": "stop-p",
+   "letters": "p",
+   "example": "pig",
+   "ipa": "p",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/stop-p.wav",
+     "note": "noise floor -10 dB, naturalness 1.39"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-p.wav",
+     "note": "noise floor -53 dB, naturalness 1.38"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-p.wav",
+     "note": "noise floor -47 dB, naturalness 1.51; machine listener: p=0.07, heard as r-ar"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-p.wav",
+     "note": "noise floor -82 dB, naturalness 1.40; machine listener: p=0.85, heard as stop-p"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-p.wav",
+     "note": "noise floor -24 dB, naturalness 1.38; machine listener: p=0.01, heard as cons-h"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-p.wav",
+     "note": "noise floor -35 dB, naturalness 1.37; machine listener: p=0.41, heard as cons-h"
+    }
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "letters": "b",
+   "example": "bat",
+   "ipa": "b",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/stop-b.wav",
+     "note": "noise floor -38 dB, naturalness 2.15"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-b.wav",
+     "note": "noise floor -52 dB, naturalness 2.69"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-b.wav",
+     "note": "noise floor -57 dB, naturalness 1.48; machine listener: p=0.01, heard as short-u"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-b.wav",
+     "note": "noise floor -122 dB, naturalness 1.68; machine listener: p=0.01, heard as short-u"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-b.wav",
+     "note": "noise floor -49 dB, naturalness 1.36; machine listener: p=0.02, heard as cons-v"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-b.wav",
+     "note": "noise floor -57 dB, naturalness 1.38; machine listener: p=0.20, heard as stop-g"
+    }
+   ]
+  },
+  {
+   "sid": "stop-t",
+   "letters": "t",
+   "example": "tap",
+   "ipa": "t",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/stop-t.wav",
+     "note": "noise floor -26 dB, naturalness 1.72"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-t.wav",
+     "note": "noise floor -55 dB, naturalness 1.45"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-t.wav",
+     "note": "noise floor -59 dB, naturalness 1.40; machine listener: p=0.01, heard as digraph-sh"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-t.wav",
+     "note": "noise floor -122 dB, naturalness 1.39; machine listener: p=0.89, heard as stop-t"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-t.wav",
+     "note": "noise floor -34 dB, naturalness 1.38; machine listener: p=0.71, heard as stop-t"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-t.wav",
+     "note": "noise floor -57 dB, naturalness 1.37; machine listener: p=0.91, heard as stop-t"
+    }
+   ]
+  },
+  {
+   "sid": "stop-d",
+   "letters": "d",
+   "example": "dog",
+   "ipa": "d",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/stop-d.wav",
+     "note": "noise floor -39 dB, naturalness 2.60"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-d.wav",
+     "note": "noise floor -51 dB, naturalness 3.38"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-d.wav",
+     "note": "noise floor -60 dB, naturalness 2.38; machine listener: p=0.51, heard as stop-d"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-d.wav",
+     "note": "noise floor -121 dB, naturalness 2.44; machine listener: p=0.94, heard as stop-d"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-d.wav",
+     "note": "noise floor -46 dB, naturalness 1.38; machine listener: p=0.01, heard as r-er"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-d.wav",
+     "note": "noise floor -53 dB, naturalness 1.58; machine listener: p=0.27, heard as stop-d"
+    }
+   ]
+  },
+  {
+   "sid": "stop-ck",
+   "letters": "c, k, ck",
+   "example": "kit",
+   "ipa": "k",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/stop-ck.wav",
+     "note": "noise floor -50 dB, naturalness 1.42"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-ck.wav",
+     "note": "noise floor -56 dB, naturalness 1.39"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-ck.wav",
+     "note": "noise floor -60 dB, naturalness 1.34; machine listener: p=0.01, heard as digraph-th-quiet"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-ck.wav",
+     "note": "noise floor -58 dB, naturalness 1.41; machine listener: p=0.83, heard as stop-ck"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-ck.wav",
+     "note": "noise floor -51 dB, naturalness 1.36; machine listener: p=0.09, heard as extra-x"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-ck.wav",
+     "note": "noise floor -55 dB, naturalness 1.36; machine listener: p=0.02, heard as stop-t"
+    }
+   ]
+  },
+  {
+   "sid": "stop-g",
+   "letters": "g",
+   "example": "gap",
+   "ipa": "\u0261",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/stop-g.wav",
+     "note": "noise floor -39 dB, naturalness 1.98"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-g.wav",
+     "note": "noise floor -51 dB, naturalness 2.50"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-g.wav",
+     "note": "noise floor -60 dB, naturalness 2.42; machine listener: p=0.01, heard as r-air"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-g.wav",
+     "note": "noise floor -78 dB, naturalness 1.45; machine listener: p=0.00, heard as short-e"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-g.wav",
+     "note": "noise floor -49 dB, naturalness 1.36; machine listener: p=0.03, heard as r-ear"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-g.wav",
+     "note": "noise floor -56 dB, naturalness 1.37; machine listener: p=0.01, heard as schwa"
+    }
+   ]
+  },
+  {
+   "sid": "stop-j",
+   "letters": "j, g (gem)",
+   "example": "jam",
+   "ipa": "d\u0292",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-j.wav",
+     "note": "noise floor -55 dB, naturalness 2.56"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/stop-j.wav",
+     "note": "noise floor -58 dB, naturalness 3.85; machine listener: p=0.06, heard as digraph-ch"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/stop-j.wav",
+     "note": "noise floor -56 dB, naturalness 2.91; machine listener: p=0.84, heard as stop-j"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/stop-j.wav",
+     "note": "noise floor -27 dB, naturalness 1.35; machine listener: p=0.06, heard as digraph-ch"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/stop-j.wav",
+     "note": "noise floor -54 dB, naturalness 1.42; machine listener: p=0.65, heard as stop-j"
+    }
+   ]
+  },
+  {
+   "sid": "digraph-ch",
+   "letters": "ch",
+   "example": "chip",
+   "ipa": "t\u0283",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-ch.wav",
+     "note": "noise floor -53 dB, naturalness 1.38"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/digraph-ch.wav",
+     "note": "noise floor -55 dB, naturalness 1.86; machine listener: p=0.03, heard as digraph-sh"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/digraph-ch.wav",
+     "note": "noise floor -44 dB, naturalness 1.62; machine listener: p=0.92, heard as digraph-ch"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/digraph-ch.wav",
+     "note": "noise floor -42 dB, naturalness 1.35; machine listener: p=0.03, heard as stop-ck"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/digraph-ch.wav",
+     "note": "noise floor -38 dB, naturalness 1.38; machine listener: p=0.15, heard as digraph-sh"
+    }
+   ]
+  },
+  {
+   "sid": "cons-w",
+   "letters": "w",
+   "example": "wet",
+   "ipa": "w",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-w.wav",
+     "note": "noise floor -38 dB, naturalness 2.24"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-w.wav",
+     "note": "noise floor -40 dB, naturalness 2.14"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-w.wav",
+     "note": "noise floor -15 dB, naturalness 2.29; machine listener: p=0.90, heard as cons-w"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-w.wav",
+     "note": "noise floor -11 dB, naturalness 2.20; machine listener: p=0.83, heard as cons-w"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-w.wav",
+     "note": "noise floor -35 dB, naturalness 1.41; machine listener: p=0.82, heard as cons-w"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-w.wav",
+     "note": "noise floor -28 dB, naturalness 1.42; machine listener: p=0.51, heard as cons-w"
+    }
+   ]
+  },
+  {
+   "sid": "cons-y",
+   "letters": "y",
+   "example": "yes",
+   "ipa": "j",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-y.wav",
+     "note": "noise floor -40 dB, naturalness 3.38"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-y.wav",
+     "note": "noise floor -38 dB, naturalness 2.47"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-y.wav",
+     "note": "noise floor -46 dB, naturalness 3.04; machine listener: p=0.96, heard as cons-y"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-y.wav",
+     "note": "noise floor -39 dB, naturalness 1.90; machine listener: p=0.91, heard as cons-y"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-y.wav",
+     "note": "noise floor -37 dB, naturalness 1.35; machine listener: p=0.29, heard as cons-y"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-y.wav",
+     "note": "noise floor -67 dB, naturalness 1.36; machine listener: p=0.50, heard as cons-y"
+    }
+   ]
+  },
+  {
+   "sid": "extra-qu",
+   "letters": "qu",
+   "example": "queen",
+   "ipa": "kw",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/extra-qu.wav",
+     "note": "noise floor -26 dB, naturalness 2.07"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/extra-qu.wav",
+     "note": "noise floor -48 dB, naturalness 1.37"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/extra-qu.wav",
+     "note": "noise floor -60 dB, naturalness 2.98; machine listener: p=0.66, heard as extra-qu"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/extra-qu.wav",
+     "note": "noise floor -122 dB, naturalness 2.96; machine listener: p=0.67, heard as extra-qu"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/extra-qu.wav",
+     "note": "noise floor -34 dB, naturalness 1.36; machine listener: p=0.50, heard as extra-qu"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/extra-qu.wav",
+     "note": "noise floor -63 dB, naturalness 1.35; machine listener: p=0.61, heard as extra-qu"
+    }
+   ]
+  },
+  {
+   "sid": "extra-x",
+   "letters": "x",
+   "example": "box",
+   "ipa": "ks",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/extra-x.wav",
+     "note": "noise floor -12 dB, naturalness 1.35"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/extra-x.wav",
+     "note": "noise floor -40 dB, naturalness 1.36"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/extra-x.wav",
+     "note": "noise floor -39 dB, naturalness 1.39; machine listener: p=0.91, heard as extra-x"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/extra-x.wav",
+     "note": "noise floor -74 dB, naturalness 1.42; machine listener: p=0.85, heard as extra-x"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/extra-x.wav",
+     "note": "noise floor -50 dB, naturalness 1.39; machine listener: p=0.87, heard as extra-x"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/extra-x.wav",
+     "note": "noise floor -68 dB, naturalness 1.36; machine listener: p=0.90, heard as extra-x"
+    }
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "letters": "f",
+   "example": "fan",
+   "ipa": "f",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-f.wav",
+     "note": "noise floor -6 dB, naturalness 1.40"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-f.wav",
+     "note": "noise floor -36 dB, naturalness 1.65"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-f.wav",
+     "note": "noise floor -47 dB, naturalness 1.42; machine listener: p=0.13, heard as cons-s"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-f.wav",
+     "note": "noise floor -32 dB, naturalness 1.39; machine listener: p=0.09, heard as cons-s"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-f.wav",
+     "note": "noise floor -15 dB, naturalness 1.40; machine listener: p=0.55, heard as cons-f"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-f.wav",
+     "note": "noise floor -46 dB, naturalness 1.37; machine listener: p=0.26, heard as digraph-th-quiet"
+    }
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "letters": "s",
+   "example": "sun",
+   "ipa": "s",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-s.wav",
+     "note": "noise floor -21 dB, naturalness 1.57"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-s.wav",
+     "note": "noise floor -32 dB, naturalness 1.38"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-s.wav",
+     "note": "noise floor -21 dB, naturalness 1.55; machine listener: p=0.81, heard as cons-s"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-s.wav",
+     "note": "noise floor -14 dB, naturalness 1.39; machine listener: p=0.85, heard as cons-s"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-s.wav",
+     "note": "noise floor -42 dB, naturalness 1.35; machine listener: p=0.68, heard as cons-s"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-s.wav",
+     "note": "noise floor -48 dB, naturalness 1.39; machine listener: p=0.63, heard as cons-s"
+    }
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "letters": "sh",
+   "example": "ship",
+   "ipa": "\u0283",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-sh.wav",
+     "note": "noise floor -28 dB, naturalness 1.30"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/digraph-sh.wav",
+     "note": "noise floor -14 dB, naturalness 1.51; machine listener: p=0.98, heard as digraph-sh"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/digraph-sh.wav",
+     "note": "noise floor -19 dB, naturalness 1.36; machine listener: p=0.97, heard as digraph-sh"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/digraph-sh.wav",
+     "note": "noise floor -28 dB, naturalness 1.44; machine listener: p=0.94, heard as digraph-sh"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/digraph-sh.wav",
+     "note": "noise floor -27 dB, naturalness 1.38; machine listener: p=0.87, heard as digraph-sh"
+    }
+   ]
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "letters": "th (thin)",
+   "example": "thin",
+   "ipa": "\u03b8",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-th-quiet.wav",
+     "note": "noise floor -29 dB, naturalness 2.44"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/digraph-th-quiet.wav",
+     "note": "noise floor -43 dB, naturalness 1.35; machine listener: p=0.52, heard as digraph-th-quiet"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/digraph-th-quiet.wav",
+     "note": "noise floor -123 dB, naturalness 1.33; machine listener: p=0.30, heard as cons-f"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/digraph-th-quiet.wav",
+     "note": "noise floor -28 dB, naturalness 1.38; machine listener: p=0.54, heard as digraph-th-quiet"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/digraph-th-quiet.wav",
+     "note": "noise floor -66 dB, naturalness 1.43; machine listener: p=0.42, heard as digraph-th-quiet"
+    }
+   ]
+  },
+  {
+   "sid": "cons-v",
+   "letters": "v",
+   "example": "van",
+   "ipa": "v",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-v.wav",
+     "note": "noise floor -16 dB, naturalness 1.37"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-v.wav",
+     "note": "noise floor -28 dB, naturalness 1.38"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-v.wav",
+     "note": "noise floor -12 dB, naturalness 1.36; machine listener: p=0.40, heard as cons-v"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-v.wav",
+     "note": "noise floor -12 dB, naturalness 1.36; machine listener: p=0.37, heard as cons-v"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-v.wav",
+     "note": "noise floor -29 dB, naturalness 1.36; machine listener: p=0.03, heard as cons-n"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-v.wav",
+     "note": "noise floor -33 dB, naturalness 1.31; machine listener: p=0.01, heard as digraph-ng"
+    }
+   ]
+  },
+  {
+   "sid": "cons-z",
+   "letters": "z",
+   "example": "zip",
+   "ipa": "z",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-z.wav",
+     "note": "noise floor -35 dB, naturalness 1.41"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-z.wav",
+     "note": "noise floor -32 dB, naturalness 1.70; machine listener: p=0.86, heard as cons-z"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-z.wav",
+     "note": "noise floor -32 dB, naturalness 1.73; machine listener: p=0.86, heard as cons-z"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-z.wav",
+     "note": "noise floor -38 dB, naturalness 1.31; machine listener: p=0.01, heard as cons-n"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-z.wav",
+     "note": "noise floor -33 dB, naturalness 1.33; machine listener: p=0.00, heard as cons-m"
+    }
+   ]
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "letters": "th (this)",
+   "example": "feather",
+   "ipa": "\u00f0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-th-voiced.wav",
+     "note": "noise floor -31 dB, naturalness 1.42"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/digraph-th-voiced.wav",
+     "note": "noise floor -20 dB, naturalness 1.45; machine listener: p=0.07, heard as cons-v"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/digraph-th-voiced.wav",
+     "note": "noise floor -20 dB, naturalness 1.44; machine listener: p=0.08, heard as cons-v"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/digraph-th-voiced.wav",
+     "note": "noise floor -33 dB, naturalness 1.36; machine listener: p=0.18, heard as cons-n"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/digraph-th-voiced.wav",
+     "note": "noise floor -24 dB, naturalness 1.32; machine listener: p=0.04, heard as cons-n"
+    }
+   ]
+  },
+  {
+   "sid": "digraph-zh",
+   "letters": "zh (s in measure)",
+   "example": "treasure",
+   "ipa": "\u0292",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-zh.wav",
+     "note": "noise floor -31 dB, naturalness 1.68"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/digraph-zh.wav",
+     "note": "noise floor -10 dB, naturalness 1.60; machine listener: p=0.89, heard as digraph-zh"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/digraph-zh.wav",
+     "note": "noise floor -10 dB, naturalness 1.60; machine listener: p=0.89, heard as digraph-zh"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/digraph-zh.wav",
+     "note": "noise floor -40 dB, naturalness 1.50; machine listener: p=0.02, heard as cons-n"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/digraph-zh.wav",
+     "note": "noise floor -36 dB, naturalness 1.43; machine listener: p=0.22, heard as digraph-zh"
+    }
+   ]
+  },
+  {
+   "sid": "cons-h",
+   "letters": "h",
+   "example": "hat",
+   "ipa": "h",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-h.wav",
+     "note": "noise floor -21 dB, naturalness 1.41"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-h.wav",
+     "note": "noise floor -45 dB, naturalness 1.41"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-h.wav",
+     "note": "noise floor -42 dB, naturalness 1.33; machine listener: p=0.87, heard as cons-h"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-h.wav",
+     "note": "noise floor -35 dB, naturalness 1.34; machine listener: p=0.27, heard as cons-h"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-h.wav",
+     "note": "noise floor -41 dB, naturalness 1.39; machine listener: p=0.87, heard as cons-h"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-h.wav",
+     "note": "noise floor -67 dB, naturalness 1.40; machine listener: p=0.95, heard as cons-h"
+    }
+   ]
+  },
+  {
+   "sid": "cons-m",
+   "letters": "m",
+   "example": "map",
+   "ipa": "m",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-m.wav",
+     "note": "noise floor -35 dB, naturalness 1.91"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-m.wav",
+     "note": "noise floor -35 dB, naturalness 1.57"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-m.wav",
+     "note": "noise floor -23 dB, naturalness 1.31; machine listener: p=0.16, heard as cons-n"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-m.wav",
+     "note": "noise floor -23 dB, naturalness 1.32; machine listener: p=0.16, heard as cons-n"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-m.wav",
+     "note": "noise floor -45 dB, naturalness 1.32; machine listener: p=0.38, heard as cons-m"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-m.wav",
+     "note": "noise floor -35 dB, naturalness 1.31; machine listener: p=0.70, heard as cons-m"
+    }
+   ]
+  },
+  {
+   "sid": "cons-n",
+   "letters": "n",
+   "example": "net",
+   "ipa": "n",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-n.wav",
+     "note": "noise floor -33 dB, naturalness 1.66"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-n.wav",
+     "note": "noise floor -35 dB, naturalness 1.68"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-n.wav",
+     "note": "noise floor -38 dB, naturalness 1.42; machine listener: p=0.03, heard as cons-v"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-n.wav",
+     "note": "noise floor -38 dB, naturalness 1.44; machine listener: p=0.03, heard as cons-v"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-n.wav",
+     "note": "noise floor -41 dB, naturalness 1.33; machine listener: p=0.19, heard as cons-m"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-n.wav",
+     "note": "noise floor -10 dB, naturalness 1.30; machine listener: p=0.27, heard as digraph-ng"
+    }
+   ]
+  },
+  {
+   "sid": "digraph-ng",
+   "letters": "ng",
+   "example": "ring",
+   "ipa": "\u014b",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-ng.wav",
+     "note": "noise floor -30 dB, naturalness 1.46"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/digraph-ng.wav",
+     "note": "noise floor -43 dB, naturalness 1.41; machine listener: p=0.16, heard as cons-m"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/digraph-ng.wav",
+     "note": "noise floor -121 dB, naturalness 1.41; machine listener: p=0.15, heard as cons-m"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/digraph-ng.wav",
+     "note": "noise floor -34 dB, naturalness 1.29; machine listener: p=0.37, heard as digraph-ng"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/digraph-ng.wav",
+     "note": "noise floor -34 dB, naturalness 1.31; machine listener: p=0.20, heard as cons-m"
+    }
+   ]
+  },
+  {
+   "sid": "cons-l",
+   "letters": "l",
+   "example": "leg",
+   "ipa": "l",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-l.wav",
+     "note": "noise floor -23 dB, naturalness 1.96"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-l.wav",
+     "note": "noise floor -29 dB, naturalness 1.41"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-l.wav",
+     "note": "noise floor -13 dB, naturalness 1.93; machine listener: p=0.01, heard as digraph-zh"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-l.wav",
+     "note": "noise floor -13 dB, naturalness 1.86; machine listener: p=0.01, heard as digraph-zh"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-l.wav",
+     "note": "noise floor -55 dB, naturalness 1.36; machine listener: p=0.03, heard as long-oo"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-l.wav",
+     "note": "noise floor -119 dB, naturalness 1.35; machine listener: p=0.02, heard as digraph-ng"
+    }
+   ]
+  },
+  {
+   "sid": "cons-r",
+   "letters": "r",
+   "example": "red",
+   "ipa": "\u0279",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/cons-r.wav",
+     "note": "noise floor -30 dB, naturalness 2.19"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-r.wav",
+     "note": "noise floor -36 dB, naturalness 1.46"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/cons-r.wav",
+     "note": "noise floor -46 dB, naturalness 1.74; machine listener: p=0.49, heard as cons-r"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/cons-r.wav",
+     "note": "noise floor -119 dB, naturalness 1.52; machine listener: p=0.49, heard as cons-r"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/cons-r.wav",
+     "note": "noise floor -29 dB, naturalness 1.38; machine listener: p=0.04, heard as r-er"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/cons-r.wav",
+     "note": "noise floor -25 dB, naturalness 1.33; machine listener: p=0.48, heard as cons-r"
+    }
+   ]
+  },
+  {
+   "sid": "short-a",
+   "letters": "a",
+   "example": "cat",
+   "ipa": "\u00e6",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/short-a.wav",
+     "note": "noise floor -40 dB, naturalness 2.41"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-a.wav",
+     "note": "noise floor -26 dB, naturalness 1.83"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/short-a.wav",
+     "note": "noise floor -45 dB, naturalness 1.56; machine listener: p=0.35, heard as short-a"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/short-a.wav",
+     "note": "noise floor -47 dB, naturalness 1.54; machine listener: p=0.35, heard as short-a"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/short-a.wav",
+     "note": "noise floor -41 dB, naturalness 1.33; machine listener: p=0.56, heard as short-a"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/short-a.wav",
+     "note": "noise floor -67 dB, naturalness 1.35; machine listener: p=0.44, heard as short-a"
+    }
+   ]
+  },
+  {
+   "sid": "short-e",
+   "letters": "e",
+   "example": "bed",
+   "ipa": "e",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/short-e.wav",
+     "note": "noise floor -33 dB, naturalness 3.06"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-e.wav",
+     "note": "noise floor -61 dB, naturalness 1.44"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/short-e.wav",
+     "note": "noise floor -51 dB, naturalness 1.49; machine listener: p=0.66, heard as short-e"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/short-e.wav",
+     "note": "noise floor -120 dB, naturalness 1.41; machine listener: p=0.68, heard as short-e"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/short-e.wav",
+     "note": "noise floor -45 dB, naturalness 1.32; machine listener: p=0.42, heard as short-e"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/short-e.wav",
+     "note": "noise floor -47 dB, naturalness 1.31; machine listener: p=0.09, heard as r-air"
+    }
+   ]
+  },
+  {
+   "sid": "short-i",
+   "letters": "i",
+   "example": "pin",
+   "ipa": "\u026a",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/short-i.wav",
+     "note": "noise floor -26 dB, naturalness 1.72"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-i.wav",
+     "note": "noise floor -59 dB, naturalness 1.55"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/short-i.wav",
+     "note": "noise floor -57 dB, naturalness 1.47; machine listener: p=0.76, heard as short-i"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/short-i.wav",
+     "note": "noise floor -123 dB, naturalness 1.49; machine listener: p=0.75, heard as short-i"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/short-i.wav",
+     "note": "noise floor -45 dB, naturalness 1.41; machine listener: p=0.27, heard as short-i"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/short-i.wav",
+     "note": "noise floor -51 dB, naturalness 1.40; machine listener: p=0.03, heard as long-oo"
+    }
+   ]
+  },
+  {
+   "sid": "short-o",
+   "letters": "o",
+   "example": "hot",
+   "ipa": "\u0252",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/short-o.wav",
+     "note": "noise floor -34 dB, naturalness 2.78"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-o.wav",
+     "note": "noise floor -59 dB, naturalness 2.06"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/short-o.wav",
+     "note": "noise floor -57 dB, naturalness 1.97; machine listener: p=0.04, heard as r-or"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/short-o.wav",
+     "note": "noise floor -122 dB, naturalness 1.98; machine listener: p=0.04, heard as r-or"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/short-o.wav",
+     "note": "noise floor -46 dB, naturalness 1.34; machine listener: p=0.82, heard as short-o"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/short-o.wav",
+     "note": "noise floor -35 dB, naturalness 1.34; machine listener: p=0.27, heard as r-ar"
+    }
+   ]
+  },
+  {
+   "sid": "short-u",
+   "letters": "u",
+   "example": "cup",
+   "ipa": "\u028c",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/human/short-u.wav",
+     "note": "noise floor -32 dB, naturalness 2.01"
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-u.wav",
+     "note": "noise floor -71 dB, naturalness 1.81"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/short-u.wav",
+     "note": "noise floor -55 dB, naturalness 1.58; machine listener: p=0.08, heard as r-ar"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/short-u.wav",
+     "note": "noise floor -122 dB, naturalness 1.60; machine listener: p=0.08, heard as r-ar"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/short-u.wav",
+     "note": "noise floor -53 dB, naturalness 1.38; machine listener: p=0.03, heard as r-ar"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/short-u.wav",
+     "note": "noise floor -74 dB, naturalness 1.32; machine listener: p=0.01, heard as r-ar"
+    }
+   ]
+  },
+  {
+   "sid": "short-oo",
+   "letters": "oo (book)",
+   "example": "book",
+   "ipa": "\u028a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-oo.wav",
+     "note": "noise floor -63 dB, naturalness 2.01"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/short-oo.wav",
+     "note": "noise floor -58 dB, naturalness 1.95; machine listener: p=0.07, heard as r-or"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/short-oo.wav",
+     "note": "noise floor -126 dB, naturalness 1.72; machine listener: p=0.07, heard as r-or"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/short-oo.wav",
+     "note": "noise floor -34 dB, naturalness 1.38; machine listener: p=0.02, heard as r-or"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/short-oo.wav",
+     "note": "noise floor -35 dB, naturalness 1.34; machine listener: p=0.02, heard as r-or"
+    }
+   ]
+  },
+  {
+   "sid": "long-a",
+   "letters": "ai, a-e",
+   "example": "rain",
+   "ipa": "e\u026a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-a.wav",
+     "note": "noise floor -39 dB, naturalness 2.66"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/long-a.wav",
+     "note": "noise floor -27 dB, naturalness 2.41; machine listener: p=0.94, heard as long-a"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/long-a.wav",
+     "note": "noise floor -27 dB, naturalness 2.40; machine listener: p=0.94, heard as long-a"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/long-a.wav",
+     "note": "noise floor -43 dB, naturalness 1.50; machine listener: p=0.89, heard as long-a"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/long-a.wav",
+     "note": "noise floor -31 dB, naturalness 1.50; machine listener: p=0.92, heard as long-a"
+    }
+   ]
+  },
+  {
+   "sid": "long-e",
+   "letters": "ee, ea",
+   "example": "seed",
+   "ipa": "i\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-e.wav",
+     "note": "noise floor -70 dB, naturalness 1.44"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/long-e.wav",
+     "note": "noise floor -16 dB, naturalness 1.65; machine listener: p=0.69, heard as long-e"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/long-e.wav",
+     "note": "noise floor -16 dB, naturalness 1.65; machine listener: p=0.70, heard as long-e"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/long-e.wav",
+     "note": "noise floor -21 dB, naturalness 1.39; machine listener: p=0.61, heard as long-e"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/long-e.wav",
+     "note": "noise floor -42 dB, naturalness 1.40; machine listener: p=0.53, heard as long-e"
+    }
+   ]
+  },
+  {
+   "sid": "long-i",
+   "letters": "igh, i-e",
+   "example": "kite",
+   "ipa": "a\u026a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-i.wav",
+     "note": "noise floor -39 dB, naturalness 2.50"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/long-i.wav",
+     "note": "noise floor -19 dB, naturalness 1.57; machine listener: p=0.92, heard as long-i"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/long-i.wav",
+     "note": "noise floor -19 dB, naturalness 1.55; machine listener: p=0.91, heard as long-i"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/long-i.wav",
+     "note": "noise floor -43 dB, naturalness 1.40; machine listener: p=0.26, heard as oi-oy"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/long-i.wav",
+     "note": "noise floor -36 dB, naturalness 1.48; machine listener: p=0.46, heard as long-i"
+    }
+   ]
+  },
+  {
+   "sid": "long-o",
+   "letters": "oa, o-e",
+   "example": "boat",
+   "ipa": "\u0259\u028a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-o.wav",
+     "note": "noise floor -34 dB, naturalness 1.54"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/long-o.wav",
+     "note": "noise floor -16 dB, naturalness 1.51; machine listener: p=0.85, heard as long-o"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/long-o.wav",
+     "note": "noise floor -16 dB, naturalness 1.51; machine listener: p=0.86, heard as long-o"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/long-o.wav",
+     "note": "noise floor -41 dB, naturalness 1.38; machine listener: p=0.04, heard as cons-m"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/long-o.wav",
+     "note": "noise floor -35 dB, naturalness 1.33; machine listener: p=0.01, heard as cons-m"
+    }
+   ]
+  },
+  {
+   "sid": "long-oo",
+   "letters": "oo (moon)",
+   "example": "moon",
+   "ipa": "u\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-oo.wav",
+     "note": "noise floor -38 dB, naturalness 3.09"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/long-oo.wav",
+     "note": "noise floor -50 dB, naturalness 1.39; machine listener: p=0.20, heard as long-oo"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/long-oo.wav",
+     "note": "noise floor -119 dB, naturalness 1.34; machine listener: p=0.19, heard as long-oo"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/long-oo.wav",
+     "note": "noise floor -34 dB, naturalness 1.31; machine listener: p=0.02, heard as cons-n"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/long-oo.wav",
+     "note": "noise floor -42 dB, naturalness 1.32; machine listener: p=0.04, heard as cons-n"
+    }
+   ]
+  },
+  {
+   "sid": "aw-au",
+   "letters": "aw, au",
+   "example": "saw",
+   "ipa": "\u0254\u02d0",
+   "refs": [],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/aw-au.wav",
+     "note": "noise floor -44 dB, naturalness 1.47; machine listener: p=0.12, heard as r-or"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/aw-au.wav",
+     "note": "noise floor -44 dB, naturalness 1.51; machine listener: p=0.12, heard as r-or"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/aw-au.wav",
+     "note": "noise floor -26 dB, naturalness 1.36; machine listener: p=0.18, heard as r-or"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/aw-au.wav",
+     "note": "noise floor -35 dB, naturalness 1.35; machine listener: p=0.13, heard as r-or"
+    }
+   ]
+  },
+  {
+   "sid": "oi-oy",
+   "letters": "oi, oy",
+   "example": "coin",
+   "ipa": "\u0254\u026a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/oi-oy.wav",
+     "note": "noise floor -46 dB, naturalness 3.27"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/oi-oy.wav",
+     "note": "noise floor -21 dB, naturalness 2.81; machine listener: p=0.87, heard as oi-oy"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/oi-oy.wav",
+     "note": "noise floor -21 dB, naturalness 2.81; machine listener: p=0.86, heard as oi-oy"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/oi-oy.wav",
+     "note": "noise floor -35 dB, naturalness 1.35; machine listener: p=0.76, heard as oi-oy"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/oi-oy.wav",
+     "note": "noise floor -52 dB, naturalness 1.43; machine listener: p=0.40, heard as oi-oy"
+    }
+   ]
+  },
+  {
+   "sid": "ow-ou",
+   "letters": "ow, ou",
+   "example": "cow",
+   "ipa": "a\u028a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/ow-ou.wav",
+     "note": "noise floor -49 dB, naturalness 2.29"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/ow-ou.wav",
+     "note": "noise floor -30 dB, naturalness 1.63; machine listener: p=0.90, heard as ow-ou"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/ow-ou.wav",
+     "note": "noise floor -30 dB, naturalness 1.65; machine listener: p=0.90, heard as ow-ou"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/ow-ou.wav",
+     "note": "noise floor -39 dB, naturalness 1.37; machine listener: p=0.90, heard as ow-ou"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/ow-ou.wav",
+     "note": "noise floor -23 dB, naturalness 1.33; machine listener: p=0.90, heard as ow-ou"
+    }
+   ]
+  },
+  {
+   "sid": "r-ar",
+   "letters": "ar",
+   "example": "car",
+   "ipa": "\u0251\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-ar.wav",
+     "note": "noise floor -41 dB, naturalness 2.32"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/r-ar.wav",
+     "note": "noise floor -41 dB, naturalness 1.54; machine listener: p=0.82, heard as r-ar"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/r-ar.wav",
+     "note": "noise floor -41 dB, naturalness 1.49; machine listener: p=0.77, heard as r-ar"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/r-ar.wav",
+     "note": "noise floor -14 dB, naturalness 1.32; machine listener: p=0.66, heard as r-ar"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/r-ar.wav",
+     "note": "noise floor -31 dB, naturalness 1.32; machine listener: p=0.87, heard as r-ar"
+    }
+   ]
+  },
+  {
+   "sid": "r-or",
+   "letters": "or",
+   "example": "fork",
+   "ipa": "\u0254\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-or.wav",
+     "note": "noise floor -31 dB, naturalness 1.64"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/r-or.wav",
+     "note": "noise floor -46 dB, naturalness 1.45; machine listener: p=0.71, heard as r-or"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/r-or.wav",
+     "note": "noise floor -50 dB, naturalness 1.45; machine listener: p=0.71, heard as r-or"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/r-or.wav",
+     "note": "noise floor -34 dB, naturalness 1.37; machine listener: p=0.84, heard as r-or"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/r-or.wav",
+     "note": "noise floor -29 dB, naturalness 1.36; machine listener: p=0.70, heard as r-or"
+    }
+   ]
+  },
+  {
+   "sid": "r-er",
+   "letters": "er, ir, ur",
+   "example": "bird",
+   "ipa": "\u025c\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-er.wav",
+     "note": "noise floor -40 dB, naturalness 1.46"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/r-er.wav",
+     "note": "noise floor -36 dB, naturalness 1.43; machine listener: p=0.13, heard as r-ar"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/r-er.wav",
+     "note": "noise floor -36 dB, naturalness 1.42; machine listener: p=0.12, heard as r-ar"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/r-er.wav",
+     "note": "noise floor -36 dB, naturalness 1.33; machine listener: p=0.23, heard as short-a"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/r-er.wav",
+     "note": "noise floor -36 dB, naturalness 1.35; machine listener: p=0.53, heard as r-er"
+    }
+   ]
+  },
+  {
+   "sid": "r-ear",
+   "letters": "ear",
+   "example": "ear",
+   "ipa": "\u026a\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-ear.wav",
+     "note": "noise floor -46 dB, naturalness 2.80"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/r-ear.wav",
+     "note": "noise floor -38 dB, naturalness 1.91; machine listener: p=0.91, heard as r-ear"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/r-ear.wav",
+     "note": "noise floor -38 dB, naturalness 1.89; machine listener: p=0.90, heard as r-ear"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/r-ear.wav",
+     "note": "noise floor -38 dB, naturalness 1.35; machine listener: p=0.81, heard as r-ear"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/r-ear.wav",
+     "note": "noise floor -30 dB, naturalness 1.38; machine listener: p=0.72, heard as r-ear"
+    }
+   ]
+  },
+  {
+   "sid": "r-air",
+   "letters": "air",
+   "example": "hair",
+   "ipa": "e\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-air.wav",
+     "note": "noise floor -41 dB, naturalness 1.74"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/r-air.wav",
+     "note": "noise floor -28 dB, naturalness 1.75; machine listener: p=0.87, heard as r-air"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/r-air.wav",
+     "note": "noise floor -29 dB, naturalness 1.77; machine listener: p=0.84, heard as r-air"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/r-air.wav",
+     "note": "noise floor -43 dB, naturalness 1.36; machine listener: p=0.24, heard as short-a"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/r-air.wav",
+     "note": "noise floor -51 dB, naturalness 1.34; machine listener: p=0.25, heard as r-air"
+    }
+   ]
+  },
+  {
+   "sid": "schwa",
+   "letters": "a (about)",
+   "example": "sofa",
+   "ipa": "\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/schwa.wav",
+     "note": "noise floor -56 dB, naturalness 1.90"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/schwa.wav",
+     "note": "noise floor -58 dB, naturalness 1.56; machine listener: p=0.01, heard as short-u"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/schwa.wav",
+     "note": "noise floor -123 dB, naturalness 1.50; machine listener: p=0.01, heard as short-u"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/schwa.wav",
+     "note": "noise floor -50 dB, naturalness 1.33; machine listener: p=0.06, heard as short-a"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/schwa.wav",
+     "note": "noise floor -69 dB, naturalness 1.34; machine listener: p=0.02, heard as short-a"
+    }
+   ]
+  },
+  {
+   "sid": "r-ure",
+   "letters": "ure",
+   "example": "cure",
+   "ipa": "\u028a\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-ure.wav",
+     "note": "noise floor -34 dB, naturalness 3.76"
+    }
+   ],
+   "models": [
+    {
+     "key": "old_piper",
+     "label": "old_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_piper/r-ure.wav",
+     "note": "noise floor -22 dB, naturalness 1.66; machine listener: p=0.95, heard as r-ure"
+    },
+    {
+     "key": "new_piper",
+     "label": "new_piper",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_piper/r-ure.wav",
+     "note": "noise floor -22 dB, naturalness 1.66; machine listener: p=0.94, heard as r-ure"
+    },
+    {
+     "key": "old_tiny",
+     "label": "old_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/old_tiny/r-ure.wav",
+     "note": "noise floor -31 dB, naturalness 1.39; machine listener: p=0.40, heard as r-ure"
+    },
+    {
+     "key": "new_tiny",
+     "label": "new_tiny",
+     "src": "/home/taleemabad/kamal/phonics-model/round2/speaker_r4/listen_raw/new_tiny/r-ure.wav",
+     "note": "noise floor -60 dB, naturalness 1.37; machine listener: p=0.36, heard as r-or"
+    }
+   ]
+  }
+ ]
+}

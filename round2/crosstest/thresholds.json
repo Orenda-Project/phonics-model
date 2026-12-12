@@ -1,0 +1,15 @@
+{
+ "v4_classifier": {
+  "10": 0.22183167934417725,
+  "5": 0.4833000898361206
+ },
+ "armD_classifier": {
+  "10": 0.15508954226970673,
+  "5": 0.3006124794483185
+ },
+ "v5_verifier": {
+  "10": 0.3597692549228668,
+  "5": 0.5933894515037537
+ },
+ "source": "v4: t_honest inside listener_v4.pt; armD / verifier: v5/ver_D.json (validation pool only)"
+}

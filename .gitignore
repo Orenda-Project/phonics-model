@@ -31,3 +31,5 @@ round2/speaker_tiny/pylibs/
 round2/speaker_piper/_tmp/
 round2/speaker_piper/out/
 webharvest/clips2/
+round2/*/listen_raw/
+*.tgz

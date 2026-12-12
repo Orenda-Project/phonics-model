@@ -1,0 +1,32 @@
+{
+ "stop-d": {
+  "len_fresh": 15872,
+  "len_reused": 15872,
+  "max_abs_diff": 3.0510127544403076e-05
+ },
+ "long-e": {
+  "len_fresh": 20224,
+  "len_reused": 20224,
+  "max_abs_diff": 3.0510127544403076e-05
+ },
+ "short-a": {
+  "len_fresh": 13824,
+  "len_reused": 13824,
+  "max_abs_diff": 3.051571547985077e-05
+ },
+ "cons-m": {
+  "len_fresh": 17920,
+  "len_reused": 17920,
+  "max_abs_diff": 3.0510127544403076e-05
+ },
+ "r-ar": {
+  "len_fresh": 19200,
+  "len_reused": 19200,
+  "max_abs_diff": 3.0510127544403076e-05
+ },
+ "stop-ck": {
+  "len_fresh": 17152,
+  "len_reused": 17152,
+  "max_abs_diff": 3.0510127544403076e-05
+ }
+}

@@ -96,6 +96,7 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 - 2026-12-11: M0.1 to 0.4 and 0.6 done. Left in M0: 0.5 (consent), 0.7 (recording and review pages), 0.3c (listening).
 
 ## Day run 2026-12-12 (Kamal: do not stop)
-- [ ] D1 Speaker round 4: diagnose and fix the stops (b g p ck j) and other weak sounds in tiny + Piper; output `round2/speaker_r4/RESULTS.md`, page `round2/speaker_r4/listen/index.html`
+- [x] D1 Speaker round 4 2026-12-12 (`round2/speaker_r4/RESULTS.md`, review page `round2/speaker_r4/listen/index.html`, reviews go in `round2/reviews/`): stops by listener: Piper 1/7 -> 5/7 (recipe only: shorter stops + gate, all 47: 60% -> 68%), tiny Alice 1/7 -> 3/7. Noise floor gated (tiny -46 dB, Piper -60 dB). ROBOTIC NOT FIXED in tiny: its small sound generator is the cause (real clip through it already sounds degraded). Still wrong: Piper b g; tiny g ck. UNHEARD
+- [ ] D1b Speaker round 5: replace/upgrade the tiny speaker's sound generator (robotic), Piper b and g
 - [ ] D2 Listener v6: clean the test set, more real isolated speakers from open sources, letter-name and noise negatives; output `round2/listener_v6/RESULTS.md`
 - [ ] D3 Cross-test again with the new listener and new speakers; upload both to HF; loop while scores still move
