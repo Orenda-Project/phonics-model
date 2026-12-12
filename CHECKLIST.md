@@ -100,6 +100,8 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 - [x] D1b Speaker round 5 (done 2026-12-12: NO tiny vocoder beat r4 on any machine measure; r4 vocoder kept; pitch wobble and lengths fixed; robotic unverified, Piper b g unfixed)
 - [x] D1c Speaker round 6 (done 2026-12-12: staged page built; machine listener says the tiny VOCODER alone drops real clips from ~0.85 to 0.17-0.43 accepted; candidate 7c exported to final6, INTERNAL ONLY, trained on ReadingCraft)
 - [ ] D1d Speaker round 7: vocoder is the measured bottleneck. Test a pretrained full-size vocoder on real clips with the listener; if it keeps ~0.85, distil it down. Piper g still wrong.
+- [ ] D4 BACKUP (first thing when spark returns): training data and big checkpoints exist ONLY on spark. Push registries + cut clips + listener_v6.pt + speaker training sets to a PRIVATE Hugging Face dataset repo (oyekamal/phonics-data, private; ReadingCraft and teacher clips included only because the repo is private; never public).
+- [ ] D5 When spark returns: resume listener v7 tiny (runs A/B from step.txt), speaker r7 scripts/resume_all.sh unless the off-spark run already finished
 - [x] D2 Listener v6 (done 2026-12-12: target NOT met, 67% correct accepted; tiny students worse than v5 tiny, keep v5 tiny in app): clean the test set, more real isolated speakers from open sources, letter-name and noise negatives; output `round2/listener_v6/RESULTS.md`
 - [ ] D2b Listener v7: distil tiny properly from the v6 chosen model (8000+ steps), calibrate thresholds for phone-quality audio (Chaski accept only 43%), use NNCES children (download finished), fix UK voice
 - [ ] D3 Cross-test again with the new listener and new speakers; upload both to HF; loop while scores still move

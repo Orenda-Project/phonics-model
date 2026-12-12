@@ -191,3 +191,8 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - US-words Kaggle set: skipped for good (scraped from a commercial site).
 - Ear agreement (big + new verifier): accepts 59% of Kamal's correct, 28% close, 3% wrong.
 - Target (80% at 10%) still not met by any model.
+
+## 2026-12-12 ~15:30: spark still offline; training moved off spark
+- Kamal: "keep the training going", "DO NOT STOP". Speaker r7 builder resumed with orders to train the student vocoders on Colab (owner's account) or the laptop T2000, with public weights/speech and local non-ReadingCraft, non-teacher clips; meter = local v5 tiny listener until spark returns.
+- Listener v7 tiny cannot move: teacher model (644 MB) and data are only on spark. Waits for spark (watcher running).
+- Risk found: all training data and big checkpoints live only on spark. Added D4 (private HF dataset backup) as the first job when it returns.
