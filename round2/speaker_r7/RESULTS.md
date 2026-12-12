@@ -1,10 +1,9 @@
-# Speaker round 7: a better vocoder (PARTIAL: job 1 done; jobs 2-4 not finished)
+# Speaker round 7: a better vocoder (job 1 done; job 2 one rung done, second rung training; jobs 3-4 done for the 13 MB rung)
 
-**Status 2026-12-12 14:55.** Job 1 (ceiling test) is finished and is the decisive result. The student-vocoder trainings (job 2), the acoustic-model scoring (job 3), the listening page and the `final7` export (job 4) are NOT done: spark went offline at about 13:10 (tailscale: offline, last seen 1 h ago) with the first 700-800 steps of four trainings lost (no checkpoint yet), and was still unreachable at 14:55. Everything needed to finish is written and tested up to the training step: run `scripts/resume_all.sh` on spark, then `scripts/eval_rungs.sh p176 p248 p352 h512`, `scripts/collect_r7.py` + `round2/speaker_r4/scripts/build_review_page.py`, `scripts/export7.py` (tested on a random-weight student: fp16 4.80 MB, int8 3.1 MB, ONNX matches PyTorch to 1e-4).
-Also found: the first drop-in test of the pretrained vocoders behind the acoustic model: BigVGAN v2 (mel matches ours) on the r5 acoustic model scored top-1 0.32, verifier ok 0.02 (r5 tiny: 0.40 / 0.19), flatter spectrum (crest 0.75x real) and meter 0.63 (r5 tiny 0.47). So behind the acoustic model the good vocoder alone does NOT help: the blurred predicted mel, not the vocoder, becomes the limit. That is why the student vocoders take the pitch as input and are trained on degraded mels.
+**Status 2026-12-12 evening.** Spark has been offline all day and the owner ruled: no training on spark (and never `resume_all.sh` there). All round 7 vocoder training therefore ran on the laptop GPU (Quadro T2000, fp32, batch 4) after Colab refused a T4 (412). Done: the ceiling test (section 1), the 13.3 MB student `p352` (section 2), local scoring (section 3), the listening page `listen/index.html` and the export `round2/speaker_tiny/export/final7/` (ONNX surgery, section 4). Not done: the 6.7 MB rung `p248` is still training (section 2 says where it stands); the big listener v6 has NOT scored any student (spark offline).
 
-**Nobody has listened to any round 7 clip.** Every number below is a machine score (frozen listener v6 verifier, signal measures, the round 6 "robotic meter"). Only the owner's ear can say whether anything sounds real.
-Spark: `~/kamal/phonics-model/round2/speaker_r7/` (audio and weights stay there). Scripts: `scripts/`. Tables: `res/`.
+**Nobody has listened to any round 7 clip.** Every number is a machine score and each row says which meter it came from: v6 = frozen big listener (spark, section 1 only); v5 = the tiny 3 MB listener (laptop, verifier threshold at 10% wrong-pass); mel L1 (our 80-mel, active frames); "meter" = the round 6 robotic meter (relative only). Only the owner's ear can say whether anything sounds real.
+Laptop scratch (not in repo): `/tmp/claude-1000/s/305642130852/scratchpad/r7/`. Scripts: `scripts/`. Tables: `res/`.
 
 ## 1. Ceiling test: does a good vocoder keep the real-clip score? (job 1, DONE)
 
@@ -41,11 +40,58 @@ Reading it (machine only):
 | HiFi-GAN universal V1 (`csdc-atl/hifigan-universal_v1`, a re-upload of the author's UNIVERSAL_V1 checkpoint) | code MIT (jik876/hifi-gan); **the mirror's card states no licence** | not stated on the mirror | **licence of the weights UNVERIFIED**; do not ship until checked against the original repo |
 | nnAudio (CQT code needed by the BigVGAN discriminator) | MIT | - | build-time only |
 
-## 2. Size ladder (job 2): what is running and how to resume
 
-Design (all code in `scripts/`; nothing here has a result yet unless a table below says so):
-- Student vocoder `voc7.GenS`: HiFi-GAN-style generator (transposed-conv upsampler 8x8x2x2, three residual-block kernels), input = our 80-mel + 2 pitch channels (same interface as the old vocoder, so the acoustic model plugs in unchanged), plain convs (clean ONNX). Widths 176 / 248 / 352 / 512 -> 1.7 / 3.3 / 6.7 / 13.9 M parameters = 3.4 / 6.7 / 13.3 / 27.9 MB fp16 (about half of that as int8 weights).
-- Training `train_voc7.py`: LibriTTS + VCTK + our non-ReadingCraft isolated-sound clips (public-safe default), loss = 45 x mel L1 + 5 x multi-resolution STFT + LS-GAN + feature matching with the PRETRAINED BigVGAN v2 discriminators (multi-period + CQT, warm start, trained on, every 2nd step) ; 50% of the input mels are degraded like the acoustic model output (time/frequency smoothing + shrink, calibrated in `blur_calib.py` to 0.78x per-band std and 0.43x roughness). Segment 4096, batch 16, cosine learning rate, 8000 steps.
-- Rungs: `p176`, `p248`, `p352` = channel-pruned copies of the pretrained HiFi-GAN V1 universal generator, then trained as above; `h512` = the pretrained HiFi-GAN V1 itself, fine-tuned to our mel (fmax 11.025 kHz instead of 8 kHz) and our pitch input.
-- Finding while building: a student initialised from the pretrained generator is far ahead of one trained from scratch at the same step (248-wide: mel L1 0.97 at step 200 after pruning vs 0.94 at step 800 from scratch; 512-wide fine-tune 0.52 at step 300). The scratch control was stopped at step 800 and is not a result.
-- Spark was unreachable for more than an hour after the first 700-800 steps (the shared machine went offline), so these runs restart from zero. Resume everything with `~/kamal/phonics-model/round2/speaker_r7/scripts/resume_all.sh` (checkpoints every 500 steps; the runs continue from `ck/<name>.pt`).
+## 2. Student vocoder (job 2): what was trained
+
+- Architecture `voc7.GenS`: HiFi-GAN V1 layout (upsample 8,8,2,2; ResBlock kernels 3,7,11), input = our 80-mel + 2 pitch channels (same interface as the old vocoder, so it drops in behind any acoustic model). Width 352 = 6.65 M params = **13.3 MB fp16 / 6.7 MB int8**; width 248 = 3.3 M params = 6.7 MB fp16.
+- Init: channel-pruned copy of `speechbrain/tts-hifigan-libritts-22050Hz` (**Apache-2.0**, trained on LibriTTS; its `weight_norm` folded). A pruned-pretrained start was far ahead of a from-scratch one (mel L1 0.97 at step 200 vs 0.94 at step 800), so the from-scratch control was dropped.
+- Losses: 45 x mel L1 + 5 x multi-resolution STFT + least-squares GAN + 6 x feature matching with BigVGAN v2's MPD and CQT discriminators (MIT; warm start). 50% of the input mels are blurred (time and frequency Gaussian + shrink, calibrated in `blur_calib.py` to the flatness of the acoustic model's mels) so the vocoder learns to cope with predicted mels. Segment 4096, lr 1e-4 cosine, 8000 steps.
+- Data (public-safe): LibriTTS dev-clean (3.0 h, CC BY 4.0, downloaded inside the training machine) + 392 own clips: web-harvest samples, Chaski, tiny/Piper model outputs. **No ReadingCraft clip and no human-teacher clip was used for training or uploaded anywhere.** The export is therefore public-shippable subject to the licences above (BigVGAN v2's own training mix is not audited).
+- Where it ran: first 600 steps on Colab (owner's account, T4), the rest on the laptop GPU (checkpoint every 500 steps). `p352`: mel L1 1.08 at step 1 -> 0.33 at step 8000 (training batches).
+- `p248` (laptop, started after p352): the HF download of the BigVGAN discriminator file stalled on the laptop, so its discriminators were warm-started from the p352 run's adapted MPD/CQT (same pretrained source); init is the pruned speechbrain generator. Status at 19:50 PKT: step 400 of 8000, about 0.8 s/step, expected finish about 21:30 PKT; its scores, page row and export are NOT in this file yet.
+
+## 3. Scores (machine only)
+
+**Copy-synthesis of real clips (real clip -> our mel + F0 -> student), v5 tiny listener, top-1 / verifier ok** (human n=23, ReadingCraft n=46; ReadingCraft is test material only):
+
+| row | human | ReadingCraft | mel L1 (all 69) |
+|---|---|---|---|
+| real clip | 0.83 / 0.87 | 0.96 / 0.98 | - |
+| p352 fp32 | 0.83 / 0.91 | 0.93 / 1.00 | 0.369 |
+| p352 weights fp16 | 0.83 / 0.91 | 0.93 / 1.00 | 0.369 |
+| p352 weights int8 | 0.83 / 0.91 | 0.91 / 1.00 | 0.369 |
+
+On the 13 sounds that have an old-vocoder copy from round 6: v5 listener real 0.85 / 0.92, old tiny vocoder 0.85 / 1.00, p352 0.85 / 0.92. **The v5 tiny listener does not separate the old vocoder from the new one** (the big v6 listener did: old 0.17-0.43 ok). So these v5 rows show "the student does not lose anything", not "the student is better". Mel L1 against the real clip (v6-table style, own implementation): old tiny vocoder 0.49 human / 0.35 RC (section 1) -> p352 0.37 overall.
+
+**Robotic meter (round 6, relative; real clips 0.40-0.47):** real human 0.47, real RC 0.40; **p352 copy-synthesis human 0.73, RC 0.58**; on the 13 shared sounds old vocoder 0.49 vs p352 0.65. `crest_f` x real: 0.98-1.01 (spectral peakiness matches). **So by this meter the new vocoder is not closer to real than the old one on copied clips; it gets worse.** I do not know why (candidates: pitch-micro-variation and harmonic measures in the meter, my F0 conditioning); it must be checked by ear.
+
+**Behind the acoustic model (r5 public-safe `ac_v5a`, voice alice, method seedvc, natural lengths, gate -8.5; v5 listener, 47 sounds):**
+
+| row | top-1 / ok | meter | crest_f x real |
+|---|---|---|---|
+| r5 tiny as shipped (old vocoder, trained jointly with the acoustic model) | 0.57 / 0.74 | 0.47 | 0.91 |
+| r5 acoustic model + p352 student | 0.55 / 0.72 | 0.67 | 0.87 |
+
+**The student does not improve the full tiny speaker.** The acoustic model's mels are blurrier than real ones; a vocoder that is faithful to its input also reproduces the blur, whereas the old vocoder was trained end to end with it. The ceiling test and the copy-synthesis rows show the vocoder is no longer the loss on real mels; the acoustic model is now the limit (the earlier BigVGAN v2 drop-in showed the same). A real improvement of the full speaker needs a sharper acoustic model (round 6 candidate 7c direction), not a bigger vocoder. The 7c run behind the new vocoder (job 3, INTERNAL ONLY) was not done: its checkpoint lives on spark.
+
+## 4. Size, speed and export (job 2 curve, part)
+
+| model | params | fp16 | int8 weights | speed |
+|---|---|---|---|---|
+| old tiny vocoder (r5 export total) | 1.43 M | 4.8 MB (whole speaker) | - | RTF 0.067 |
+| `p352` student, whole speaker (acoustic + vocoder) | 6.65 M voc | **14.7 MB** | **8.1 MB** | RTF 0.6-0.67, 1 thread, laptop CPU while the GPU was training (busy machine, rough) |
+| `p248` | 3.3 M voc | about 7.3 MB | about 4.5 MB | not measured |
+
+Pretrained references (job 1 size_speed): HiFi-GAN V1 fp32 RTF 0.46; BigVGAN v2 cannot be exported to ONNX cleanly. The student is about 10x slower than the old vocoder on CPU, a real cost for the phone target.
+
+`export/final7/`: made by ONNX surgery: the r5 graph (`ac_v5a`) is cut at the vocoder input, the old vocoder dropped, the student plus output gate (-8.5) plus length trim merged in. Same four inputs and `wave` output as final5, `say_example.py` works. ONNX vs PyTorch student max abs difference: fp32 1e-6, fp16 3e-4, int8 0.017 (waveform range +-1). `tiny_speaker_meta.json` has the licences (speechbrain Apache-2.0 init, BigVGAN v2 MIT discriminators, data tiers).
+
+## 5. Listening page
+`listen/index.html` (open from file://): all 47 sounds, reference first (human teacher take where one exists, ReadingCraft clip; `aw-au` has no reference clip), then 1 tiny r5, 2 tiny r7 (p352), 3 tiny r7 small (p248) once it finishes; ten sounds also get the pair "real through the OLD tiny vocoder" vs "real through the NEW vocoder". Verdict, robotic and noise ticks, comment, download `speaker_r7_review_<date>.json` into `round2/reviews/`. No machine number appears on the page. Clips on it are model outputs and teacher/ReadingCraft references; keep the page private.
+
+## 6. What these numbers cannot say
+- Whether anything sounds real or less robotic: no one has listened. The only automatic measure that separates vocoders well (big listener v6) could not be run (spark offline); the tiny v5 listener cannot tell old from new vocoder, and the robotic meter says the new one is worse on copied clips.
+- The size-vs-score curve has two points (13.3 MB done, 6.7 MB training) and no 3 MB or 25 MB rung; the 3 MB and 25 MB / 112 MB reference points are only in the ceiling table (pretrained, other vocoders).
+- Single runs, 8000 steps (about 1/10 of the planned budget on the laptop), one seed; differences of 0.02-0.05 in top-1 on 23-69 clips are within noise.
+- The licence of the HiFi-GAN universal mirror is unstated; the export does not use it. BigVGAN v2's own training data was not audited.
+- Resume (if needed): laptop `run_local.sh NAME WIDTH STEPS BS` in the scratch dir (restarts from its checkpoint); on spark only ONE run at a time with few workers, and only with the owner's go. Do NOT use `scripts/resume_all.sh` (it starts four runs).

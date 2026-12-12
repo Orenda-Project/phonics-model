@@ -1,0 +1,1578 @@
+{
+ "round": "r7",
+ "title": "Speaker round 7: a better vocoder",
+ "faults": [
+  "robotic",
+  "background noise"
+ ],
+ "sounds": [
+  {
+   "sid": "stop-p",
+   "letters": "p",
+   "example": "pig",
+   "ipa": "p",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-p.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-p.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/stop-p.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_stop-p.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "letters": "b",
+   "example": "bat",
+   "ipa": "b",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-b.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-b.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-b.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-t",
+   "letters": "t",
+   "example": "tap",
+   "ipa": "t",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-t.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-t.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/stop-t.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_stop-t.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "stop-d",
+   "letters": "d",
+   "example": "dog",
+   "ipa": "d",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/stop-d.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-d.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-d.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-d.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-ck",
+   "letters": "c, k, ck",
+   "example": "kit",
+   "ipa": "k",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/stop-ck.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-ck.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-ck.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-ck.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-g",
+   "letters": "g",
+   "example": "gap",
+   "ipa": "\u0261",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-g.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-g.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-g.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "stop-j",
+   "letters": "j, g (gem)",
+   "example": "jam",
+   "ipa": "d\u0292",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/stop-j.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/stop-j.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/stop-j.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "digraph-ch",
+   "letters": "ch",
+   "example": "chip",
+   "ipa": "t\u0283",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-ch.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/digraph-ch.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/digraph-ch.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-w",
+   "letters": "w",
+   "example": "wet",
+   "ipa": "w",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-w.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-w.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-w.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-w.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-y",
+   "letters": "y",
+   "example": "yes",
+   "ipa": "j",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-y.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-y.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-y.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-y.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "extra-qu",
+   "letters": "qu",
+   "example": "queen",
+   "ipa": "kw",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/extra-qu.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/extra-qu.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/extra-qu.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/extra-qu.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "extra-x",
+   "letters": "x",
+   "example": "box",
+   "ipa": "ks",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/extra-x.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/extra-x.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/extra-x.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/extra-x.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "letters": "f",
+   "example": "fan",
+   "ipa": "f",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-f.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-f.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-f.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_cons-f.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "letters": "s",
+   "example": "sun",
+   "ipa": "s",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-s.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-s.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-s.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_cons-s.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "letters": "sh",
+   "example": "ship",
+   "ipa": "\u0283",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-sh.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/digraph-sh.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/digraph-sh.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/readingcraft_digraph-sh.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "letters": "th (thin)",
+   "example": "thin",
+   "ipa": "\u03b8",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-th-quiet.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/digraph-th-quiet.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/digraph-th-quiet.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-v",
+   "letters": "v",
+   "example": "van",
+   "ipa": "v",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-v.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-v.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-v.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-v.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-z",
+   "letters": "z",
+   "example": "zip",
+   "ipa": "z",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-z.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-z.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-z.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "letters": "th (this)",
+   "example": "feather",
+   "ipa": "\u00f0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-th-voiced.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/digraph-th-voiced.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/digraph-th-voiced.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "digraph-zh",
+   "letters": "zh (s in measure)",
+   "example": "treasure",
+   "ipa": "\u0292",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-zh.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/digraph-zh.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/digraph-zh.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-h",
+   "letters": "h",
+   "example": "hat",
+   "ipa": "h",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-h.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-h.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-h.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-h.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-m",
+   "letters": "m",
+   "example": "map",
+   "ipa": "m",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-m.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-m.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-m.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_cons-m.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "cons-n",
+   "letters": "n",
+   "example": "net",
+   "ipa": "n",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-n.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-n.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-n.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "digraph-ng",
+   "letters": "ng",
+   "example": "ring",
+   "ipa": "\u014b",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/digraph-ng.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/digraph-ng.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/digraph-ng.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "cons-l",
+   "letters": "l",
+   "example": "leg",
+   "ipa": "l",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-l.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-l.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/cons-l.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_cons-l.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "cons-r",
+   "letters": "r",
+   "example": "red",
+   "ipa": "\u0279",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/cons-r.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/cons-r.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/cons-r.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/cons-r.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "short-a",
+   "letters": "a",
+   "example": "cat",
+   "ipa": "\u00e6",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-a.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/short-a.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/short-a.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_short-a.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "short-e",
+   "letters": "e",
+   "example": "bed",
+   "ipa": "e",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/short-e.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-e.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/short-e.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/short-e.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "short-i",
+   "letters": "i",
+   "example": "pin",
+   "ipa": "\u026a",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/short-i.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-i.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/short-i.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/short-i.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "short-o",
+   "letters": "o",
+   "example": "hot",
+   "ipa": "\u0252",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-o.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/short-o.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/short-o.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/human_short-o.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "short-u",
+   "letters": "u",
+   "example": "cup",
+   "ipa": "\u028c",
+   "refs": [
+    {
+     "key": "human",
+     "label": "Reference (correct): human teacher take",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/human/short-u.wav",
+     "note": ""
+    },
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-u.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/short-u.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/short-u.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "short-oo",
+   "letters": "oo (book)",
+   "example": "book",
+   "ipa": "\u028a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/short-oo.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/short-oo.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/short-oo.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "long-a",
+   "letters": "ai, a-e",
+   "example": "rain",
+   "ipa": "e\u026a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-a.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/long-a.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/long-a.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "long-e",
+   "letters": "ee, ea",
+   "example": "seed",
+   "ipa": "i\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-e.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/long-e.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/long-e.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "long-i",
+   "letters": "igh, i-e",
+   "example": "kite",
+   "ipa": "a\u026a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-i.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/long-i.wav",
+     "note": ""
+    },
+    {
+     "key": "m4_cp_old",
+     "label": "4. The real recording through the OLD tiny vocoder only",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r6/listen_raw/s2_real_voc/long-i.wav",
+     "note": "No acoustic model: the real clip turned into a mel picture and pitch, then audio again."
+    },
+    {
+     "key": "m5_cp_new",
+     "label": "5. The same real recording through the NEW vocoder only",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/cs/readingcraft_long-i.wav",
+     "note": "Same step as 4 with the new vocoder."
+    }
+   ]
+  },
+  {
+   "sid": "long-o",
+   "letters": "oa, o-e",
+   "example": "boat",
+   "ipa": "\u0259\u028a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-o.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/long-o.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/long-o.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "long-oo",
+   "letters": "oo (moon)",
+   "example": "moon",
+   "ipa": "u\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/long-oo.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/long-oo.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/long-oo.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "aw-au",
+   "letters": "aw, au",
+   "example": "saw",
+   "ipa": "\u0254\u02d0",
+   "refs": [],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/aw-au.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/aw-au.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "oi-oy",
+   "letters": "oi, oy",
+   "example": "coin",
+   "ipa": "\u0254\u026a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/oi-oy.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/oi-oy.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/oi-oy.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "ow-ou",
+   "letters": "ow, ou",
+   "example": "cow",
+   "ipa": "a\u028a",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/ow-ou.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/ow-ou.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/ow-ou.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "r-ar",
+   "letters": "ar",
+   "example": "car",
+   "ipa": "\u0251\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-ar.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/r-ar.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/r-ar.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "r-or",
+   "letters": "or",
+   "example": "fork",
+   "ipa": "\u0254\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-or.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/r-or.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/r-or.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "r-er",
+   "letters": "er, ir, ur",
+   "example": "bird",
+   "ipa": "\u025c\u02d0",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-er.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/r-er.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/r-er.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "r-ear",
+   "letters": "ear",
+   "example": "ear",
+   "ipa": "\u026a\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-ear.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/r-ear.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/r-ear.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "r-air",
+   "letters": "air",
+   "example": "hair",
+   "ipa": "e\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-air.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/r-air.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/r-air.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "schwa",
+   "letters": "a (about)",
+   "example": "sofa",
+   "ipa": "\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/schwa.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/schwa.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/schwa.wav",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "sid": "r-ure",
+   "letters": "ure",
+   "example": "cure",
+   "ipa": "\u028a\u0259",
+   "refs": [
+    {
+     "key": "readingcraft",
+     "label": "Reference (correct): ReadingCraft clip",
+     "src": "/home/oye/Documents/free_work/phonics-model/round2/speaker_r4/listen_raw/readingcraft/r-ure.wav",
+     "note": ""
+    }
+   ],
+   "models": [
+    {
+     "key": "m1_t5",
+     "label": "1. Tiny model, round 5 (old vocoder, 4.8 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/t5/r-ure.wav",
+     "note": ""
+    },
+    {
+     "key": "m2_t7",
+     "label": "2. Tiny model, round 7 (new vocoder, 14.7 MB)",
+     "src": "/tmp/claude-1000/s/305642130852/scratchpad/r7/ev_p352/ac/r-ure.wav",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "intro": "This round changes one thing: the vocoder, the part that turns the model's picture of a sound into audio. Nobody has listened to any clip on this page; the machine numbers are in RESULTS.md and none is shown here. For each of the 47 sounds: first the real recording (a person), then 1 the tiny model from round 5 (old vocoder), 2 the tiny model from round 7 (new, larger vocoder, 14.7 MB). On ten sounds there is also a pair: the same real recording played back through the OLD tiny vocoder only, and through the NEW vocoder only. If the new one sounds clearly better, the new vocoder is the fix; if they sound alike it is not. For every clip press Correct, Close or Wrong for the SOUND, tick robotic and/or background noise if you hear them, and add a comment. Real recordings can be ticked too. Download my review saves speaker_r7_review_<date>.json: put it in round2/reviews/."
+}

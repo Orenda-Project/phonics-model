@@ -207,3 +207,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
   2. Listener v7: ONE run (B, with children's data) from runs/B/step.txt, --workers 3.
   3. Speaker r7: ONE student vocoder run (the ~13 MB pruned rung), --workers 3, checkpoints every 500 steps. Not resume_all.sh (four runs).
   So at most 2 of our jobs on spark at once; further rungs go to Colab/laptop or wait their turn.
+
+## 2026-12-12 evening: speaker r7 first rung done ON THE LAPTOP (spark offline since 13:10)
+- p352 student vocoder (13.3 MB fp16, 8000 steps, laptop T2000; Colab refused a GPU). Copy-synthesis keeps real clips (v5 tiny listener ok 0.91/1.00) but v5 tiny cannot tell old vocoder from new, and the r6 robotic meter says p352 is WORSE than the old one (0.65 vs 0.49). Behind the r5 acoustic model: 0.55/0.72 vs r5 0.57/0.74. So by machine scores: no gain; blurry acoustic mel is the limit. Only Kamal's ear can settle it.
+- Whole speaker with p352: 14.7 MB fp16 / 8.1 MB int8, ~10x slower on CPU than r5 (RTF ~0.6).
+- Export round2/speaker_tiny/export/final7 (ONNX surgery on final5). Page round2/speaker_r7/listen/index.html (47 sounds: reference, r5, r7; 10 sounds with old-vs-new copy pairs).
+- p248 (6.7 MB) training on the laptop, ETA ~21:30. Scratch: /tmp/claude-1000/s/305642130852/scratchpad/r7 (ck_p352.pt).
+- Next biggest gap: the acoustic model's flat mel (sharpen it / train it with a GAN on mels / predict residual detail), not the vocoder.
