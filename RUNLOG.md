@@ -196,3 +196,7 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Kamal: "keep the training going", "DO NOT STOP". Speaker r7 builder resumed with orders to train the student vocoders on Colab (owner's account) or the laptop T2000, with public weights/speech and local non-ReadingCraft, non-teacher clips; meter = local v5 tiny listener until spark returns.
 - Listener v7 tiny cannot move: teacher model (644 MB) and data are only on spark. Waits for spark (watcher running).
 - Risk found: all training data and big checkpoints live only on spark. Added D4 (private HF dataset backup) as the first job when it returns.
+
+## 2026-12-12 RULE from Kamal: keep spark safe, no extra load
+- On spark: ONE of our training jobs at a time, 2-4 data workers, check load first, checkpoint often. No parallel ladders there (we had 7 runs with 8 workers each when it crashed). Extra runs go to Colab or the laptop.
+- When spark returns: do D4 backup first (light: file copy), then resume listener v7 run B only (the one with children's data); run A after it, not beside it. Do NOT run speaker r7 resume_all.sh there (it starts four trainings).
