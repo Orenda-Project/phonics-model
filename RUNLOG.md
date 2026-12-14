@@ -219,3 +219,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Killed p248 (6.7 MB vocoder) at ~step 2,700; checkpoint at step 2,500 kept: /tmp/claude-1000/s/305642130852/scratchpad/r7/ck_p248.pt (scratchpad can be cleared by a reboot; ck_p352.pt there too, already exported as final7).
 - RULE: no training on Kamal's laptop without asking first. Laptop disk 1.8 GB free.
 - Everything is paused for spark. Watcher b72eqree5 fires when spark answers. Then: load check, read system logs for why it went down, D4 backup, ONE listener v7 run (B from step.txt, 3 workers) + ONE speaker run, light.
+
+## 2026-12-14 10:00: spark is BACK (up since 2026-12-12 22:48); training restarted, light
+- Why it went down: three boots on 12-12 ended with no shutdown lines in the journal (11:53, 12:19, 13:07) = hard crash or power cut, not a clean shutdown by a person. The GPU driver logged "Out of memory" errors the night before (12-11 23:37, 23:52). Consistent with our overload exhausting the shared memory pool; not proven (no OOM-killer line at the crash moments).
+- Files intact: listener_v6.pt, v7 runs A (2500) / B (3000) / C (1000).
+- Started: listener v7 run B from step 3000 (nice 10, 3 workers, with NNCES children). Run A/C NOT started.
+- Started: speaker r8 builder (fix the acoustic model's blurred mel: mel GAN, bigger model, joint fine-tune with p352) under the rule ONE training at a time, 3 workers.
+- D4 backup still owed.
