@@ -261,3 +261,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Still wrong in every row: g, zh, ng, v, l, quiet th.
 - Exports: speaker_tiny/export/final8 (INTERNAL ONLY) and final8_public; 14.7 MB fp16 / 8.1 MB int8. Page round2/speaker_r8/listen/index.html.
 - Another team started a LoRA training on spark at ~14:30 -> we dropped to one listener run (E; F paused) and one speaker run (bb_kaggle BigVGAN-base fine-tune).
+
+## 2026-12-14 evening: Sound Out refresh, ear review applied
+- Kamal's ear on 43 sounds x (old, new, new2): old 31 correct, new 24, new2 18. Machine checks had passed all 43 new clips; his ear failed 19. Rule now: a sound changes only if his ear rated the replacement better.
+- Wired on sound-out branch audio-refresh-2026-12 (48a5d2d9): 29 new, 2 new2 (uw, h), 12 old kept. 36 of 43 ear-correct. Open: uh, iy, uw, ao, aa-r, f, th (21 fresh takes on the page, unwired).
+- Level 2-4 voice conversion: 398 of 4,082 done, 260 passed Whisper (65%), rest keep old. Not one voice yet.
+- In-app update done (v1.2.0 / vc 6), regression green, debug APK built. No merge/deploy/Play.
+- Listener run E (+letter names, L2-ARCTIC, phoneme collection): T1c 47% accept / 8% wrong; Chaski 46%; children 40%. Run F (+61k early-literacy cuts) training. Speaker r9 (BigVGAN-base full fine-tune) running.
