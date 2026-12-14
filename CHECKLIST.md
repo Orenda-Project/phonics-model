@@ -106,3 +106,10 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 - [x] D2b Listener v7 tiny (done 2026-12-14: stricter, much better on phone audio and wrong clips, but accepts fewer clean correct clips than v5 tiny; target not met)
 - [ ] D2c Listener v8: raise accept on correct clips without losing strictness (longer run D, combined child+phone verifier, Chaski added-vowel clips as negatives)
 - [ ] D3 Cross-test again with the new listener and new speakers; upload both to HF; loop while scores still move
+
+## Future: reading listener (Kamal, 2026-12-14)
+Kamal listened to the early-literacy-screening samples: some clips are not correct, but it is a very good dataset. Idea to keep: train this listener, or a second one, to hear a child do reading tasks (blend sounds into a word, say a word with a sound removed, repeat a made-up word, repeat a sentence) and judge right/wrong, so the app can teach reading, not only single sounds.
+- [ ] F1 Inspect the full set on spark (data/kaggle/early-literacy-screening): tasks, grades, label counts, share of wrong answers, any speaker ids.
+- [ ] F2 Find the true owner and licence (looks like a research competition re-upload; Kaggle tag "MIT" is doubtful). Internal experiments only until cleared.
+- [ ] F3 Baseline "word listener": input = audio + expected text, output = right / not sure / wrong; test on held-out clips; compare with the dataset's own scores (some labels may be wrong: Kamal heard incorrect clips).
+- [ ] F4 Decide: one listener with two modes (single sound, word) or two small models; size budget for the app.
