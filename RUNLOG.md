@@ -254,3 +254,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Builder works in ~/Documents/free_work/sound-out on branch audio-refresh-2026-12; archive branch audio-archive-2026-12-14. Outputs: plan/audio-refresh/{AUDIT.md,RESULTS.md,listen/index.html}. No merge, no Pages deploy, no Play upload until Kamal's ear review.
 - Sources: human teacher clips (public-approved) first, Kaggle phoneme collection (GPL-3.0, origin unknown) where needed, ReadingCraft only as local reference, never shipped. VC into the app's River voice on spark, one light inference process at a time.
 - Phonics-model training continues in parallel (speaker r8: p_joint + BigVGAN-base fine-tune; listener: runs D and E + diagnosis of why v6 rejects approved clips).
+
+## 2026-12-14 14:40: speaker r8 landed
+- v6 big listener, 5 voices, verifier-ok: r5 0.08; r5+p352 0.16; mel GAN / bigger model 0.07-0.14; joint fine-tune c (INTERNAL, saw ReadingCraft/teacher) 0.24; joint p (public-safe) 0.17. Real clips 0.83-0.89.
+- Copy-synthesis of real clips: p352 0.26/0.50, c's vocoder 0.48/0.70 (inflated, seen), public-safe joint vocoder 0.65 on unseen ReadingCraft. High-band energy: r5/r7 short on fricative hiss (40% vs 51-54% real), c recovers it (50%). Kaggle clips narrowband (0.2% above 6 kHz), EH=EY and Z=ZH duplicates dropped.
+- Still wrong in every row: g, zh, ng, v, l, quiet th.
+- Exports: speaker_tiny/export/final8 (INTERNAL ONLY) and final8_public; 14.7 MB fp16 / 8.1 MB int8. Page round2/speaker_r8/listen/index.html.
+- Another team started a LoRA training on spark at ~14:30 -> we dropped to one listener run (E; F paused) and one speaker run (bb_kaggle BigVGAN-base fine-tune).

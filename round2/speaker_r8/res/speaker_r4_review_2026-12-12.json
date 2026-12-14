@@ -1,0 +1,1357 @@
+{
+ "round": "speaker_r4",
+ "date": "2026-12-12",
+ "reviewer": "owner",
+ "rows": [
+  {
+   "sid": "stop-p",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "stop-p",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-p",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "background noise"
+   ]
+  },
+  {
+   "sid": "stop-p",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "background noise"
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": [
+    "wrong sound"
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "model": "new_piper",
+   "verdict": "wrong",
+   "faults": [
+    "wrong sound"
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "stop-b",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "stop-t",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "stop-t",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "stop-t",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-t",
+   "model": "new_tiny",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "stop-d",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-d",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "stop-d",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-d",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "stop-ck",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-ck",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-ck",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "stop-ck",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "stop-g",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "stop-g",
+   "model": "new_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "stop-g",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "stop-g",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "stop-j",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "stop-j",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "stop-j",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "stop-j",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-ch",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-ch",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-ch",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-ch",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-w",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "cons-w",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "cons-w",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-w",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-y",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-y",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "cons-y",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-y",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "extra-qu",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "extra-qu",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "extra-qu",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "extra-qu",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "extra-x",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "extra-x",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "extra-x",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "extra-x",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-f",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-s",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-sh",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "model": "new_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-quiet",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-v",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-v",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-v",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-v",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-z",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "cons-z",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "background noise"
+   ]
+  },
+  {
+   "sid": "cons-z",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-z",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "digraph-th-voiced",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "digraph-zh",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-zh",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "digraph-zh",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-zh",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-h",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-h",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-h",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-h",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-m",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "cons-m",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "cons-m",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-m",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-n",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-n",
+   "model": "new_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-n",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "cons-n",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "digraph-ng",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-ng",
+   "model": "new_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-ng",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "digraph-ng",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "cons-l",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-l",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-l",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-l",
+   "model": "new_tiny",
+   "verdict": "wrong",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-r",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-r",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-r",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "cons-r",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-a",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-a",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-a",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-a",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-e",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-e",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-e",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-e",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-i",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-i",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-i",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-i",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-o",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-o",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-o",
+   "model": "old_tiny",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "short-o",
+   "model": "new_tiny",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "short-u",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-u",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "short-u",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-u",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-oo",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "too long"
+   ]
+  },
+  {
+   "sid": "short-oo",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "too long"
+   ]
+  },
+  {
+   "sid": "short-oo",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "short-oo",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-a",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "long-a",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "long-a",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-a",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-e",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-e",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-e",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-e",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-i",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "long-i",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "long-i",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-i",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-o",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-o",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-o",
+   "model": "old_tiny",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-o",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "long-oo",
+   "model": "old_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "long-oo",
+   "model": "new_piper",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "long-oo",
+   "model": "old_tiny",
+   "verdict": "wrong",
+   "faults": []
+  },
+  {
+   "sid": "long-oo",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "aw-au",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "aw-au",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "aw-au",
+   "model": "old_tiny",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "aw-au",
+   "model": "new_tiny",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "oi-oy",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "oi-oy",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": []
+  },
+  {
+   "sid": "oi-oy",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "oi-oy",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "ow-ou",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "ow-ou",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "ow-ou",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "ow-ou",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ar",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ar",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ar",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ar",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-or",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-or",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-or",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "r-or",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "r-er",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-er",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-er",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "r-er",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": []
+  },
+  {
+   "sid": "r-ear",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ear",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ear",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ear",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-air",
+   "model": "old_piper",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-air",
+   "model": "new_piper",
+   "verdict": "correct",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-air",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-air",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "schwa",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "too long"
+   ]
+  },
+  {
+   "sid": "schwa",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "too long"
+   ]
+  },
+  {
+   "sid": "schwa",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "too long"
+   ]
+  },
+  {
+   "sid": "schwa",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic",
+    "too long"
+   ]
+  },
+  {
+   "sid": "r-ure",
+   "model": "old_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ure",
+   "model": "new_piper",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ure",
+   "model": "old_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  },
+  {
+   "sid": "r-ure",
+   "model": "new_tiny",
+   "verdict": "close",
+   "faults": [
+    "robotic"
+   ]
+  }
+ ]
+}
