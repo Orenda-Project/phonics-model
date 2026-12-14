@@ -7,6 +7,8 @@ from data import SegData, Pack, finish, collate, Mixed, fit_window
 def build(data, mix_s="", log=print, extra_packs=()):
     D = set(data.split(","))
     reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]; neg = [json.loads(l) for l in open(os.path.join(V6, "neg6.jsonl"))]
+    if "pcoll" in D: reg += [json.loads(l) for l in open(os.path.join(V7, "work", "registry7_extra.jsonl"))] * int(os.environ.get("PCREP", "4"))   # owner-approved single-voice positives, repeated x4, augmented in finish()
+    if "ln7" in D: neg += [json.loads(l) for l in open(os.path.join(V7, "work", "neg7_extra.jsonl"))]   # Hindi-speaker letter names; train speakers only are used below
     use = lambda r: r["split"] == "train" and ((r["arm"] == "base" and (r["src"] != "hillenbrand" or "hil" in D)) or r["arm"] in D)
     tr = [r for r in reg if use(r)]; cache = {}
     def W(r):

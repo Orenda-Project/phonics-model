@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--teacher", required=True); ap.add_argument("--enc", default="xlsr"); ap.add_argument("--verifier", default=""); ap.add_argument("--name", default="t6"); ap.add_argument("--data", default="hil")
 ap.add_argument("--steps", type=int, default=8000); ap.add_argument("--bs", type=int, default=96); ap.add_argument("--lr", type=float, default=2e-3); ap.add_argument("--workers", type=int, default=10)
 ap.add_argument("--mix", default=""); ap.add_argument("--T", type=float, default=2.0); ap.add_argument("--sizes", default="1mb,3mb,5mb"); ap.add_argument("--no-eval", action="store_true"); ap.add_argument("--packs", default=""); ap.add_argument("--init", default=""); ap.add_argument("--start", type=int, default=0); ap.add_argument("--ckpt-every", type=int, default=500); ap.add_argument("--degrade", type=float, default=0.6); ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--narrow", type=float, default=0.0)   # v8: prob. of an extra strong low-pass (1-3 kHz) on the STUDENT input only (teacher sees the clean clip)
 a = ap.parse_args()
 OUT = os.path.join(V7, "runs", a.name); os.makedirs(OUT, exist_ok=True); log = open(os.path.join(OUT, "train.log"), "a")
 def P_(*x):
@@ -95,6 +96,11 @@ for s, (x, lo, hi, y) in enumerate(ld):
     x, lo, hi, y = x.to(dev), lo.to(dev), hi.to(dev), y
     xs = x.clone(); dm = torch.rand(len(x), device=dev, generator=gen) < a.degrade
     if dm.any(): xs[dm] = degrade(x[dm], lo[dm], hi[dm], gen)
+    if a.narrow > 0:
+        nm = torch.rand(len(x), device=dev, generator=gen) < a.narrow
+        if nm.any():
+            Tn = xs.shape[1]; Fn = torch.fft.rfft(xs[nm]); fr_ = torch.fft.rfftfreq(Tn, 1 / 16000).to(dev)[None]; hc = torch.rand(int(nm.sum()), 1, device=dev, generator=gen) * 2000 + 1000
+            xs[nm] = torch.fft.irfft(Fn * torch.sigmoid((hc - fr_) / (hc * 0.06 + 5)), Tn)
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16): tl, tf = teacher(x, lo, hi, return_feat=True)
     if TT is not None: torch.cuda.synchronize(); TT["teacher"] += time.time() - _t; _t = time.time()
     tl, tf = tl.float(), tf.float(); B = len(y); yn = y.numpy(); isneg = yn >= 47

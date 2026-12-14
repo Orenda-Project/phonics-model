@@ -1,0 +1,39 @@
+{
+ "stat": {
+  "not_canonical": 12782,
+  "len_reject": 39,
+  "no_flags": 872
+ },
+ "clips": {
+  "train": 17506,
+  "val": 4953,
+  "test": 1757
+ },
+ "speakers": {
+  "ABA": "train",
+  "SKA": "train",
+  "YBAA": "train",
+  "BWC": "train",
+  "LXC": "train",
+  "NCC": "train",
+  "ASI": "train",
+  "RRBI": "train",
+  "SVBI": "train",
+  "HJK": "train",
+  "HKK": "train",
+  "YDCK": "train",
+  "EBVS": "train",
+  "ERMS": "train",
+  "MBMPS": "train",
+  "ZHAA": "val",
+  "TXHC": "val",
+  "TNI": "val",
+  "YKWK": "val",
+  "NJS": "val",
+  "HQTV": "test",
+  "PNV": "test",
+  "THV": "test",
+  "TLV": "test"
+ },
+ "sounds": 46
+}

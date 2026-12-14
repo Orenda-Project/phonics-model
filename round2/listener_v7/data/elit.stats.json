@@ -1,0 +1,15 @@
+{
+ "stat": {
+  "utts": 5488,
+  "phone_reject": 32047,
+  "prompt_mismatch": 6124,
+  "len_reject": 23,
+  "bad_len": 14
+ },
+ "clips": {
+  "train": 45022,
+  "test": 8007,
+  "val": 8040
+ },
+ "sounds": 47
+}

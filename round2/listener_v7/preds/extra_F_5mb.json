@@ -1,0 +1,101 @@
+{
+ "0.1": {
+  "pcoll_n": 40,
+  "pcoll": {
+   "correct": 10,
+   "not_sure": 21,
+   "wrong": 9
+  },
+  "pcoll_top1": 19,
+  "pcoll_not_correct": [
+   "pc/AA:not_sure/short-o",
+   "pc/AE:wrong/stop-ck",
+   "pc/AH:not_sure/short-u",
+   "pc/AO:not_sure/aw-au",
+   "pc/AW:not_sure/stop-b",
+   "pc/CH:wrong/stop-j",
+   "pc/DH:wrong/stop-d",
+   "pc/EH:wrong/long-e",
+   "pc/ER:not_sure/r-er",
+   "pc/EY:wrong/long-e",
+   "pc/F:not_sure/cons-h",
+   "pc/G:not_sure/stop-d",
+   "pc/HH:not_sure/cons-h",
+   "pc/IH:wrong/long-e",
+   "pc/IY:not_sure/long-e",
+   "pc/K:not_sure/stop-ck",
+   "pc/M:not_sure/cons-m",
+   "pc/N:not_sure/cons-n",
+   "pc/NG:not_sure/cons-n",
+   "pc/OW:not_sure/ow-ou",
+   "pc/P:wrong/stop-b",
+   "pc/R:not_sure/stop-d",
+   "pc/S:not_sure/cons-s",
+   "pc/T:not_sure/stop-d",
+   "pc/TH:wrong/stop-t",
+   "pc/UH:wrong/long-oo",
+   "pc/UR:not_sure/long-a",
+   "pc/UW:not_sure/long-e",
+   "pc/V:not_sure/cons-s",
+   "pc/W:not_sure/cons-w"
+  ],
+  "ln_valtest_n": 52,
+  "ln": {
+   "correct": 1,
+   "not_sure": 8,
+   "wrong": 43
+  }
+ },
+ "0.05": {
+  "pcoll_n": 40,
+  "pcoll": {
+   "correct": 5,
+   "not_sure": 26,
+   "wrong": 9
+  },
+  "pcoll_top1": 19,
+  "pcoll_not_correct": [
+   "pc/AA:not_sure/short-o",
+   "pc/AE:wrong/stop-ck",
+   "pc/AH:not_sure/short-u",
+   "pc/AO:not_sure/aw-au",
+   "pc/AW:not_sure/stop-b",
+   "pc/B:not_sure/stop-b",
+   "pc/CH:wrong/stop-j",
+   "pc/DH:wrong/stop-d",
+   "pc/EH:wrong/long-e",
+   "pc/ER:not_sure/r-er",
+   "pc/EY:wrong/long-e",
+   "pc/F:not_sure/cons-h",
+   "pc/G:not_sure/stop-d",
+   "pc/HH:not_sure/cons-h",
+   "pc/IH:wrong/long-e",
+   "pc/IY:not_sure/long-e",
+   "pc/K:not_sure/stop-ck",
+   "pc/L:not_sure/cons-l",
+   "pc/M:not_sure/cons-m",
+   "pc/N:not_sure/cons-n",
+   "pc/NG:not_sure/cons-n",
+   "pc/OW:not_sure/ow-ou",
+   "pc/P:wrong/stop-b",
+   "pc/R:not_sure/stop-d",
+   "pc/S:not_sure/cons-s",
+   "pc/SH:not_sure/digraph-sh",
+   "pc/T:not_sure/stop-d",
+   "pc/TH:wrong/stop-t",
+   "pc/UH:wrong/long-oo",
+   "pc/UR:not_sure/long-a",
+   "pc/UW:not_sure/long-e",
+   "pc/V:not_sure/cons-s",
+   "pc/W:not_sure/cons-w",
+   "pc/Y:not_sure/cons-y",
+   "pc/ZH:not_sure/cons-s"
+  ],
+  "ln_valtest_n": 52,
+  "ln": {
+   "correct": 0,
+   "not_sure": 9,
+   "wrong": 43
+  }
+ }
+}
