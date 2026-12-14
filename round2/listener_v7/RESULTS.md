@@ -1,21 +1,20 @@
-# Listener v7 results (INTERIM, 2026-12-12 afternoon)
+# Listener v7 results (2026-12-14)
 
-**Status: the tiny students are NOT finished.** The training box (spark) hard-rebooted twice while A/B/C were training and then went offline (about 13:10 PKT, still offline when this was written).
-Checkpoints at step 2500 of 8000 are on spark only. This file reports everything that did finish (big model, calibration, children data, ear agreement). The tiny tables are marked TODO and will be filled when the box returns.
-Every number is a machine score. Nobody has listened to any of it.
+Every number is a machine score on held-out speakers. Nobody has listened to any of it. Thresholds come from validation speakers only; splits are speaker-disjoint (asserted in code).
 
-## Short answer so far
+## Short answer
 
-| job | result |
-|---|---|
-| 1 Tiny student from c5 (>= 8000 steps, phone-mic augmentation, 1/3/5 MB) | NOT DONE (needs the box). Does it beat v5 tiny 3 MB? Unknown. The step-2000 test checkpoint (not final) had T1c top-1 36, accept@10 21 for 3 MB: worse than v5 tiny, as expected this early at high learning rate. |
-| 2 Threshold calibration on phone-quality audio | DONE for v5/v6 tiny and the big model. Main finding: the old "thresholds too strict" story is only partly true. Even with a threshold picked on the Chaski test clips themselves (an upper bound, not deployable), the big model accepts 44% of correct Chaski clips at 10% wrong accepted, because most of its "wrong" load there is the consonant-plus-vowel kind. Without that kind, wrong accepted is about 0% for near-miss and random sounds and about 10% for artefacts, at 56-65% accepted. |
-| 3 Children (NNCES) | DONE as data. 50 children, 42 of the 47 sounds, 43,512 phone cuts (35 children train / 5 val / 10 test). A new verifier trained with those cuts lifts accepted correct on held-out child phone cuts from 43% to 71% (wrong accepted 9% to 11%). These are phones cut from words, not isolated sounds. |
-| 4 Agreement with the owner's ear | DONE for big model and v5/v6 tiny (table below). v7 tiny TODO. |
+- **Does the new tiny beat v5 tiny 3 MB? No, not on the T1c clean test.** v7 tiny 3 MB: top-1 51 (same as v5 51), accepted-at-10%-wrong 33 (v6 protocol; v5 was 58). Calibrated on T1c: v7 accepts 45% of correct at 8% wrong; v5 accepts 58% but at 17% wrong (over the 10% budget). So v7 is safer, not more accepting.
+- **It is much better on held-out Chaski phone speakers:** top-1 88 (v5 10, v6 14); calibrated accept 38% at 15% wrong (v5 7%, v6 4%). Held-out children (NNCES): 36% at 7% wrong (v5 35% at 11%).
+- Wrong clips are rejected far more: on T1c, v7 3 MB calls 73% of wrong clips "wrong" (v5 45%).
+- Sizes: 1 MB (1.4 MB file) 43/7, 3 MB 45/8, 5 MB (4.8 MB file) 49/7 on T1c. 5 MB helps a little; top-1 is not better. All run in 0.7 / 1.4 / 2.1 ms per clip on one CPU thread (plus 0.25 ms numpy features); ONNX parity 1e-6.
+- Big model (c5 + calibration) is still far ahead of every tiny: T1c 74/7. The student is the gap (45 vs 74).
+- Target (80% correct accepted, at most 10% wrong, letter names rejected at least 85%): **not met by any model.** Letter names rejected: 95% (v7 tiny, v6 protocol), met.
+- Agreement with the owner ear: v7 tiny accepts fewer of his "correct" clips (59% vs 78 for v5), but accepts far fewer of his "wrong" (9% vs 26). See table.
 
-Target (80% of correct accepted, at most 10% wrong accepted, letter names rejected at least 85%): **not met by any model**, same as v6.
+## Data actually used in training (v7 run B)
+Distilled from big c5 (teacher sees the clean window; the student gets a phone-degraded copy with probability --degrade) on the v6 mixture: Hillenbrand vowels, web small-voice arms r2 and r3, Chaski train arm, plus stage-1 replay (so762, Common Phone) and the NNCES child pack (43,512 phone cuts, 31,831 from 35 train children). Exact per-source clip counts are in the pack indexes on spark (`work/nnces.idx.jsonl`, `logs/trainB.log`). 8000 steps, batch 96, run B resumed from a step-3000 checkpoint after the crashes.
 
-## Children data (job 3)
 
 - NNCES (Kaggle copy, CC0-1.0 in the dataset metadata, 50 Telugu-L1 children aged 8-12, 10,000 wav at 44.1 kHz stereo): the download has **no transcripts** (the description says there are word-level ones; they are not in the copy). Spontaneous speech (5,000 clips) is not used: no transcript and accented child speech.
 - Read speech (5,000 clips): every child reads the same 9 sentences plus a counting task, 10 times. The prompt of each clip is recovered by matching a free phone decode (HuBERT phoneme-en CTC, the aligner family used for the so762 cut) against the 9 prompts (normalised phone edit distance <= 0.6 and a 0.08 margin to the second-best prompt). 3,098 of 5,000 clips matched. (ASR was tried first and dropped: too slow on the shared GPU.)
@@ -24,14 +23,134 @@ Target (80% of correct accepted, at most 10% wrong accepted, letter names reject
 - Caveats: labels come from the prompt text plus the recogniser, nobody checked them by ear; accented speech means the recogniser's "heard" phone can differ from what a native listener hears; cuts come from words, not isolated sounds.
 - **US pronunciation words (Kaggle)**: dataset metadata says apache-2.0, but the description says the audio was scraped from a commercial dictionary site, so the uploader's licence tag does not give rights to that audio. **Skipped.** (`data/licence_metadata/`.)
 
-## Calibration (job 2)
+
+
 
 Method: validation speakers only (web small voices + Hillenbrand val, clean copy and phone-degraded copy; NNCES val children; Chaski through leave-one-speaker-out), wrong clips = neighbour sound, random sound, consonant plus added vowel, artefact, letter name, all asked for the sound they claim. Four methods:
 M0 v6 style (one threshold, clean validation), M1 one threshold from clean + phone-degraded + child validation, M2 per condition (clean | phone) with a clip-level detector, M3 per condition plus per sound (shrunk to the condition threshold). The nominal wrong-accept level is chosen by grouped cross-validation over validation speakers so that held-out validation speakers land at 10%.
 The clip-level condition detector is weak (63% on val clean-vs-degraded), so M2 and M3 are mostly M1 with per-sound adjustments.
 
-(Tables: see `preds/calib_*.json` and the output of `scripts/report7.py`; filled in the final version.)
+
+## Tables (generated by `scripts/report7.py`)
+
+### calibrated (M3 = per-sound + per-condition, nominal x chosen by cross-validation on validation speakers): accept of correct / wrong accepted (macro of 5 wrong types)
+
+| model | T1c clean | T1c phone-sim | Chaski held-out (LOSO) | NNCES child test | top-1 T1c / Chaski / child |
+|---|---|---|---|---|---|
+| v5-tiny-3MB | 58 / 17 | 47 / 14 | 7 / 6 | 35 / 11 | 51 / 10 / 29 |
+| v6-tiny-3MB | 47 / 11 | 42 / 8 | 4 / 3 | 29 / 10 | 39 / 14 / 18 |
+| v7-tiny-1MB | 43 / 7 | 34 / 7 | 39 / 15 | 31 / 6 | 49 / 81 / 33 |
+| v7-tiny-3MB | 45 / 8 | 37 / 8 | 38 / 15 | 36 / 7 | 51 / 88 / 35 |
+| v7-tiny-5MB | 49 / 7 | 39 / 6 | 37 / 14 | 37 / 8 | 46 / 86 / 38 |
+| v6-big-c5 | 74 / 7 | 58 / 9 | 56 / 14 | 43 / 9 | 67 / 95 / 38 |
+| big+ver7 | 67 / 6 | 51 / 6 | 33 / 9 | 71 / 11 | 66 / 95 / 38 |
+
+### ablation of the calibration method (accept correct / wrong accepted)
+
+| model | method | T1c clean | T1c phone-sim | Chaski LOSO | NNCES child |
+|---|---|---|---|---|---|
+| v5-tiny-3MB | M0 (x*=0.1) | 59 / 16 | 50 / 15 | 9 / 7 | 35 / 12 |
+| v5-tiny-3MB | M1 (x*=0.08) | 55 / 15 | 49 / 14 | 7 / 6 | 31 / 10 |
+| v5-tiny-3MB | M2 (x*=0.1) | 59 / 16 | 50 / 14 | 10 / 8 | 36 / 12 |
+| v5-tiny-3MB | M3 (x*=0.08) | 58 / 17 | 47 / 14 | 7 / 6 | 35 / 11 |
+| v6-tiny-3MB | M0 (x*=0.1) | 46 / 9 | 39 / 7 | 1 / 2 | 26 / 7 |
+| v6-tiny-3MB | M1 (x*=0.1) | 54 / 12 | 45 / 10 | 4 / 3 | 34 / 10 |
+| v6-tiny-3MB | M2 (x*=0.1) | 54 / 11 | 43 / 9 | 5 / 3 | 36 / 11 |
+| v6-tiny-3MB | M3 (x*=0.08) | 47 / 11 | 42 / 8 | 4 / 3 | 29 / 10 |
+| v7-tiny-1MB | M0 (x*=0.1) | 28 / 5 | 26 / 5 | 29 / 9 | 22 / 4 |
+| v7-tiny-1MB | M1 (x*=0.1) | 30 / 6 | 29 / 6 | 47 / 16 | 29 / 6 |
+| v7-tiny-1MB | M2 (x*=0.12) | 38 / 7 | 33 / 7 | 57 / 21 | 35 / 9 |
+| v7-tiny-1MB | M3 (x*=0.08) | 43 / 7 | 34 / 7 | 39 / 15 | 31 / 6 |
+| v7-tiny-3MB | M0 (x*=0.1) | 33 / 5 | 29 / 6 | 43 / 16 | 25 / 4 |
+| v7-tiny-3MB | M1 (x*=0.12) | 45 / 8 | 33 / 8 | 59 / 22 | 39 / 9 |
+| v7-tiny-3MB | M2 (x*=0.1) | 38 / 7 | 30 / 6 | 47 / 18 | 30 / 6 |
+| v7-tiny-3MB | M3 (x*=0.08) | 45 / 8 | 37 / 8 | 38 / 15 | 36 / 7 |
+| v7-tiny-5MB | M0 (x*=0.1) | 30 / 5 | 30 / 5 | 31 / 12 | 24 / 4 |
+| v7-tiny-5MB | M1 (x*=0.1) | 42 / 7 | 33 / 7 | 48 / 17 | 32 / 7 |
+| v7-tiny-5MB | M2 (x*=0.1) | 37 / 7 | 33 / 7 | 56 / 20 | 35 / 7 |
+| v7-tiny-5MB | M3 (x*=0.08) | 49 / 7 | 39 / 6 | 37 / 14 | 37 / 8 |
+| v6-big-c5 | M0 (x*=0.1) | 67 / 6 | 53 / 6 | 54 / 13 | 31 / 4 |
+| v6-big-c5 | M1 (x*=0.1) | 74 / 8 | 57 / 9 | 65 / 15 | 42 / 8 |
+| v6-big-c5 | M2 (x*=0.1) | 74 / 8 | 54 / 7 | 69 / 17 | 43 / 8 |
+| v6-big-c5 | M3 (x*=0.08) | 74 / 7 | 58 / 9 | 56 / 14 | 43 / 9 |
+| big+ver7 | M0 (x*=0.1) | 68 / 6 | 53 / 7 | 46 / 13 | 69 / 11 |
+| big+ver7 | M1 (x*=0.08) | 63 / 5 | 49 / 6 | 32 / 9 | 64 / 9 |
+| big+ver7 | M2 (x*=0.1) | 66 / 6 | 47 / 6 | 46 / 13 | 70 / 11 |
+| big+ver7 | M3 (x*=0.08) | 67 / 6 | 51 / 6 | 33 / 9 | 71 / 11 |
+
+### three-way at target 10% (correct / not sure / wrong): rate on CORRECT clips, then on WRONG clips (mean of the 5 wrong types)
+
+| model | set | correct clips: correct | not sure | wrong | wrong clips: called correct | not sure | called wrong |
+|---|---|---|---|---|---|---|---|
+| v5-tiny-3MB | T1c_clean | 61 | 39 | 0 | 17 | 38 | 45 |
+| v5-tiny-3MB | T1c_phone_sim | 49 | 50 | 1 | 15 | 45 | 40 |
+| v5-tiny-3MB | nn_children_test | 38 | 62 | 0 | 14 | 75 | 12 |
+| v6-tiny-3MB | T1c_clean | 51 | 43 | 5 | 13 | 34 | 53 |
+| v6-tiny-3MB | T1c_phone_sim | 46 | 47 | 7 | 10 | 42 | 49 |
+| v6-tiny-3MB | nn_children_test | 38 | 59 | 3 | 13 | 58 | 29 |
+| v7-tiny-1MB | T1c_clean | 42 | 46 | 12 | 7 | 22 | 71 |
+| v7-tiny-1MB | T1c_phone_sim | 36 | 54 | 11 | 7 | 25 | 68 |
+| v7-tiny-1MB | nn_children_test | 32 | 65 | 3 | 6 | 48 | 46 |
+| v7-tiny-3MB | T1c_clean | 46 | 45 | 9 | 8 | 19 | 73 |
+| v7-tiny-3MB | T1c_phone_sim | 37 | 51 | 12 | 7 | 22 | 71 |
+| v7-tiny-3MB | nn_children_test | 35 | 61 | 4 | 7 | 42 | 50 |
+| v7-tiny-5MB | T1c_clean | 50 | 41 | 9 | 8 | 19 | 73 |
+| v7-tiny-5MB | T1c_phone_sim | 38 | 54 | 8 | 6 | 21 | 73 |
+| v7-tiny-5MB | nn_children_test | 36 | 60 | 4 | 8 | 41 | 51 |
+| v6-big-c5 | T1c_clean | 68 | 25 | 7 | 6 | 15 | 79 |
+| v6-big-c5 | T1c_phone_sim | 47 | 39 | 13 | 6 | 22 | 72 |
+| v6-big-c5 | nn_children_test | 33 | 53 | 14 | 6 | 31 | 64 |
+| big+ver7 | T1c_clean | 66 | 17 | 17 | 6 | 9 | 85 |
+| big+ver7 | T1c_phone_sim | 47 | 29 | 24 | 5 | 13 | 82 |
+| big+ver7 | nn_children_test | 65 | 29 | 6 | 9 | 20 | 71 |
+
+### three-way at target 5% (correct / not sure / wrong): rate on CORRECT clips, then on WRONG clips (mean of the 5 wrong types)
+
+| model | set | correct clips: correct | not sure | wrong | wrong clips: called correct | not sure | called wrong |
+|---|---|---|---|---|---|---|---|
+| v5-tiny-3MB | T1c_clean | 50 | 50 | 0 | 13 | 42 | 45 |
+| v5-tiny-3MB | T1c_phone_sim | 42 | 57 | 1 | 9 | 50 | 40 |
+| v5-tiny-3MB | nn_children_test | 23 | 77 | 0 | 6 | 82 | 12 |
+| v6-tiny-3MB | T1c_clean | 39 | 55 | 5 | 7 | 40 | 53 |
+| v6-tiny-3MB | T1c_phone_sim | 36 | 58 | 7 | 5 | 46 | 49 |
+| v6-tiny-3MB | nn_children_test | 18 | 79 | 3 | 5 | 66 | 29 |
+| v7-tiny-1MB | T1c_clean | 25 | 63 | 12 | 4 | 25 | 71 |
+| v7-tiny-1MB | T1c_phone_sim | 25 | 64 | 11 | 3 | 29 | 68 |
+| v7-tiny-1MB | nn_children_test | 18 | 79 | 3 | 3 | 52 | 46 |
+| v7-tiny-3MB | T1c_clean | 30 | 61 | 9 | 4 | 23 | 73 |
+| v7-tiny-3MB | T1c_phone_sim | 26 | 62 | 12 | 3 | 25 | 71 |
+| v7-tiny-3MB | nn_children_test | 20 | 76 | 4 | 3 | 47 | 50 |
+| v7-tiny-5MB | T1c_clean | 24 | 67 | 9 | 4 | 23 | 73 |
+| v7-tiny-5MB | T1c_phone_sim | 29 | 63 | 8 | 4 | 23 | 73 |
+| v7-tiny-5MB | nn_children_test | 19 | 77 | 4 | 3 | 46 | 51 |
+| v6-big-c5 | T1c_clean | 58 | 36 | 7 | 4 | 17 | 79 |
+| v6-big-c5 | T1c_phone_sim | 30 | 57 | 13 | 4 | 24 | 72 |
+| v6-big-c5 | nn_children_test | 20 | 66 | 14 | 2 | 34 | 64 |
+| big+ver7 | T1c_clean | 47 | 36 | 17 | 4 | 11 | 85 |
+| big+ver7 | T1c_phone_sim | 33 | 43 | 24 | 4 | 14 | 82 |
+| big+ver7 | nn_children_test | 48 | 47 | 6 | 5 | 25 | 71 |
+
+### agreement with the owner's ear (188 round-4 speaker clips; correct 27 / close 126 / wrong 35): % accepted as correct, % called wrong
+
+| model | correct: accepted | close: accepted | wrong: accepted | correct: called wrong | close: called wrong | wrong: called wrong | AUC correct vs wrong | v6-style single threshold accepts correct/close/wrong |
+|---|---|---|---|---|---|---|---|---|
+| v5-tiny-3MB | 78 | 67 | 26 | 0 | 2 | 6 | 0.86 | 78 / 64 / 23 |
+| v6-tiny-3MB | 74 | 48 | 34 | 4 | 1 | 9 | 0.90 | 78 / 48 / 11 |
+| v7-tiny-1MB | 52 | 38 | 6 | 4 | 8 | 29 | 0.80 | 44 / 25 / 0 |
+| v7-tiny-3MB | 59 | 47 | 9 | 4 | 10 | 37 | 0.82 | 48 / 33 / 3 |
+| v7-tiny-5MB | 48 | 36 | 14 | 4 | 12 | 29 | 0.84 | 41 / 24 / 3 |
+| v6-big-c5 | 56 | 23 | 0 | 19 | 25 | 63 | 0.90 | 74 / 27 / 0 |
+| big+ver7 | 59 | 28 | 3 | 7 | 38 | 69 | 0.93 | 78 / 25 / 0 |
+
+
+## What did not work
+- The tiny student does not close the gap to the big model; loss was flat at about 1.58 from step 6900 to 8000 (3 MB), so it is capacity or distillation limited, not step limited.
+- Condition detector weak (63%), so per-condition thresholds add little. Threshold calibration cannot lift Chaski accept (oracle 44% for c5): the limit is separability, mostly consonant-plus-added-vowel clips.
+- The new verifier ver7 gains child accept (43 to 71) but loses Chaski accept (56 to 33): a trade, not a fix.
+- ASR on NNCES too slow; US-words Kaggle set skipped (licence tag does not cover scraped audio).
+- Run A (no children) and run C were not finished: B answers the main question; A would only tell the children-data effect.
 
 ## Not verified
+Any listening, any real phone microphone, any real child saying an isolated sound, NNCES labels, on-device speed on a phone (CPU ms are from spark, 1 thread), the Chaski "consonant + added vowel" negatives per the teacher ruling (calibration uses added-vowel negatives built from the clips, not chaski_flags.json).
 
-Any listening, any real phone microphone, any real child saying an isolated sound, the NNCES labels, the tiny students (not finished), on-device speed of v7 tiny.
+Files: `export/` (tiny ONNX 1/3/5 MB, thresholds.json, scorer.py, example.py, sids.json), `scripts/`, `preds/`.

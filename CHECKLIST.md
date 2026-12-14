@@ -103,5 +103,6 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 - [ ] D4 BACKUP (first thing when spark returns): training data and big checkpoints exist ONLY on spark. Push registries + cut clips + listener_v6.pt + speaker training sets to a PRIVATE Hugging Face dataset repo (oyekamal/phonics-data, private; ReadingCraft and teacher clips included only because the repo is private; never public).
 - [ ] D5 When spark returns: resume listener v7 tiny (runs A/B from step.txt), speaker r7 scripts/resume_all.sh unless the off-spark run already finished
 - [x] D2 Listener v6 (done 2026-12-12: target NOT met, 67% correct accepted; tiny students worse than v5 tiny, keep v5 tiny in app): clean the test set, more real isolated speakers from open sources, letter-name and noise negatives; output `round2/listener_v6/RESULTS.md`
-- [ ] D2b Listener v7: distil tiny properly from the v6 chosen model (8000+ steps), calibrate thresholds for phone-quality audio (Chaski accept only 43%), use NNCES children (download finished), fix UK voice
+- [x] D2b Listener v7 tiny (done 2026-12-14: stricter, much better on phone audio and wrong clips, but accepts fewer clean correct clips than v5 tiny; target not met)
+- [ ] D2c Listener v8: raise accept on correct clips without losing strictness (longer run D, combined child+phone verifier, Chaski added-vowel clips as negatives)
 - [ ] D3 Cross-test again with the new listener and new speakers; upload both to HF; loop while scores still move

@@ -232,3 +232,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - New rule: up to 2 runs per builder (max 4 of ours), 4 workers each, nice 10, keep >= 50 GB available, stop newest run under 40 GB, checkpoint every 500 steps. Both builders told.
 - Listener v7 run B finished 8000/8000; builder resumed to score/export it and start the next run.
 - Speaker r8: candidate c (joint acoustic + vocoder) at 2000 steps: v6 verifier-ok 0.23 vs 0.13-0.16 for others (first real gain). p352 vocoder alone is weak by the v6 listener (0.26/0.50 on real clips vs BigVGAN base 0.74/0.87).
+
+## 2026-12-14 midday: listener v7 tiny (run B, with children) scored
+- v7 tiny 3 MB vs v5 tiny 3 MB. Clean T1c: top-1 51 vs 51; calibrated accept 45% at 8% wrong vs 58% at 17% wrong. Held-out Chaski phones: top-1 88 vs 10; accept 38% at 15% wrong vs 7%. Held-out NNCES children: 36% at 7% vs 35% at 11%. Calls 73% of wrong clips "wrong" (v5 45%).
+- Kamal's ear clips: v7 accepts 59% of his correct, 9% of his wrong; v5 78% / 26%.
+- Verdict: v7 tiny is stricter and far better on phone audio; accepts fewer correct clean clips. Not a clear replacement for v5 in the app yet. Target 80% not met (big model calibrated 74%).
+- Datasets in run B: Hillenbrand vowels, web arms r2+r3, Chaski train arm, stage-1 replay (speechocean762, Common Phone), NNCES children (43,512 cuts; 31,831 from 35 train children).
+- Run D (B + 6000 steps, lower LR) training. Export in round2/listener_v7/export -> HF listener/v7_tiny.
