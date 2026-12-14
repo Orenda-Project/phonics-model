@@ -9,6 +9,7 @@ Spark: `~/kamal/phonics-model/round2/speaker_r8/` (audio, checkpoints, logs stay
 - **The mel blur was real and the GAN fixes it on the numbers** (roughness 0.43 -> 0.83-1.15), but a sharper mel alone did not move the big listener (candidates a, b).
 - **Training the acoustic model and the vocoder together (candidate c) is the only change that moved the big listener**: verifier-ok 0.16 -> 0.24 (5 voices, 235 clips, standard error 0.03), robotic meter 0.63 -> 0.53, fricative high band restored. It is still far below real clips (0.83-0.89), and sounds g, zh, ng, v, l, quiet th are still heard as other sounds.
 - **The public-safe version (p, no ReadingCraft, no teacher, no Kaggle audio) gets about half of that gain** (ok 0.17), but its vocoder is much better on clips it never saw (section 4).
+- **Best vocoder lead:** BigVGAN base fine-tuned on our isolated sounds, only 1000 steps so far: copy-synthesis ok 0.48 (teacher) / 0.78 (ReadingCraft) on clips it never saw, against 0.26 / 0.50 for p352 (section 7). It is not behind an acoustic model, not exported, not timed.
 - Nothing here says the output sounds less robotic. That needs the owner's ear.
 
 ## 1. Job 1: round 5 and round 7 on the big listener, 47 sounds, plus copy-synthesis (`res/s6_*.jsonl`)
@@ -108,7 +109,8 @@ Reading it (n is 1-5 clips per fricative cell: a weak table): (1) the old vocode
 
 - `bb_kaggle` (INTERNAL, uses Kaggle clips): BigVGAN base (14 M parameters, MIT; 28 MB fp16, about 14 MB int8) fine-tuned as the vocoder (input 80 mel + 2 pitch channels, other layers pretrained, MPD/CQT discriminators, blur augmentation 0.5, bs 8, lr 1e-4). This is the "accept about 14 MB" test: r7 measured the untouched BigVGAN base at 0.74 / 0.87 on real clips. It runs at 3.8 s/step on the busy shared GPU (other jobs running), so only a part of the planned 6000 steps could be afforded.
 - `c2_kaggle` (INTERNAL): c_final continued for 3000 steps with the Kaggle clips added.
-STATUS_PLACEHOLDER
+**Result of `bb_kaggle` at step 1000 of the planned 6000 (stopped there: the shared spark got a heavy job from another team, so I dropped back to one run and did not spend more).** Copy-synthesis, v6 top-1 / ok (machine): human teacher clips 0.65 / **0.48**, ReadingCraft 0.70 / **0.78** (neither collection was in its training data; real 0.83 / 0.89), Kaggle clips 0.57 / 0.16 (they WERE in its training, so this row is inflated; real 0.36). Compare the public-safe jointly trained vocoder p_joint: 0.30 and 0.65, and p352: 0.26 and 0.50. So after 1000 steps the fine-tuned BigVGAN base is the best vocoder measured in round 8 on clips it never saw, 14 M parameters (28 MB fp16, about 14 MB int8). It has NOT been put behind an acoustic model, not exported (BigVGAN with snake activations may not export to ONNX cleanly; r7 could not export v2) and not timed on CPU. Checkpoint `ck/bb_s1000.pt` (spark only). It used the Kaggle clips, so it is INTERNAL until the licence is checked; the same run without them is the public version of this test.
+- `c2_kaggle` (c_final continued with the Kaggle clips) was started and stopped after about 100 steps when the machine got loaded; no result.
 
 ## 8. Export (job 4)
 
@@ -130,7 +132,7 @@ The page's round 8 clips are the PyTorch synthesis with per-sound jitter seeds, 
 
 ## 11. Next tests
 
-1. Vocoder: finish `bb_kaggle` (or fine-tune BigVGAN base longer on a quiet GPU), score by copy-synthesis on held-out real clips first (target 0.74 / 0.87 like the untouched model), then behind the joint acoustic model; accept about 14 MB int8.
+1. Vocoder (most promising): resume `bb_kaggle` (restartable from `ck/bb_kaggle.pt` / `bb_s1000.pt`) to 6000 steps on a quiet GPU, without the Kaggle clips for a public version; copy-synthesis already 0.48 / 0.78 at step 1000 on unseen clips (untouched BigVGAN base was 0.74 / 0.87). Then put it behind the joint acoustic model (train them jointly as in c), check ONNX export and CPU speed; accept about 14 MB int8.
 2. High-band target: weight bands above 3 kHz in the mel and waveform losses and add a multi-band discriminator; track section 5 shares next to verifier-ok.
 3. Real data for g, zh, ng, v: the listener and the acoustic model both fail there; get more clean takes (teacher recording) before more modelling.
 4. A longer public-safe joint run with the wider web data, then the owner's ear on `listen/index.html`.
