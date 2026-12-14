@@ -226,3 +226,9 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Started: listener v7 run B from step 3000 (nice 10, 3 workers, with NNCES children). Run A/C NOT started.
 - Started: speaker r8 builder (fix the acoustic model's blurred mel: mel GAN, bigger model, joint fine-tune with p352) under the rule ONE training at a time, 3 workers.
 - D4 backup still owed.
+
+## 2026-12-14 11:10: load rule relaxed by Kamal ("if no one is using spark why dont you use them")
+- Spark state: 80 GB of 121 GB free, GPU 92% busy with our one speaker run, others' jobs tiny (0.5 GB GPU).
+- New rule: up to 2 runs per builder (max 4 of ours), 4 workers each, nice 10, keep >= 50 GB available, stop newest run under 40 GB, checkpoint every 500 steps. Both builders told.
+- Listener v7 run B finished 8000/8000; builder resumed to score/export it and start the next run.
+- Speaker r8: candidate c (joint acoustic + vocoder) at 2000 steps: v6 verifier-ok 0.23 vs 0.13-0.16 for others (first real gain). p352 vocoder alone is weak by the v6 listener (0.26/0.50 on real clips vs BigVGAN base 0.74/0.87).
