@@ -239,3 +239,8 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Verdict: v7 tiny is stricter and far better on phone audio; accepts fewer correct clean clips. Not a clear replacement for v5 in the app yet. Target 80% not met (big model calibrated 74%).
 - Datasets in run B: Hillenbrand vowels, web arms r2+r3, Chaski train arm, stage-1 replay (speechocean762, Common Phone), NNCES children (43,512 cuts; 31,831 from 35 train children).
 - Run D (B + 6000 steps, lower LR) training. Export in round2/listener_v7/export -> HF listener/v7_tiny.
+
+## 2026-12-14 afternoon: second Kaggle search (Kamal asked)
+- ~185 queries, ~45 datasets inspected: NO other real isolated English letter-sound set on Kaggle besides Chaski. Report: research/06-kaggle-search-2.md.
+- Downloading to spark data/kaggle/ (log dl2.log, ends ALLDONE2): phoneme-sound-collection (1.3 MB, 43 ARPAbet clips, GPL-3, origin unknown, listen first), hindi-a-z letters (21 MB, CC BY-NC-SA: letter-NAME negatives), l2-arctic + labels (CC BY-NC original: internal training only), early-literacy-screening (6 GB, licence doubtful, verify content first). speechocean762 is already in stage 1.
+- Licence note: NC/doubtful sets = internal research tier only, never in a shipped model's training without checking.
