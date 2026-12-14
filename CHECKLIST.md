@@ -109,7 +109,7 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 
 ## Future: reading listener (Kamal, 2026-12-14)
 Kamal listened to the early-literacy-screening samples: some clips are not correct, but it is a very good dataset. Idea to keep: train this listener, or a second one, to hear a child do reading tasks (blend sounds into a word, say a word with a sound removed, repeat a made-up word, repeat a sentence) and judge right/wrong, so the app can teach reading, not only single sounds.
-- [ ] F1 Inspect the full set on spark (data/kaggle/early-literacy-screening): tasks, grades, label counts, share of wrong answers, any speaker ids.
+- [x] F1 Inspected 2026-12-14: 38,095 labelled clips, 24 kHz. Tasks: nonword repetition 12,589, sentence repetition 9,490, deletion 9,419, blending 6,597. Grades: KG 23,077, G1 9,809, G2 3,954, G3 1,255. Scores: right 17,783, wrong 20,312. No speaker ids in the metadata.
 - [ ] F2 Find the true owner and licence (looks like a research competition re-upload; Kaggle tag "MIT" is doubtful). Internal experiments only until cleared.
 - [ ] F3 Baseline "word listener": input = audio + expected text, output = right / not sure / wrong; test on held-out clips; compare with the dataset's own scores (some labels may be wrong: Kamal heard incorrect clips).
 - [ ] F4 Decide: one listener with two modes (single sound, word) or two small models; size budget for the app.
