@@ -248,3 +248,9 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 ## 2026-12-14: Kamal's ear: Kaggle phoneme-sound-collection = real human, CORRECT
 - 43 clips approved (overall verdict, see round2/reviews/kaggle_phoneme_sound_collection_2026-12-14.md). Add as an approved real source for listener positives and speaker targets / voice-conversion sources. Licence GPL-3.0, origin unknown: internal until checked.
 - Early literacy screening (6 GB, downloading): children doing blending / deletion / nonword / sentence repetition with right-wrong scores; NOT isolated sounds; looks like a competition re-upload, licence doubtful -> internal only. Preview: round2/kaggle_preview/listen/els.html.
+
+## 2026-12-14 afternoon: Sound Out audio refresh started (separate agent, separate repo)
+- Kamal: update Sound Out with the correct sounds and words in one consistent voice via speech-to-speech; save current audio in a separate branch; gauntlet loop; add in-app update; Sound Out first, Sound Garden after.
+- Builder works in ~/Documents/free_work/sound-out on branch audio-refresh-2026-12; archive branch audio-archive-2026-12-14. Outputs: plan/audio-refresh/{AUDIT.md,RESULTS.md,listen/index.html}. No merge, no Pages deploy, no Play upload until Kamal's ear review.
+- Sources: human teacher clips (public-approved) first, Kaggle phoneme collection (GPL-3.0, origin unknown) where needed, ReadingCraft only as local reference, never shipped. VC into the app's River voice on spark, one light inference process at a time.
+- Phonics-model training continues in parallel (speaker r8: p_joint + BigVGAN-base fine-tune; listener: runs D and E + diagnosis of why v6 rejects approved clips).
