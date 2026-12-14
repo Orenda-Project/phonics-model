@@ -268,3 +268,10 @@ before the listener may tell a child "wrong"). The teacher has not reviewed any 
 - Level 2-4 voice conversion: 398 of 4,082 done, 260 passed Whisper (65%), rest keep old. Not one voice yet.
 - In-app update done (v1.2.0 / vc 6), regression green, debug APK built. No merge/deploy/Play.
 - Listener run E (+letter names, L2-ARCTIC, phoneme collection): T1c 47% accept / 8% wrong; Chaski 46%; children 40%. Run F (+61k early-literacy cuts) training. Speaker r9 (BigVGAN-base full fine-tune) running.
+
+## 2026-12-14 night: overnight queues on spark (run without laptop, deadline 2026-12-15 11:00 PKT)
+Kamal away until 11:00. Three self-running jobs on spark (setsid nohup, checkpoint every 500 steps, wait if free memory is low, crashed stage is logged and skipped):
+- Speaker: `round2/speaker_r9/scripts/overnight_queue_live.sh` (pid 3343435). vpub done 18:39 -> j9pub joint public-safe 9000 steps -> vint -> j9int -> j9pub_x1.. extensions. Status: `speaker_r9/logs/overnight_status.log`. The dry-run "vint exit 2" was only the dry-mode `--g_start 0` flag, not a real fault.
+- Listener tiny: `round2/listener_v7/scripts/queue7.py` (pid 3330489). F scored, G done (3 MB T1c 45/7, Chaski 48/17, NNCES 40/8), H 5 MB 10000 steps, I, then X extensions. Status `listener_v7/logs/overnight_status.log`, numbers `logs/overnight_results.md`. F chosen as v7 export (commit 824c12d); F ONNX not yet on HF.
+- Listener big teacher v8: `round2/listener_v8/scripts/runner8.py` (pid 3625452), from v6 c5 + early-literacy, L2-ARCTIC, NNCES train, approved clips x8, letter names, low-pass and length augmentation. INTERNAL ONLY (non-commercial data). Status `listener_v8/logs/overnight_status.log`, numbers `logs/overnight_results.md`.
+Morning: read the three status logs, pull results text, score speaker stages with the v6/v8 listener, build the listening page, upload F and r9 exports to HF, tick D1e/D2c as far as earned.
