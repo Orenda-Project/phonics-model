@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib6 import *
 V7=os.path.join(os.path.dirname(V6),"listener_v7")
 from data import SegData, Pack, finish, collate, Mixed, fit_window
+LONGP = float(os.environ.get("LONGP", "0"))
 def build(data, mix_s="", log=print, extra_packs=()):
     D = set(data.split(","))
     reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]; neg = [json.loads(l) for l in open(os.path.join(V6, "neg6.jsonl"))]
@@ -28,7 +29,9 @@ def build(data, mix_s="", log=print, extra_packs=()):
         def rng(self, k): return np.random.default_rng((k * 7919 + int(torch.randint(0, 2**31 - 1, (1,)))) % (2**63))
         def __getitem__(self, k):
             it = self.items[k]; rng = self.rng(k)
-            if self.kind == "real": x = it["wave"]; y = int(S2I[it["accept"][int(rng.integers(len(it["accept"]))) ]])
+            if self.kind == "real":
+                x = it["wave"]; y = int(S2I[it["accept"][int(rng.integers(len(it["accept"]))) ]])
+                if LONGP > 0 and rng.random() < LONGP: x = np.concatenate([x, (rng.standard_normal(int(rng.uniform(.15, .5) * SR)) * 0.003).astype(np.float32), x])   # v8 length augmentation: the sound said twice with a gap (label unchanged)
             elif self.kind == "static": x = it["wave"]; y = NEG
             else: x, y = self.dyn(it, rng), NEG
             x = prep(x) if rng.random() < 0.7 else x / (np.abs(x).max() + 1e-9) * 0.9

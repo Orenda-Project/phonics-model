@@ -275,3 +275,10 @@ Kamal away until 11:00. Three self-running jobs on spark (setsid nohup, checkpoi
 - Listener tiny: `round2/listener_v7/scripts/queue7.py` (pid 3330489). F scored, G done (3 MB T1c 45/7, Chaski 48/17, NNCES 40/8), H 5 MB 10000 steps, I, then X extensions. Status `listener_v7/logs/overnight_status.log`, numbers `logs/overnight_results.md`. F chosen as v7 export (commit 824c12d); F ONNX not yet on HF.
 - Listener big teacher v8: `round2/listener_v8/scripts/runner8.py` (pid 3625452), from v6 c5 + early-literacy, L2-ARCTIC, NNCES train, approved clips x8, letter names, low-pass and length augmentation. INTERNAL ONLY (non-commercial data). Status `listener_v8/logs/overnight_status.log`, numbers `logs/overnight_results.md`.
 Morning: read the three status logs, pull results text, score speaker stages with the v6/v8 listener, build the listening page, upload F and r9 exports to HF, tick D1e/D2c as far as earned.
+
+## 2026-12-14 night: speaker round 9 result (machine scores only, nobody has listened)
+- Keep BigVGAN base in its own 8 kHz-fmax mel; acoustic model moved to it. Public-safe vocoder fine-tune `vpub` (6000 steps) is at real-clip level on all four sets (verifier-ok 0.74/0.85/0.49/0.66 teacher/ReadingCraft/Chaski/web vs real 0.83/0.89/0.48/0.66).
+- Joint public-safe speaker `j9pub`: verifier-ok 0.16, top-1 0.24 over 5 voices: NO gain over round 8 (0.17/0.29 public, 0.24/0.32 internal). zh and v improved a little; g, ng, l, quiet th still wrong. Bottleneck is now the acoustic model and too few real clips of those sounds, not the vocoder.
+- Export `round2/speaker_tiny/export/final9_public` 30.9 MB fp16 / 17.0 MB int8, but about 5x SLOWER than real time on one laptop thread (round 8 student was 0.24). Not app-ready. int8 not verified by ear.
+- Internal `vint`/`j9int` still training in the overnight queue; no `final9` internal export yet. Listening page `round2/speaker_r9/listen/index.html` (public rows only). Not uploaded to HF yet.
+- Correction to round 8: bb_s1000 and bb_kaggle trained on the teacher clips, so their teacher-row score was not held out, and the two are the same step-1000 file.
