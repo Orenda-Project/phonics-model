@@ -440,3 +440,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 02:30 PKT (ruler)
 - Use scripts/ruler.sh EXPORT TAG (564 clips) results in logs/ruler.txt; noise floor 0.02 mean v6 / 1-3 sounds. Best per step: R (fricative rows x3 on K data, from G3000). K plateau 0.50-0.52. Running: R (resumed at 1500), T (prior-only), KB killed, S2 stopped. rulerdog.sh scores new R/T/L/M exports.
+
+### Loop state 03:00 PKT
+- Ruler table: all variants 0.51-0.53 (equal within noise 0.03). Ceilings: human refs 0.819, enc_q+dec reconstruction 0.65-0.67. Running R (to 8000), T (prior-only), U (decoder-only from R3000). Finalize picks top 3 by ruler mean (logs/ruler.txt). Patched lightning.py has PRIOR_ONLY (run T) and DEC_ONLY (run U) switches; copy in round2/speaker_r10/lightning_prior_only.py.txt.

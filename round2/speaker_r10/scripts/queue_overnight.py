@@ -57,8 +57,8 @@ def launch(run, csv, base, steps, lr, extra=""):
     if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
-BASES = {"S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt"}
-VARS = {"T": ("metadata_T.csv", 6000, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+BASES = {"S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt"}
+VARS = {"U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 6000, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5")]  # KB..KD dropped: K is on a plateau on the ruler, lowering lr only polishes
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
@@ -66,19 +66,33 @@ def build():
     if os.path.exists(f"data/mix/metadata_K.csv"):
         rows = [l for l in open("data/mix/metadata_K.csv") if not l.startswith("cut_")]; open("data/mix/metadata_K_nocuts.csv", "w").writelines(rows); st["pre"] = True; st["built"] = os.path.exists(cf); save(); log("built K rows", len(open("data/mix/metadata_K.csv").readlines()))
     else: st["failed"].append("build K"); log("BUILD FAILED"); st["pre"] = True; st["built"] = True; save()
+def split_tag(tag):
+    for k in range(1, len(tag)):
+        if tag[:k][0].isalpha() and tag[k:].isdigit() and os.path.exists(f"exports/{tag[:k]}_{tag[k:]}.onnx"): return tag[:k], tag[k:]
+    return re.match(r"([A-Z]\w*?)(\d+)$", tag).groups()
+def ruler_top(n):  # rank by the 564-clip ruler (mean v6) when it exists; ties/missing fall back to best()
+    out = []
+    try:
+        for l in open("logs/ruler.txt"):
+            m = re.match(r"(\w+): mean_v6 ([\d.]+)", l)
+            if m and not m.group(1).endswith(("a", "b")): out.append((float(m.group(2)), "", m.group(1)))
+    except Exception: pass
+    seen = {}
+    for sc, p, t in out: seen[t] = (sc, p, t)
+    return sorted(seen.values(), reverse=True)[:n]
 def done(run, steps): return last_step(run) >= steps
 def finalize():
     log("DEADLINE reached: finalize")
     for r, p in running().items(): kill_run(r, p)
     for r in ("snap10.sh",): sh("ps -eo pid,cmd | grep 'snap10.sh' | grep -v grep | awk '{print $1}' | xargs -r kill")
-    top = best(3); os.makedirs("res/final_page_wavs", exist_ok=True); os.makedirs("hf_ready", exist_ok=True); lines = []
+    top = ruler_top(3) or best(3); os.makedirs("res/final_page_wavs", exist_ok=True); os.makedirs("hf_ready", exist_ok=True); lines = []
     for sc, p, tag in top:
-        run, step = re.match(r"([A-Z]\w*?)(\d+)$", tag).groups(); onx = f"exports/{run}_{step}.onnx"
+        run, step = split_tag(tag); onx = f"exports/{run}_{step}.onnx"
         if not os.path.exists(onx): continue
         sh(f"source {R}/.venv-piper/bin/activate; SETTINGS=res/sweepG3000/best_settings_vctk_p225.json python scripts/eval10.py {onx} res/final_page_wavs/{tag} vctk_p225 > /dev/null 2>&1", 900)
         lines.append(f"| {tag} | {sc:.2f} | {p} |")
     if top:
-        run, step = re.match(r"([A-Z]\w*?)(\d+)$", top[0][2]).groups(); onx = f"exports/{run}_{step}.onnx"
+        run, step = split_tag(top[0][2]); onx = f"exports/{run}_{step}.onnx"
         out = sh(f"source {R}/.venv-piper/bin/activate; python scripts/fold_sid10.py {onx} vctk_p225 hf_ready/{run}{step}_p225 2>&1 | tail -2", 1200)
         for f in (onx, onx + ".json"): shutil.copy(f, "hf_ready/")
         card = f"""# Speaker round 10 ({run} step {step}), INTERNAL tier
@@ -87,6 +101,7 @@ Date: 2026-12-16. Piper-medium VITS, 22.05 kHz, multi-speaker (VCTK 0.92 CC BY 4
 Files: {run}_{step}.onnx (fp32 multi-speaker + .json speaker table), *_fold.onnx (speaker baked) and *_fold_int8.onnx (baked + int8). Sizes/RTF line from the export: {out.strip()}
 Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_STATUS.md. Nobody has listened. Inference: stops 0.12 s, noise_w 0, per-sound settings in res/sweepG3000/best_settings_vctk_p225.json.
 """
+        if run[0] in "ST" and os.path.exists("data/mix/S_symbols.json"): shutil.copy("data/mix/S_symbols.json", "hf_ready/isolated_symbols.json"); card += "NOTE: this model uses a dedicated symbol id per isolated sound (isolated_symbols.json: sound -> id); input is [1, 0, ID, 0, 2], no alone flag.\n"
         open("hf_ready/MODEL_CARD.md", "w").write(card); open("hf_ready/sizes.txt", "w").write(sh("ls -l hf_ready"))
     rs = {r: last_step(r) for r in ["A", "B", "C", "G", "H", "J", "K", "KB", "KC", "KD", "L", "M", "N"] if os.path.isdir(f"runs/{r}")}
     open("OVERNIGHT_STATUS.md", "w").write("# Overnight status (queue)\nRuns and last checkpoint step: %s\nFailed stages: %s\nTop checkpoints by machine score:\n| tag | score | ckpt |\n|---|---|---|\n%s\n\nPer-snapshot table: `bash /tmp/summ_r10.sh`-style summary of logs/snap_*.tsv. Final wavs: res/final_page_wavs/. HF folder: hf_ready/ (push from the laptop; token never on spark).\n" % (rs, st["failed"], "\n".join(lines)))
@@ -106,6 +121,7 @@ while True:
         if "J" in run: want.append("J")
         if os.path.exists("data/mix/metadata_T.csv") and not done("T", 6000) and "T" not in st["failed"]: want.append("T")
         if os.path.exists(BASES["S"]) and not done("S", 3000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
+        if not done("U", 6000) and "U" not in st["failed"]: want.append("U")  # decoder-only fine-tune (human clips through the decoder score 0.65 vs 0.82 for the clips themselves)
         if not done("R", 8000) and "R" not in st["failed"]: want.append("R")  # best per step on the multi-speaker ruler
         if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 8000) and "S2" not in st["failed"]: want.append("S2")
         if st["pre"] and not st["built"]:

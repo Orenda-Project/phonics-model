@@ -1,7 +1,7 @@
 #!/bin/bash
 # round 10 Piper/VITS fit (multi-speaker, flag tokens 250 alone / 251 word). usage: train10.sh RUN METADATA_CSV BASE_CKPT_OR_NONE STEPS BATCH LR_G LR_D [extra flags]
 # Run only under: nice -n 10, setsid nohup, status in logs/. Checkpoint (weights only) every 500 steps; resume: add --ckpt_path <runs/RUN/ckpts/stepN.ckpt> and drop warmstart.
-RUN=$1; [ "$1" = "T" ] && export PRIOR_ONLY=1; CSV=$2; BASE=$3; STEPS=$4; BS=$5; LRG=$6; LRD=$7; shift 7
+RUN=$1; [ "$1" = "T" ] && export PRIOR_ONLY=1; [ "$1" = "U" ] && export DEC_ONLY=1; CSV=$2; BASE=$3; STEPS=$4; BS=$5; LRG=$6; LRD=$7; shift 7
 R=$HOME/kamal/phonics-model; S=$R/round2/speaker_r10; RD=$S/runs/$RUN; mkdir -p $RD
 export TORCH_HOME=$R/round1/torch-home
 WS=(); [ "$BASE" != "NONE" ] && WS=(--model.warmstart_ckpt "$BASE")

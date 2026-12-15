@@ -782,6 +782,11 @@ class VitsModel(L.LightningModule):
             disc_params += list(self.model_mrd.parameters())
 
         g_params = self.model_g.parameters()
+        if os.environ.get("DEC_ONLY"):
+            # round-10 experiment U: train decoder + posterior encoder only (text side frozen)
+            for n, p in self.model_g.named_parameters():
+                p.requires_grad_(n.startswith(("dec.", "enc_q.")))
+            g_params = [p for p in self.model_g.parameters() if p.requires_grad]
         if os.environ.get("PRIOR_ONLY"):
             # round-10 experiment: freeze decoder + posterior encoder, train text encoder / flow / duration predictor (and speaker emb) only
             for n, p in self.model_g.named_parameters():
