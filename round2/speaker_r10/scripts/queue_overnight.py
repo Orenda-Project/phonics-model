@@ -104,7 +104,7 @@ while True:
         # build priority list
         want = []
         if "J" in run: want.append("J")
-        if os.path.exists(BASES["S"]) and not done("S", 8000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
+        if os.path.exists(BASES["S"]) and not done("S", 3000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
         if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 8000) and "S2" not in st["failed"]: want.append("S2")
         if st["pre"] and not st["built"]:
             want += [v for v in ("M", "P", "Q") if not done(v, VARS[v][1]) and v not in st["failed"]]

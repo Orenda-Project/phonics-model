@@ -431,3 +431,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 23:50 PKT (lead plan: text-side fixes)
 - S running (dedicated symbols, base runs/S/base_K8000_sym.ckpt, csv data/mix/metadata_S.csv); S2 (metadata_S2.csv: voiced-fricative cuts as isolated + drop bad originals) queued next. K stopped at 9500 (resumable). Scripts: build_S10.py, build_S2.py, trainchk.py, killrun.sh. After S3000 critic vs K3000: kill S via scripts/killrun.sh S and let S2 run.
+
+### Loop state 00:50 PKT
+- S flat vs K at 3000 (31/31). S stopped (ckpts kept in runs/S). S2 launching from base_K8000_sym.ckpt (csv metadata_S2.csv). Compare S2 1000..3000 vs K/S, especially v / th-voiced / zh rows in res/critic_S2xxxx.tsv.
