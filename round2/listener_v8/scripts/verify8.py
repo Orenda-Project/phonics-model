@@ -4,7 +4,7 @@
    python verify6.py NAME --data hil,r2 [--epochs 12]"""
 import os, sys, json, argparse, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "listener_v7", "scripts"))   # lib6, phonechain, evalsets live in listener_v7/scripts
 from lib6 import *
 from data import SegData, Pack, finish, collate, fit_window
 from model import Listener

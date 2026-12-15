@@ -282,3 +282,9 @@ Morning: read the three status logs, pull results text, score speaker stages wit
 - Export `round2/speaker_tiny/export/final9_public` 30.9 MB fp16 / 17.0 MB int8, but about 5x SLOWER than real time on one laptop thread (round 8 student was 0.24). Not app-ready. int8 not verified by ear.
 - Internal `vint`/`j9int` still training in the overnight queue; no `final9` internal export yet. Listening page `round2/speaker_r9/listen/index.html` (public rows only). Not uploaded to HF yet.
 - Correction to round 8: bb_s1000 and bb_kaggle trained on the teacher clips, so their teacher-row score was not held out, and the two are the same step-1000 file.
+
+## 2026-12-15 morning: overnight listener results (machine scores, nobody has listened)
+- Big teacher v8 (accepted/wrong %): T1c clean 68-70/5, phone-sim 51/6, Chaski 53-57/15, NNCES children 71-74/11-12. v6: 74/7, 58/9, 56/14, 43/9. Verdict: NOT a v6 replacement; big gain on children only; flat from step 6000 to ~30000 (extensions were wasted). Internal only (non-commercial data). Eval failed all night on a `lib6` import path bug in verify8.py; fixed 07:15, snapshots scored after.
+- Tiny queue: best X1 3 MB T1c 57/9, Chaski 49/18, NNCES 49/10 (wrong-accept over budget on Chaski); X2 55, X3 49: peaked at X1. Cleaner: X 5 MB runs T1c 50-51/6-7. Shipped export still run F. None reaches 80%.
+- Lesson: score the first extension before queuing more; stop after two flat scores.
+- Next for listener (D2c): the gap is adult correct clips rejected; needs more correct adult isolated-sound recordings or a different method, not more steps. Tables: round2/listener_v8/RESULTS.md, round2/listener_v7/RESULTS.md.

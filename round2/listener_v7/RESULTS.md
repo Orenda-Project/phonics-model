@@ -203,8 +203,32 @@ The clip-level condition detector is weak (63% on val clean-vs-degraded), so M2 
 | big+ver7 | 59 | 28 | 3 | 7 | 38 | 69 | 0.93 | 78 / 25 / 0 |
 
 
-## Overnight queue (v8)
-Runs on spark until 11:00 PKT 2026-12-15 (`scripts/queue7.py`; log `logs/overnight_status.log`, results `logs/overnight_results.md`): G (done, above), H (5 MB, 10000 steps), I (all sizes, 50% low-pass, more weight on real clips), then extensions of the best run. This document is not updated with them.
+## Overnight tiny queue (G to X3)
+Machine scores, calibrated M3, accepted / wrong-accepted (percent). Source: `logs/overnight_results.md`, queue `scripts/queue7.py`, status `logs/overnight_status.log`. X4 (extension of X1) was still training at 09:32, est. end 10:37, so it is not in the table. Reference v5 tiny 3MB: T1c 58/17, Chaski 7/6, NNCES 35/11.
+
+| stage | size | T1c clean | T1c phone-sim | Chaski LOSO | NNCES child | top-1 T1c | AC10 (v6 protocol) | ear correct / close / wrong accepted |
+|---|---|---|---|---|---|---|---|---|
+| F | 3mb | 49 / 7 | 36 / 8 | 40 / 15 | 40 / 8 | 51 | 36 | 52 / 37 / 11 |
+| F | 1mb | 43 / 7 | 37 / 7 | 40 / 15 | 32 / 7 | 47 | 29 | 52 / 33 / 11 |
+| F | 5mb | 53 / 6 | 42 / 6 | 39 / 14 | 40 / 8 | 50 | 32 | 56 / 40 / 9 |
+| G | 1mb | 42 / 7 | 36 / 6 | 35 / 14 | 33 / 7 | 45 | 32 | 59 / 33 / 9 |
+| G | 3mb | 45 / 7 | 36 / 8 | 48 / 17 | 40 / 8 | 49 | 36 | 67 / 44 / 11 |
+| G | 5mb | 50 / 7 | 41 / 7 | 44 / 15 | 41 / 8 | 54 | 37 | 59 / 32 / 9 |
+| H | 5mb | 50 / 6 | 43 / 7 | 39 / 15 | 41 / 8 | 55 | 39 | 59 / 39 / 6 |
+| I | 1mb | 41 / 6 | 41 / 6 | 35 / 13 | 28 / 6 | 47 | 30 | 63 / 38 / 9 |
+| I | 3mb | 53 / 9 | 43 / 8 | 42 / 16 | 39 / 8 | 54 | 38 | 67 / 44 / 11 |
+| I | 5mb | 49 / 7 | 42 / 6 | 39 / 14 | 36 / 6 | 59 | 39 | 59 / 39 / 11 |
+| X1 | 1mb | 41 / 6 | 39 / 6 | 37 / 15 | 31 / 7 | 47 | 32 | 63 / 33 / 9 |
+| X1 | 3mb | 57 / 9 | 47 / 9 | 49 / 18 | 49 / 10 | 50 | 41 | 67 / 41 / 11 |
+| X1 | 5mb | 50 / 6 | 45 / 6 | 36 / 13 | 40 / 7 | 59 | 42 | 52 / 35 / 9 |
+| X2 | 1mb | 42 / 7 | 39 / 6 | 41 / 15 | 31 / 7 | 45 | 32 | 63 / 37 / 17 |
+| X2 | 3mb | 55 / 9 | 43 / 9 | 46 / 17 | 51 / 11 | 53 | 34 | 70 / 42 / 11 |
+| X2 | 5mb | 50 / 6 | 45 / 6 | 39 / 14 | 41 / 7 | 55 | 43 | 59 / 40 / 9 |
+| X3 | 1mb | 42 / 7 | 37 / 6 | 42 / 16 | 32 / 7 | 46 | 32 | 63 / 31 / 11 |
+| X3 | 3mb | 46 / 8 | 37 / 7 | 43 / 16 | 43 / 8 | 51 | 37 | 70 / 44 / 11 |
+| X3 | 5mb | 51 / 7 | 43 / 7 | 36 / 13 | 41 / 8 | 58 | 46 | 48 / 34 / 11 |
+
+Reading: no tiny run moves T1c clean past about 57 or ear-correct past 70, and none reaches the 80% target. X1/X2 3MB have the best T1c and NNCES accept, but their Chaski wrong-accept (17-18) and NNCES wrong-accept (10-11) are over the 10% budget. X1/X2/X3 5MB are the cleaner choice (T1c 50-51 at wrong-accept 6-7, Chaski 13-14, AC10 up to 46). Shipped export is still run F; swapping to a 5MB X run is a one-step `make_export7.py` job if the owner agrees. Not verified: any listening.
 
 ## What did not work
 - Step count (D), new data (E, F) and narrowband augmentation (G) each changed T1c by at most 2-4 points: the tiny student is capacity/distillation limited near 45-50%.
