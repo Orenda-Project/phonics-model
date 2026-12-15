@@ -23,3 +23,18 @@ Licences: weights Apache-2.0 (cards). espeak-ng is GPL; fine for offline phonemi
 
 ## 3. One experiment
 CPU only, about 1 hour: decode the 47 speaker clips with lv60 (no training), take the log posterior of the intended espeak symbol(s), and compare with Kamal's 29 correct / 18 wrong ear labels. Success: AUC at least 0.85, or at least 24 of 29 correct accepted with at most 3 of 18 wrong accepted. If AUC is under 0.7, skip the model for this use for good. Everything else here: nothing new, skip.
+
+## Result of the experiment (2026-12-15)
+Run on spark, CPU, one job, nice 10. Script and rows: `~/kamal/phonics-model/exp_w2v_espeak/` (`run.py`, `rows.json`, `analyse.py`; not committed). Clips: `page_r9b/{ref,x4,pub}/<sound>.wav`, 47 each. Labels: Kamal's ear review `reviews/speaker_r9b_ear_review_2026-12-15.md` (29 correct, 18 wrong, same for A = x4 and B = pub). Reference clips count as correct.
+
+How espeak was scored: lv60 CTC on the whole clip; target = espeak symbol from `inventory/en.tsv` mapped to the model vocabulary (qu = k,w and x = k,s as sequences; long-o, r-ar, r-or, r-er, r-ear, r-air, r-ure with alternative spellings, best alternative kept). S1 = log P(target sequence) by CTC forced likelihood; S2 = S1 minus the best free path (comparable across sounds). Verifier = v6 listener (`export/listener_v6.pt`) p(correct).
+
+| checker | AUC A+B | AUC A | AUC B | A: correct accepted / wrong accepted at best threshold with at most 3 of 18 wrong | reference clips accepted |
+|---|---|---|---|---|
+| espeak S1 | 0.58 | 0.59 | 0.59 | 13 / 29, 3 / 18 | 35 / 47 |
+| espeak S2 | 0.59 | 0.60 | 0.59 | 10 / 29, 3 / 18 | 26 / 47 |
+| v6 verifier | 0.83 | 0.87 | 0.80 | 24 / 29, 3 / 18 | 43 / 47 |
+
+Thresholds are the best on these same 47 labels, so all three rows are optimistic. v6 at its published thresholds (0.698 / 0.793) accepts 14 / 29 (1 wrong) and 12 / 29 (0 wrong); references 38 and 33 of 47. So the "about 20%" is the threshold being too strict for this voice, not a ranking failure: v6 ranks correct above wrong fairly well (AUC 0.83).
+
+Verdict against the thresholds set before running (AUC at least 0.85, or at least 24 of 29 with at most 3 of 18 wrong; skip if AUC under 0.7): espeak fails clearly (AUC 0.58 to 0.59, under 0.7; it also accepts only 26 to 35 of 47 human references). Skip the wav2vec2 espeak model as a checker for the speaker. The v6 verifier with a threshold re-calibrated on this review reaches 24 / 29 at 3 / 18 wrong (A), which meets the second bar on A, but the threshold was fitted on these labels, so it needs a held-out check. Caveats: one voice, 47 sounds, ear labels from one listener, alternative-symbol choice made by me.
