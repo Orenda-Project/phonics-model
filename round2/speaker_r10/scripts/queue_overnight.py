@@ -4,9 +4,12 @@ Deadline 2026-12-16 11:00 PKT. Never touches other users' processes. A failing s
 import os, re, sys, json, time, glob, signal, shutil, subprocess, datetime as dt
 R = os.path.expanduser("~/kamal/phonics-model"); S = f"{R}/round2/speaker_r10"; os.chdir(S)
 DEADLINE = dt.datetime(2026, 12, 16, 11, 0, tzinfo=dt.timezone(dt.timedelta(hours=5))).timestamp()
-T0 = time.time(); STATE = "queue_state.json"; st = json.load(open(STATE)) if os.path.exists(STATE) else {"built": False, "stage": 0, "failed": [], "stopped_by_dog": []}
+T0 = time.time(); STATE = "queue_state.json"
+try: st = json.load(open(STATE))
+except Exception: st = {"built": False, "pre": False, "stage": 0, "failed": [], "stopped_by_dog": []}  # missing/corrupt state (reboot) = start from nothing; runs resume from checkpoints
+st.setdefault("pre", False)
 def log(*a): print(dt.datetime.now().strftime("%m-%d %H:%M:%S"), *a, flush=True)
-def save(): json.dump(st, open(STATE, "w"))
+def save(): json.dump(st, open(STATE + ".tmp", "w")); os.replace(STATE + ".tmp", STATE)
 def sh(c, t=600):
     try: return subprocess.run(["bash", "-c", c], capture_output=True, text=True, timeout=t).stdout
     except Exception as e: log("sh fail", c[:60], e); return ""
@@ -54,14 +57,14 @@ def launch(run, csv, base, steps, lr, extra=""):
     if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
-VARS = {"L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+VARS = {"P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5"), ("KB", 6000, "2e-5"), ("KC", 6000, "1e-5"), ("KD", 6000, "5e-6")]
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
     log("BUILD K, cuts file", os.path.exists(cf)); sh(f"cd {R} && nice -n 10 .venv-a/bin/python round2/speaker_r10/scripts/build_K10.py", 1700)
     if os.path.exists(f"data/mix/metadata_K.csv"):
-        rows = [l for l in open("data/mix/metadata_K.csv") if not l.startswith("cut_")]; open("data/mix/metadata_K_nocuts.csv", "w").writelines(rows); st["built"] = True; save(); log("built K rows", len(open("data/mix/metadata_K.csv").readlines()))
-    else: st["failed"].append("build K"); log("BUILD FAILED"); st["built"] = True; save()
+        rows = [l for l in open("data/mix/metadata_K.csv") if not l.startswith("cut_")]; open("data/mix/metadata_K_nocuts.csv", "w").writelines(rows); st["pre"] = True; st["built"] = os.path.exists(cf); save(); log("built K rows", len(open("data/mix/metadata_K.csv").readlines()))
+    else: st["failed"].append("build K"); log("BUILD FAILED"); st["pre"] = True; st["built"] = True; save()
 def done(run, steps): return last_step(run) >= steps
 def finalize():
     log("DEADLINE reached: finalize")
@@ -91,7 +94,7 @@ log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
 while True:
     try:
         if time.time() >= DEADLINE: finalize()
-        if not st["built"] and (os.path.exists(f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv") or time.time() - T0 > 5400): build()
+        if not st["pre"] or (not st["built"] and os.path.exists(f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv")): build()  # no-cuts data at once; rebuild with cuts when the csv lands
         m, fg = mem(), foreign_gb(); run = running()
         allowed = 1 if (fg > 8 or m < 40) else 2 if (fg > 1.5 or m < 50) else 4 if m >= 60 else 3
         # J: let it continue to 3000 (flat by rule afterwards) then stop
@@ -99,12 +102,14 @@ while True:
         # build priority list
         want = []
         if "J" in run: want.append("J")
+        if st["pre"] and not st["built"]:
+            want += [v for v in ("M", "P", "Q") if not done(v, VARS[v][1]) and v not in st["failed"]]
         if st["built"]:
             main = None
             for i, (n, steps, lr) in enumerate(CHAIN):
                 if not done(n, steps) and n not in st["failed"]: main = (n, steps, lr); break
             if main: want.append(main[0])
-            for v in VARS: 
+            for v in ("L", "N", "M", "P", "Q"):
                 if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
         active = [w for w in want if w in run]
         while len(run) > allowed:   # yield: newest (last in priority) first

@@ -411,3 +411,10 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 - Best checkpoint so far by machine score: G3000 (34/31) and J1000 (34/31); Kamal's ear says not good, so machine scores are not trusted.
 - Critic written, NOT yet run: round2/speaker_r10/scripts/critic10.py (v6 + acoustic ratios + fault flags + UTMOS if loadable; prints the single biggest gap). Run on spark: `.venv-a/bin/python scripts/critic10.py res/<snap>_iso_v03 <repo>/round2/speaker_r9/page_r9b/ref TAG` after score10.sh.
 - Next: (1) decoder test: ref wavs -> enc_q -> dec, score with critic10 (if degraded the decoder is the bottleneck); (2) run critic on G3000/J1000/K snapshots on iso_v03; (3) one targeted change for the biggest gap, one DECISIONS.tsv row per round.
+
+### RESUME HERE after the 12-15 17:56 spark reboot (updated 20:17 PKT)
+- Spark rebooted 16:58-17:56; all runs died. Crash damage: only logs/queue_overnight.log had null bytes (harmless); queue_state.json was gone; ckpts G3000/G4000/J2000 load fine; snap tsvs clean.
+- queue_overnight.py fixed (start from nothing, state atomic, corrupt state = fresh): builds no-cuts data at once, runs M/P/Q (no cuts) immediately, rebuilds with cuts when metadata_cuts_approved.csv lands. build_K10.py bug fixed: cuts wavs live in vctk_cuts/wavs_approved (were 0 cut rows; now 3334, flag 249).
+- Relaunched 20:09 (pid 877113). Running at 20:17: K (cuts, 12000), L (cuts+MRD), M, P (no cuts); Q killed by the watchdog at mem 54 GB (relaunches when allowed). GPU 96%, steps ~0.3-0.4 it/s per run.
+- Reboot-proof: user crontab `@reboot sleep 90 && ... queue_overnight.py` installed (crontab works without sudo). Runs resume from their last ckpt by themselves.
+- Critic (scripts/critic10.py) not yet run; decoder test not yet done.
