@@ -386,3 +386,22 @@ Next: Kamal's ear verdicts on the page decide which cue pairs and grade to trust
 - At the deadline: stops runs, renders `res/final_page_wavs/<run><step>/` (47 sounds + 20 words, VCTK voice p225, stops 0.12 s, per-sound settings), writes `OVERNIGHT_STATUS.md` and `hf_ready/` (fp32 onnx + config json, baked-speaker int8, MODEL_CARD.md marked INTERNAL, sizes.txt).
 - **STILL OWED (laptop, token never on spark):** push `round2/speaker_r10/hf_ready/` to the private repo `oyekamal/phonics-models` under `internal/speaker_r10/` (token over ssh stdin, never stored on spark), as in round 9's upload. Then rebuild the listening page from the best checkpoints (`scripts/build_page10.py`).
 - Run J: from G step 3000, G data + 216 harvest clips (INTERNAL). Runs A, B, C, G, H stopped for the reasons in DECISIONS.tsv (A: flat; B, C, H: memory rule; G: flat).
+
+## 2026-12-15 17:05: lead's note for tomorrow's session (owner away until about 11:00 on 2026-12-16)
+
+Owner's instruction (2026-12-15 evening): keep training until 2026-12-16 11:00 PKT at maximum safe spark power, add all ear-reviewed sets without asking again, then push the model to Hugging Face.
+
+Running detached on spark (verified PPID 1, no tty, deadline epoch 1797400800 = 11:00 PKT):
+- `round2/speaker_r10/scripts/queue_overnight.py` (log `logs/queue_overnight.log`): J, then K chain and variants, watchdog 1 to 4 runs.
+- `round2/vctk_cuts/scripts/run_approved.sh`: writes `metadata_cuts_approved.csv` (queue polls 90 min for it).
+
+Ear reviews applied today: vc_aug (107 approved), aug_safe (all 61 pairs correct, 2,507 variants), harvest r2 (109 correct / 20 wrong / 1 noisy of 130; `harvest/r2_approved.jsonl` 216 clips, rule: v6 top-1 agrees with the two-cue label = 77/81 by ear), VCTK cuts (46 correct / 5 wrong of 51 marked; w excluded; owner: "correct but very short").
+
+FIRST THINGS TOMORROW, in order:
+1. `ssh spark`, read `round2/speaker_r10/OVERNIGHT_STATUS.md` and the queue log; check nothing of ours is still running after 11:00.
+2. Push `round2/speaker_r10/hf_ready/` to private HF `oyekamal/phonics-models` under `internal/speaker_r10/` from the laptop (token over stdin, never stored on spark; confirm the repo is still private before and after). OWED to the owner.
+3. Build the final listening page from `res/final_page_wavs/` (human reference first, best overnight checkpoint, G3000, round 9; 18 ear-wrong sounds first; verdict + comment + copy-as-text), publish as a private artifact, send the link.
+4. Machine scores so far (v6 at 0.380, of 47): r9 27; A4000 about 25-28; G3000 34/31; J1000 34/31; J2000 33/28. On the 18 ear-wrong sounds G beat A (mean 0.365 -> 0.494; 8 -> 10-11 pass). Still failing everywhere: g, f, qu, ng, quiet th, voiced th. Nobody has listened to round 10.
+5. Then the listener restart (see the 15:00 snapshot, step 6), and the remaining ~300 harvest videos only if the owner agrees (YouTube refused 60% of fetches).
+
+Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/artifact/HCxypqe8hfunBtzjSMAcTC ; VCTK cuts https://claude.ai/artifact/Qc9RozTUL7DKMAVWNDDoyC ; harvest r2 page is LOCAL only (`~/Documents/free_work/phonics-review-pages/youtube-harvest-r2.html`, standard-licence audio is never uploaded).
