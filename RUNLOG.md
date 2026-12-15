@@ -443,3 +443,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 03:00 PKT
 - Ruler table: all variants 0.51-0.53 (equal within noise 0.03). Ceilings: human refs 0.819, enc_q+dec reconstruction 0.65-0.67. Running R (to 8000), T (prior-only), U (decoder-only from R3000). Finalize picks top 3 by ruler mean (logs/ruler.txt). Patched lightning.py has PRIOR_ONLY (run T) and DEC_ONLY (run U) switches; copy in round2/speaker_r10/lightning_prior_only.py.txt.
+
+### Loop state 04:00 PKT
+- Plateau: every variant 0.51-0.53 mean v6 (human refs 0.82, enc_q+dec 0.65-0.67). T discarded (0.47-0.48). Running R, U, L (MRD), M. Next: compare L/M/U at 3000-4000 vs R; finalize 11:00 ranks by logs/ruler.txt.

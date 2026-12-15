@@ -58,7 +58,7 @@ def launch(run, csv, base, steps, lr, extra=""):
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
 BASES = {"S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt"}
-VARS = {"U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 6000, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+VARS = {"U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5")]  # KB..KD dropped: K is on a plateau on the ruler, lowering lr only polishes
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
@@ -119,11 +119,11 @@ while True:
         # build priority list
         want = []
         if "J" in run: want.append("J")
-        if os.path.exists("data/mix/metadata_T.csv") and not done("T", 6000) and "T" not in st["failed"]: want.append("T")
+        if os.path.exists("data/mix/metadata_T.csv") and not done("T", 4500) and "T" not in st["failed"]: want.append("T")
         if os.path.exists(BASES["S"]) and not done("S", 3000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
         if not done("U", 6000) and "U" not in st["failed"]: want.append("U")  # decoder-only fine-tune (human clips through the decoder score 0.65 vs 0.82 for the clips themselves)
         if not done("R", 8000) and "R" not in st["failed"]: want.append("R")  # best per step on the multi-speaker ruler
-        if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 8000) and "S2" not in st["failed"]: want.append("S2")
+        if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 3500) and "S2" not in st["failed"]: want.append("S2")
         if st["pre"] and not st["built"]:
             want += [v for v in ("M", "P", "Q") if not done(v, VARS[v][1]) and v not in st["failed"]]
         if st["built"]:
