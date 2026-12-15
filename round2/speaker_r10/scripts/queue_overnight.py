@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Round 10 overnight queue (runs on spark, needs no laptop). Detached: setsid nohup nice -n 10 python3 scripts/queue_overnight.py >> logs/queue_overnight.log 2>&1 &
+Deadline 2026-12-16 11:00 PKT. Never touches other users' processes. A failing stage is logged and skipped. Resume = just start it again (state in queue_state.json)."""
+import os, re, sys, json, time, glob, signal, shutil, subprocess, datetime as dt
+R = os.path.expanduser("~/kamal/phonics-model"); S = f"{R}/round2/speaker_r10"; os.chdir(S)
+DEADLINE = dt.datetime(2026, 12, 16, 11, 0, tzinfo=dt.timezone(dt.timedelta(hours=5))).timestamp()
+T0 = time.time(); STATE = "queue_state.json"; st = json.load(open(STATE)) if os.path.exists(STATE) else {"built": False, "stage": 0, "failed": [], "stopped_by_dog": []}
+def log(*a): print(dt.datetime.now().strftime("%m-%d %H:%M:%S"), *a, flush=True)
+def save(): json.dump(st, open(STATE, "w"))
+def sh(c, t=600):
+    try: return subprocess.run(["bash", "-c", c], capture_output=True, text=True, timeout=t).stdout
+    except Exception as e: log("sh fail", c[:60], e); return ""
+def mem(): return int([l for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0].split()[1]) / 1e6
+def ours(cmd): return "r10" in cmd or "/kamal/" in cmd or "sound-garden" in cmd
+def foreign_gb():
+    t = 0.0
+    for l in sh("nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits").splitlines():
+        try:
+            pid, m = [x.strip() for x in l.split(",")]; cmd = open(f"/proc/{pid}/cmdline").read().replace("\0", " ")
+            if not ours(cmd): t += float(m) / 1024
+        except Exception: pass
+    return t
+def running():
+    d = {}
+    for l in sh("ps -eo pid,cmd").splitlines():
+        m = re.search(r"^\s*(\d+) python3 -m piper_tts.train fit .*--data.voice_name en_GB-r10(\w+) ", l)
+        if m: d.setdefault(m.group(2), []).append(int(m.group(1)))
+    return {k: min(v) for k, v in d.items()}
+def ckpts(run): return sorted(glob.glob(f"runs/{run}/ckpts/step*.ckpt"), key=lambda p: int(re.search(r"step(\d+)", p).group(1)))
+def last_step(run): c = ckpts(run); return int(re.search(r"step(\d+)", c[-1]).group(1)) if c else 0
+def scores():
+    sc = {}
+    for f in glob.glob("logs/snap_*.tsv"):
+        for l in open(f):
+            t = l.split("\t")
+            if len(t) < 4 or "s12" in t[1]: continue
+            m = re.search(r"recal 0.380 \(provisional\): all (\d+)/47", t[3]); o = re.search(r"old 0.698: all (\d+)/47", t[3]); v = re.search(r"mean_ver=([\d.]+)", t[3])
+            if m and o and v: sc.setdefault(t[1], []).append((int(m.group(1)), int(o.group(1)), float(v.group(1))))
+    out = {}
+    for k, v in sc.items():
+        mm = re.match(r"([A-Z]\w*?)(\d+)$", k)
+        if not mm or len(v) < 2: continue
+        run, step = mm.group(1), int(mm.group(2)); p = f"runs/{run}/ckpts/step{step}.ckpt"
+        if os.path.exists(p): out[p] = (sum(x[0] for x in v) / len(v) + 0.1 * sum(x[1] for x in v) / len(v) + 5 * sum(x[2] for x in v) / len(v), k)
+    return out
+def best(n=1, exclude=()):
+    s = sorted(((v[0], p, v[1]) for p, v in scores().items() if p not in exclude), reverse=True); return s[:n]
+def launch(run, csv, base, steps, lr, extra=""):
+    ck = ckpts(run)
+    if ck: b, ex = "NONE", f"--ckpt_path {S}/{ck[-1]}"
+    else: b, ex = base, ""
+    cmd = f"setsid nohup nice -n 10 bash scripts/train10.sh {run} {S}/data/mix/{csv} {b} {steps} 32 {lr} {lr} --data.num_workers 8 {extra} {ex} >> logs/train_{run}.log 2>&1 < /dev/null &"
+    log("LAUNCH", run, csv, "base", base if not ck else "resume " + ck[-1], steps, lr, extra); sh(cmd)
+    if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
+def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
+# ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
+VARS = {"L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+CHAIN = [("K", 12000, "5e-5"), ("KB", 6000, "2e-5"), ("KC", 6000, "1e-5"), ("KD", 6000, "5e-6")]
+def build():
+    cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
+    log("BUILD K, cuts file", os.path.exists(cf)); sh(f"cd {R} && nice -n 10 .venv-a/bin/python round2/speaker_r10/scripts/build_K10.py", 1700)
+    if os.path.exists(f"data/mix/metadata_K.csv"):
+        rows = [l for l in open("data/mix/metadata_K.csv") if not l.startswith("cut_")]; open("data/mix/metadata_K_nocuts.csv", "w").writelines(rows); st["built"] = True; save(); log("built K rows", len(open("data/mix/metadata_K.csv").readlines()))
+    else: st["failed"].append("build K"); log("BUILD FAILED"); st["built"] = True; save()
+def done(run, steps): return last_step(run) >= steps
+def finalize():
+    log("DEADLINE reached: finalize")
+    for r, p in running().items(): kill_run(r, p)
+    for r in ("snap10.sh",): sh("ps -eo pid,cmd | grep 'snap10.sh' | grep -v grep | awk '{print $1}' | xargs -r kill")
+    top = best(3); os.makedirs("res/final_page_wavs", exist_ok=True); os.makedirs("hf_ready", exist_ok=True); lines = []
+    for sc, p, tag in top:
+        run, step = re.match(r"([A-Z]\w*?)(\d+)$", tag).groups(); onx = f"exports/{run}_{step}.onnx"
+        if not os.path.exists(onx): continue
+        sh(f"source {R}/.venv-piper/bin/activate; SETTINGS=res/sweepG3000/best_settings_vctk_p225.json python scripts/eval10.py {onx} res/final_page_wavs/{tag} vctk_p225 > /dev/null 2>&1", 900)
+        lines.append(f"| {tag} | {sc:.2f} | {p} |")
+    if top:
+        run, step = re.match(r"([A-Z]\w*?)(\d+)$", top[0][2]).groups(); onx = f"exports/{run}_{step}.onnx"
+        out = sh(f"source {R}/.venv-piper/bin/activate; python scripts/fold_sid10.py {onx} vctk_p225 hf_ready/{run}{step}_p225 2>&1 | tail -2", 1200)
+        for f in (onx, onx + ".json"): shutil.copy(f, "hf_ready/")
+        card = f"""# Speaker round 10 ({run} step {step}), INTERNAL tier
+Date: 2026-12-16. Piper-medium VITS, 22.05 kHz, multi-speaker (VCTK 0.92 CC BY 4.0 + isolated sounds), warm start alba medium (MIT checkpoint, CC BY data). Flags: 250 alone, 249 cut, 251 word.
+**INTERNAL only**: trained with research-tier YouTube clips, River-derived / voice-converted takes, the iso_alice voice (ElevenLabs-modelled) and teacher-derived clips. Not for public release until Kamal decides.
+Files: {run}_{step}.onnx (fp32 multi-speaker + .json speaker table), *_fold.onnx (speaker baked) and *_fold_int8.onnx (baked + int8). Sizes/RTF line from the export: {out.strip()}
+Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_STATUS.md. Nobody has listened. Inference: stops 0.12 s, noise_w 0, per-sound settings in res/sweepG3000/best_settings_vctk_p225.json.
+"""
+        open("hf_ready/MODEL_CARD.md", "w").write(card); open("hf_ready/sizes.txt", "w").write(sh("ls -l hf_ready"))
+    rs = {r: last_step(r) for r in ["A", "B", "C", "G", "H", "J", "K", "KB", "KC", "KD", "L", "M", "N"] if os.path.isdir(f"runs/{r}")}
+    open("OVERNIGHT_STATUS.md", "w").write("# Overnight status (queue)\nRuns and last checkpoint step: %s\nFailed stages: %s\nTop checkpoints by machine score:\n| tag | score | ckpt |\n|---|---|---|\n%s\n\nPer-snapshot table: `bash /tmp/summ_r10.sh`-style summary of logs/snap_*.tsv. Final wavs: res/final_page_wavs/. HF folder: hf_ready/ (push from the laptop; token never on spark).\n" % (rs, st["failed"], "\n".join(lines)))
+    log("FINAL done"); sys.exit(0)
+log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
+while True:
+    try:
+        if time.time() >= DEADLINE: finalize()
+        if not st["built"] and (os.path.exists(f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv") or time.time() - T0 > 5400): build()
+        m, fg = mem(), foreign_gb(); run = running()
+        allowed = 1 if (fg > 8 or m < 40) else 2 if (fg > 1.5 or m < 50) else 4 if m >= 60 else 3
+        # J: let it continue to 3000 (flat by rule afterwards) then stop
+        if "J" in run and last_step("J") >= 3000 and os.path.exists("exports/J_3000.done"): kill_run("J", run["J"]); run.pop("J")
+        # build priority list
+        want = []
+        if "J" in run: want.append("J")
+        if st["built"]:
+            main = None
+            for i, (n, steps, lr) in enumerate(CHAIN):
+                if not done(n, steps) and n not in st["failed"]: main = (n, steps, lr); break
+            if main: want.append(main[0])
+            for v in VARS: 
+                if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
+        active = [w for w in want if w in run]
+        while len(run) > allowed:   # yield: newest (last in priority) first
+            order = [w for w in want if w in run] + [r for r in run if r not in want]
+            r = order[-1]; kill_run(r, run[r]); run.pop(r)
+        nrun = len(run)
+        for w in want:
+            if nrun >= allowed or w in run: continue
+            if m - 12 < 40: break
+            if w in VARS: csv, steps, lr, extra = VARS[w]
+            else: csv, steps, lr = "metadata_K.csv", main[1], main[2]; extra = ""
+            b = best()
+            base = f"{S}/{b[0][1]}" if b else f"{S}/runs/G/ckpts/step3000.ckpt"
+            if w in VARS and "K" in [x for x in want]: pass
+            try: launch(w, csv, base, steps, lr, extra); nrun += 1; m -= 12
+            except Exception as e: st["failed"].append(w); save(); log("launch fail", w, e)
+        # crashed run detection: wanted, not running, was launched > 20 min ago without new ckpt -> skip after 3 relaunches
+        # watchers for running runs
+        for r in running():
+            if not sh(f"ps -eo cmd | grep 'snap10.sh {r} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {r} 12000 > logs/snap_watch_{r}.log 2>&1 < /dev/null &")
+        # disk
+        if int(sh("df --output=avail -BG . | tail -1").strip().rstrip("G") or 999) < 150:
+            keep = {p for _, p, _ in best(4)}
+            for r in glob.glob("runs/*"):
+                if os.path.basename(r) in running(): continue
+                for c in ckpts(os.path.basename(r)):
+                    if c not in keep and int(re.search(r"step(\d+)", c).group(1)) % 2000: os.remove(c); log("pruned", c)
+        log("tick mem %.0f foreign %.1f allowed %d running %s steps %s" % (m, fg, allowed, sorted(running()), {r: last_step(r) for r in running()}))
+    except SystemExit: raise
+    except Exception as e: log("tick error", repr(e))
+    time.sleep(120)
