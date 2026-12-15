@@ -425,3 +425,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 21:45 PKT
 - K at 4000, R at 1000, L at 500 (relaunched after flapping). critdog.sh (spark, detached) writes logs/critic_log.txt for each new iso_v03 snapshot; queue restart script scripts/restartq.sh (kills by awk on args, never pkill -f). Compare R vs K at equal steps; critic gap so far: voiced fricatives (zh, th-voiced, v), v6 ~0, vowels flagged robotic everywhere (flag not discriminative).
+
+### Loop state 23:40 PKT
+- K at 9500 (plateau on v6, UTMOS ratio 0.98 at K9000). Foreign GPU job 25.6 GB present, queue allows 1 run. R stopped at 1000, L 500, M 0; they resume from ckpt when allowed. Best by machine still G3000/J1000/K8000 (33). Next: KB..KD chain after K12000, critic on each; finalize at 11:00 writes hf_ready.
