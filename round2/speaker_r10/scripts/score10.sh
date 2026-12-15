@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: score10.sh OUTDIR  (clips.jsonl from eval10.py) -> OUTDIR/s6.jsonl (listener v6, MACHINE score) + summary line with old and recalibrated thresholds
-H=~/kamal/phonics-model/round2/speaker_r9/scripts; O=$1
+H=~/kamal/phonics-model/round2/speaker_r9/scripts; O=$(realpath $1)
 cd $H && HF_HUB_OFFLINE=1 ~/kamal/sound-garden-listen/venv/bin/python -I score6.py $O/clips.jsonl $O/s6.jsonl 2>&1 | tail -1
 python3 - $O <<'P'
 import json,sys

@@ -4,7 +4,7 @@ Duration (item 6): noise_w=0 makes durations deterministic, so length_scale is s
 Noise (item 5): unvoiced fricatives noise_scale 0.8, others 0.3; per-class, never lowered globally."""
 import sys, os, json, csv, numpy as np, onnxruntime as ort, soundfile as sf
 R = os.path.expanduser("~/kamal/phonics-model"); ONNX, OUT, SPK = sys.argv[1:4]; SCH = "--stops-schwa" in sys.argv
-os.makedirs(OUT, exist_ok=True)
+OUT = os.path.abspath(OUT); os.makedirs(OUT, exist_ok=True)
 cfg = json.load(open(ONNX + ".json")); sidmap = cfg.get("speaker_id_map", {}); spk = sidmap[SPK] if SPK in sidmap else int(SPK)
 ids = json.load(open(f"{R}/round2/speaker_piper/scripts/ids2.json")); inv = {r["sid"]: r for r in csv.DictReader(open(f"{R}/inventory/en.tsv"), delimiter="\t")}
 pm = json.load(open(f"{R}/ckpt/en/en_GB/alba/medium/config.json"))["phoneme_id_map"]; SCHWA = pm["ə"][0]
