@@ -313,3 +313,51 @@ Morning: read the three status logs, pull results text, score speaker stages wit
 - Resume: `round2/vc_aug/README.md` "Resume". Next: Kamal's ear review; then only approved takes go to the speaker builder; stop any model/sound combination after two rounds with no ear-correct take.
 - 14:25 load rule hit (34 GB available, teammate GPU job): stopped B (MRD) and C (ratio/vc_aug from alba), checkpoints kept. Started G: fine-tune from A step 3500 on metadata_G (VCTK 16,092 : isolated 4,741 = 3.4:1; includes aug_safe 2,507 once and vc_aug 106 takes x8; INTERNAL tier), lr 5e-5, 6000 steps. Resume G: same train10.sh call with `--ckpt_path runs/G/ckpts/stepN.ckpt` and base NONE.
 - Snapshots: logs/snap_<RUN>.tsv (v6 raw, old 0.698 and recal 0.380 counts, whisper words); summary script scratch only. Stops: eval10 default stop target 0.12 s (0.35 s gave 0/4 on p t k g by v6; 0.12 s gives b t d ck above 0.6).
+
+## 2026-12-15 15:00: HANDOVER SNAPSHOT (read this first when resuming)
+
+Three separate jobs (owner's rule): 1 speaker model, 2 listener model, 3 Sound Out / Sound Garden app sounds. This repo is jobs 1 and 2.
+
+### Done today
+- **Models closed out at 11:00** and pushed to private HF `oyekamal/phonics-models` (listener tiny F and X1, speaker tiny r9, internal folder). Listener target 80% accept / 10% wrong NOT met (best 3 MB: about 50 / 10). Listener PAUSED.
+- **Owner ear review of speaker r9b**: 29 sounds correct, 18 wrong (p, ck, g, w, qu, f, s, sh, quiet th, v, z, voiced th, zh, h, ng, l, r, air), robotic on 30. File `reviews/speaker_r9b_ear_review_2026-12-15.md`.
+- **Checker test**: v6 verifier ranks well (AUC 0.83); recalibrated threshold 0.380 (provisional, fitted on the same 47 labels). espeak wav2vec2 useless on isolated sounds. `research/08-wav2vec2-phoneme.md`, `research/exp_w2v_espeak/`.
+- **Research on small TTS training**: `research/09-small-tts-training.md`.
+- **vc_aug** (voice conversion of ear-approved sounds into 6 VCTK voices): 618 conversions, owner reviewed 141 takes: 126 correct, 15 wrong. `round2/vc_aug/approved.jsonl` = 107 takes; 19 correct takes HELD because their source is a public reference clip with unverified licence (all f and zh, plus aw, ar, or, ear, ure). Release with `apply_review.py --allow web_unverified_licence` only after the licence is cleared. Review text `reviews/vc_aug_ear_review_2026-12-15.txt`. Weak in conversion: ng (4 of 6 wrong), l (3 of 6 wrong), m (wrong).
+- **aug_safe** (mild pitch / tempo / gain / EQ / echo): 2,507 variants kept from 1,040 isolated clips (30 min). Owner ear check of the 61 strongest pairs: all correct. `round2/aug_safe/`, `reviews/aug_safe_ear_review_2026-12-15.md`. Use each row once; hold out by source clip.
+- **Data count for speaker r10**: VCTK 16,092 utterances / 16.1 h / 109 speakers; isolated 1,040 unique clips / 13 min / 23 speakers / 46 sounds (NO clip of aw-au). Rarest: voiced th 2, p 3, ng 4, z 5, k 5.
+
+### Running on spark at 15:00 (`ssh spark`, work only in `~/kamal/phonics-model`)
+- **Speaker r10** `round2/speaker_r10/` (Piper-medium VITS, warm-started from Piper en_GB alba checkpoint; licence chain recorded in `DATA.md`, not verified at source by the lead):
+  - Run **A**: VCTK + original isolated, 8000 steps, about step 4000 at 14:30. Machine scores (v6 at 0.380, of 47): step 1000 12-19, step 2000 28, step 3000 23-25. Same level as r9 so far. Words poor (2-5 of 20). p, ck, g, qu, h, zh, v near zero.
+  - Run **G**: from A step 3500, adds aug_safe (2,507, once each) + vc_aug (106 takes x8). Internal tier. First checkpoint about 15:00.
+  - Runs B (MRD) and C stopped at checkpoints to restore memory headroom.
+  - Finding: isolated stops are much better at 0.12 s than 0.35 s (eval default now 0.12 s).
+- **YouTube harvest round 2** `harvest/r2/` (scripts `harvest/r2_*.py`, NOT committed yet): 6,807 search hits, 400 videos picked, 67 audio files, 291 candidates in `manifest_r2.jsonl`, 218 in weak pool. Machine labels only. Report `harvest/REPORT-r2.md` and ear page not built yet.
+- **VCTK cut-outs** `round2/vctk_cuts/` (started 14:25, CPU only): forced-align VCTK, cut isolated continuants and vowels (and aw-au), page for owner ear check at laptop `/tmp/claude-1000/s/305642130852/scratchpad/vctk-cuts/index.html`.
+
+### Load rule on spark (owner, 2026-12-15)
+Up to 4 runs of ours when the GPU is free; at most 2 (ideally 1) while another person's GPU job is on; keep 40 GB memory available; nice 10; checkpoints every 500 steps; never touch other people's processes. A teammate's `lp_lora_pilot` job was active all afternoon.
+
+### To do next, in order
+1. Speaker r10: score A4000/A5000 and G1000..G3000; compare A vs G on the 18 ear-wrong sounds (does the new data help); stop rule = two flat scores. Rebuild the listening page (human reference first, clean-licence voice, NOT the Alice voice, 18 wrong sounds first) at `/tmp/claude-1000/s/305642130852/scratchpad/spk-r10/index.html`; lead publishes it as a private artifact; owner listens.
+2. Speaker r10: int8 export, size, real-time factor (fp32 export is 77 MB).
+3. Harvest r2: finish, write `harvest/REPORT-r2.md`, build ear-sample page, commit scripts with explicit paths.
+4. VCTK cut-outs: owner ear check on the sample page, then `metadata_cuts.csv` may join training.
+5. Fold ear-cleared harvest and VCTK cuts into the next speaker fine-tune.
+6. **Listener restarts after the speaker round** (owner agreed 2026-12-15): new isolated data (aug_safe, vc_aug correct AND wrong takes, harvest, VCTK cuts); train two versions, clean-licence only and everything, so the owner can see what the doubtful data is worth. Adult-voice only until a consent step for child recordings exists.
+7. If the 8-10 weak sounds are still wrong: a short recording session with a few adults (owner's call, consent step needed).
+
+### Open decisions (owner's)
+- ElevenLabs-modelled voices (River, Alice): `iso_alice` is in the isolated set and all vc_aug takes derive from River clips, so A is public-tier only if cleared and G is internal either way.
+- Licence of the 24 public reference clips (releases 19 held takes, incl. all f and zh).
+- Listener training data licences (L2-ARCTIC, Hindi letters, early-literacy, GPL Kaggle set): F and X1 cannot ship until decided.
+- GPL-derived sounds (ay, ow, oy, uh) in a store app; buzzy-but-correct vc takes (5) kept in for now.
+
+### Private listening pages (owner only)
+- Speaker r9 review: https://claude.ai/artifact/MqeZs2UhCiWkbqAmiaWzVf
+- Sounds in more voices (vc_aug, reviewed): https://claude.ai/artifact/F5ay1m3yMFqBD7neiuPqtQ
+- Safe audio changes (aug_safe, reviewed): https://claude.ai/artifact/Ss4Nhe5tfcduugE5b1sdMj
+
+### Job 3 state (other repos, for reference)
+Sound Out 1.2.0 (versionCode 6) built and signed, bundle at `~/Documents/free_work/sound-out-releases/SoundOut-v1.2.0-build6-2026-12-15.aab`; owner uploads to Play himself. Sound Garden live with the new sounds (PR #13, #14). Not done: new-voice SHORT blend clips (both apps still play old short clips on blend/read screens), ao / aa-r / f still old, Sound Garden hard-coded-date test, owner review of the 80-clip word sample (https://claude.ai/artifact/KWo3AbPXPMoeUpemWwiqCW), Sound Out repo is private so its web app is offline.
