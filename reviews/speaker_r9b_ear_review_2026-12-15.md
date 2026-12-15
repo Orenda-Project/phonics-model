@@ -5,7 +5,7 @@ A and B got the same verdict and the same fault on every one of the 47 sounds: t
 
 - Correct (29): b, t, d, j, ch, y, x, m, n, short a e i o u oo, long a e i o oo, aw, oi, ow, ar, or, er, ear, schwa, ure.
 - Wrong (18): p, ck, g (wrong sound), w, qu (wrong sound), f, s, sh, quiet th, v, z, voiced th, zh, h (too short), ng, l, r (also background noise), air (wrong sound).
-- "Robotic" was ticked on 34 sounds, including most of the correct ones. Background noise: r, short a, long oo.
+- "Robotic" was ticked on 30 sounds, including most of the correct ones. Background noise: r, short a, long oo.
 
 Reading:
 - Ear says 29 of 47 correct (62%); the machine verifier said about 0.17-0.20 "ok" for the same models. The verifier under-counts badly on this model and must be re-calibrated against this review before it is used to pick checkpoints again.
