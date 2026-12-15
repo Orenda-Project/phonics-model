@@ -405,3 +405,9 @@ FIRST THINGS TOMORROW, in order:
 5. Then the listener restart (see the 15:00 snapshot, step 6), and the remaining ~300 harvest videos only if the owner agrees (YouTube refused 60% of fetches).
 
 Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/artifact/HCxypqe8hfunBtzjSMAcTC ; VCTK cuts https://claude.ai/artifact/Qc9RozTUL7DKMAVWNDDoyC ; harvest r2 page is LOCAL only (`~/Documents/free_work/phonics-review-pages/youtube-harvest-r2.html`, standard-licence audio is never uploaded).
+
+### Round 10 loop state (2026-12-15 ~17:30 PKT)
+- Spark unreachable from the laptop since ~16:57 (ssh timeout, tailscale ping no reply). Queue pid 1964512 (detached, deadline 11:00 PKT 12-16) not verified since. Do not guess its state; first action on reconnect: `ps -p 1964512; tail logs/queue_overnight.log`.
+- Best checkpoint so far by machine score: G3000 (34/31) and J1000 (34/31); Kamal's ear says not good, so machine scores are not trusted.
+- Critic written, NOT yet run: round2/speaker_r10/scripts/critic10.py (v6 + acoustic ratios + fault flags + UTMOS if loadable; prints the single biggest gap). Run on spark: `.venv-a/bin/python scripts/critic10.py res/<snap>_iso_v03 <repo>/round2/speaker_r9/page_r9b/ref TAG` after score10.sh.
+- Next: (1) decoder test: ref wavs -> enc_q -> dec, score with critic10 (if degraded the decoder is the bottleneck); (2) run critic on G3000/J1000/K snapshots on iso_v03; (3) one targeted change for the biggest gap, one DECISIONS.tsv row per round.
