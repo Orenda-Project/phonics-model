@@ -57,8 +57,8 @@ def launch(run, csv, base, steps, lr, extra=""):
     if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
-BASES = {"S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt"}
-VARS = {"S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 8000, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+BASES = {"S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt"}
+VARS = {"T": ("metadata_T.csv", 6000, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 8000, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 8000, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5"), ("KB", 6000, "2e-5"), ("KC", 6000, "1e-5"), ("KD", 6000, "5e-6")]
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
@@ -104,6 +104,7 @@ while True:
         # build priority list
         want = []
         if "J" in run: want.append("J")
+        if os.path.exists("data/mix/metadata_T.csv") and not done("T", 6000) and "T" not in st["failed"]: want.append("T")
         if os.path.exists(BASES["S"]) and not done("S", 3000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
         if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 8000) and "S2" not in st["failed"]: want.append("S2")
         if st["pre"] and not st["built"]:

@@ -23,7 +23,7 @@ for sid, base in ids.items():
     b = list(base)
     if SCH and sid in STOP: b = b[:-1] + [SCHWA, 0, 2]
     i = b[:2] + [250, 0] + b[2:]
-    if os.path.basename(ONNX).startswith('S_'): i = [1, 0, 170 + sorted(ids).index(sid), 0, 2]  # variant S: dedicated symbol per isolated sound
+    if os.path.basename(ONNX).startswith(('S', 'T')): i = [1, 0, 170 + sorted(ids).index(sid), 0, 2]  # variant S: dedicated symbol per isolated sound
     ns = 0.8 if sid in UNV else 0.3; nw = 0.0; T = tgt(sid)
     if sid in SET: ns, nw, T = SET[sid]["ns"], SET[sid]["nw"], SET[sid]["dur"]
     y = syn(i, ns, 1.0, nw); d0 = max(dur(y), 0.05); ls = float(np.clip(T / d0, 0.2, 8.0)); y = syn(i, ns, ls, nw)

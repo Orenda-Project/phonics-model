@@ -434,3 +434,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 00:50 PKT
 - S flat vs K at 3000 (31/31). S stopped (ckpts kept in runs/S). S2 launching from base_K8000_sym.ckpt (csv metadata_S2.csv). Compare S2 1000..3000 vs K/S, especially v / th-voiced / zh rows in res/critic_S2xxxx.tsv.
+
+### Loop state 02:10 PKT
+- foreign GPU job gone; running KB (chain, from K), R, S2 (to 8000), T (prior-only, from S2 3000). Scores so far all in one noisy band (iso_v03 26-33/47). Check logs/snap_T.tsv and logs/critic_log.txt. Patched ext/piper1-gpl lightning.py (PRIOR_ONLY env) only affects run T (train10.sh sets it).
