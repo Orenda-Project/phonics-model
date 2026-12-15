@@ -437,3 +437,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 02:10 PKT
 - foreign GPU job gone; running KB (chain, from K), R, S2 (to 8000), T (prior-only, from S2 3000). Scores so far all in one noisy band (iso_v03 26-33/47). Check logs/snap_T.tsv and logs/critic_log.txt. Patched ext/piper1-gpl lightning.py (PRIOR_ONLY env) only affects run T (train10.sh sets it).
+
+### Loop state 02:30 PKT (ruler)
+- Use scripts/ruler.sh EXPORT TAG (564 clips) results in logs/ruler.txt; noise floor 0.02 mean v6 / 1-3 sounds. Best per step: R (fricative rows x3 on K data, from G3000). K plateau 0.50-0.52. Running: R (resumed at 1500), T (prior-only), KB killed, S2 stopped. rulerdog.sh scores new R/T/L/M exports.
