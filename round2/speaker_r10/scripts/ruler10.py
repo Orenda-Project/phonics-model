@@ -3,7 +3,7 @@ usage: ruler10.py synth ONNX TAG   (venv-piper) -> res/ruler/TAG/{clips.jsonl,*.
        ruler10.py agg TAG [TAG2 ...]   (plain python) -> mean v6 prob per sound with SE over the 12 clips, overall mean, count of sounds with mean >= 0.380 (all / wrong-18 / other-29)"""
 import sys, os, json, csv, statistics as st
 R = os.path.expanduser("~/kamal/phonics-model"); S = f"{R}/round2/speaker_r10"
-SPKS = ["vctk_p228", "vctk_p236", "vctk_p232", "vctk_p237"]; REPS = 3
+SPKS = os.environ["SPKS"].split(",") if os.environ.get("SPKS") else ["vctk_p228", "vctk_p236", "vctk_p232", "vctk_p237"]; REPS = int(os.environ.get("REPS", 3))
 W18 = set("stop-p stop-ck stop-g cons-w extra-qu cons-f cons-s digraph-sh digraph-th-quiet cons-v cons-z digraph-th-voiced digraph-zh cons-h digraph-ng cons-l cons-r r-air".split())
 if sys.argv[1] == "synth":
     import numpy as np, onnxruntime as ort, soundfile as sf
@@ -28,6 +28,15 @@ if sys.argv[1] == "synth":
                 y = syn(i, sm[sp], ns, ls, 0.0); p = f"{OUT}/{sp}_{r}_{sid}.wav"
                 sf.write(p, y / (np.abs(y).max() + 1e-9) * 0.9, 22050, subtype="PCM_16"); rows.append({"row": f"{sp}_{r}_{sid}", "sid": sid, "path": p, "ls": ls, "dur": dur(y)})
     open(f"{OUT}/clips.jsonl", "w").write("\n".join(json.dumps(r) for r in rows) + "\n"); print("synth", TAG, len(rows))
+elif sys.argv[1] == "voices":   # per-voice table from res/ruler/TAG/s6.jsonl
+    import re
+    d = f"{S}/res/ruler/{sys.argv[2]}"; by = {}
+    for l in open(f"{d}/s6.jsonl"):
+        x = json.loads(l); sp = re.match(r"^(.*)_\d_[^_]+$", x["row"]).group(1); by.setdefault(sp, {}).setdefault(x["sid"], []).append(x["v6_ver"])
+    tab = []
+    for sp, dd in by.items():
+        m = {k: st.mean(v) for k, v in dd.items()}; tab.append((st.mean(m.values()), sp, sum(1 for v in m.values() if v >= .38), sum(1 for k, v in m.items() if k in W18 and v >= .38)))
+    for mean, sp, n, w in sorted(tab, reverse=True): print(f"{sp:14s} mean_v6 {mean:.3f}  sounds>=0.38 {n}/47  wrong18 {w}/18")
 else:
     for TAG in sys.argv[2:]:
         d = f"{S}/res/ruler/{TAG}"; by = {}

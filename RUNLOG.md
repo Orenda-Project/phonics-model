@@ -446,3 +446,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 04:00 PKT
 - Plateau: every variant 0.51-0.53 mean v6 (human refs 0.82, enc_q+dec 0.65-0.67). T discarded (0.47-0.48). Running R, U, L (MRD), M. Next: compare L/M/U at 3000-4000 vs R; finalize 11:00 ranks by logs/ruler.txt.
+
+### Loop state 04:20 PKT (single voice plan)
+- Per-voice table logs/voices_VR5000.txt. Running V1 (p228), V2 (iso_v03), V3 (harv_0) from R5000 + U + L; vdog.sh writes logs/vdog.txt (own-voice ruler per export). Step 3 (per-sound baked settings, second checker = tiny listener v7 5mb in round2/listener_v7/export, scorer.py TinyListener) after the best voice is known.
