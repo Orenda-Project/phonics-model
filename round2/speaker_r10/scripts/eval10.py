@@ -13,13 +13,14 @@ def syn(i, ns, ls, nw, seed=0):
     np.random.seed(seed)
     return sess.run(None, {"input": np.array([i], dtype=np.int64), "input_lengths": np.array([len(i)], dtype=np.int64), "scales": np.array([ns, ls, nw], dtype=np.float32), "sid": np.array([spk], dtype=np.int64)})[0].squeeze().astype(np.float32)
 UNV = {"cons-f", "cons-s", "digraph-sh", "digraph-th-quiet", "cons-h", "extra-x"}; STOP = {"stop-p", "stop-b", "stop-t", "stop-d", "stop-ck", "stop-g", "stop-j", "digraph-ch"}
-def tgt(sid): return (0.45 if SCH else 0.35) if sid in STOP else 0.7 if inv[sid]["class"] == "voiced_fricative" else 0.6
+STOPD = float(os.environ.get("STOPDUR", "0.12"))
+def tgt(sid): return (STOPD + (0.1 if SCH else 0)) if sid in STOP else 0.7 if inv[sid]["class"] == "voiced_fricative" else 0.6
 def dur(y): 
     e = np.abs(y) > 0.02 * np.abs(y).max() if len(y) else y; ix = np.where(e)[0]; return (ix[-1] - ix[0]) / 22050 if len(ix) else 0
 rows = []
 for sid, base in ids.items():
     b = list(base)
-    if SCH and sid in STOP: b = b[:-2] + [SCHWA, 0, 2]; b = b[:-3] + [0] + b[-3:] if False else b
+    if SCH and sid in STOP: b = b[:-1] + [SCHWA, 0, 2]
     i = b[:2] + [250, 0] + b[2:]
     ns = 0.8 if sid in UNV else 0.3
     y = syn(i, ns, 1.0, 0.0); d0 = max(dur(y), 0.05); ls = float(np.clip(tgt(sid) / d0, 0.3, 6.0)); y = syn(i, ns, ls, 0.0)
