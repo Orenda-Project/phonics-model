@@ -1,0 +1,324 @@
+{
+ "total": 618,
+ "pass": 320,
+ "by_class": {
+  "h": "25/48",
+  "ng-k": "6/6",
+  "sonorant": "23/66",
+  "stop": "72/156",
+  "unvoiced_fric": "86/168",
+  "voiced_fric": "31/42",
+  "vowel": "77/132"
+ },
+ "by_model": {
+  "eqmatch": "58/78",
+  "knnvc": "11/78",
+  "openvoice": "23/66",
+  "praat": "58/78",
+  "seed": "139/276",
+  "seedf0": "31/42"
+ },
+ "by_voice": {
+  "v1": "56/103",
+  "v2": "50/103",
+  "v3": "53/103",
+  "v4": "56/103",
+  "v5": "50/103",
+  "v6": "55/103"
+ },
+ "by_origin": {
+  "sound_out": "178/348",
+  "web_ref": "142/270"
+ },
+ "by_sound": {
+  "aw-au": "5/6",
+  "cons-f": "17/24",
+  "cons-h": "25/48",
+  "cons-l": "0/12",
+  "cons-m": "0/6",
+  "cons-n": "0/6",
+  "cons-r": "8/12",
+  "cons-s": "30/48",
+  "cons-v": "5/12",
+  "cons-w": "6/12",
+  "cons-y": "5/6",
+  "cons-z": "12/12",
+  "digraph-ch": "1/6",
+  "digraph-ng": "4/12",
+  "digraph-sh": "20/48",
+  "digraph-th-quiet": "19/48",
+  "digraph-th-voiced": "8/12",
+  "digraph-zh": "6/6",
+  "extra-qu": "6/12",
+  "extra-x": "2/6",
+  "long-a": "6/6",
+  "long-e": "6/6",
+  "long-i": "5/6",
+  "long-o": "1/6",
+  "long-oo": "2/6",
+  "ng-k": "6/6",
+  "oi-oy": "4/6",
+  "ow-ou": "4/6",
+  "r-air": "11/12",
+  "r-ar": "5/6",
+  "r-ear": "6/6",
+  "r-er": "4/6",
+  "r-or": "6/6",
+  "r-ure": "3/6",
+  "schwa": "0/6",
+  "short-a": "3/6",
+  "short-e": "0/6",
+  "short-i": "1/6",
+  "short-o": "0/6",
+  "short-oo": "0/6",
+  "short-u": "5/6",
+  "stop-b": "3/6",
+  "stop-ck": "29/48",
+  "stop-d": "4/6",
+  "stop-g": "5/12",
+  "stop-j": "3/6",
+  "stop-p": "19/48",
+  "stop-t": "0/6"
+ },
+ "check_failures": {
+  "dur_ok_fail": 136,
+  "clip_ok_fail": 49,
+  "hnr_ok_fail": 30,
+  "voicing_ok_fail": 75,
+  "v6_fail": 141
+ },
+ "no_pass_any_voice": [
+  "cons-l",
+  "cons-m",
+  "cons-n",
+  "schwa",
+  "short-e",
+  "short-o",
+  "short-oo",
+  "stop-t"
+ ],
+ "no_pass_SO_source": [
+  "cons-l",
+  "cons-m",
+  "cons-n",
+  "short-e",
+  "short-o",
+  "short-oo",
+  "stop-t"
+ ],
+ "weak_pass": {
+  "stop-p": 19,
+  "stop-ck": 29,
+  "stop-g": 5,
+  "cons-w": 6,
+  "extra-qu": 6,
+  "cons-f": 17,
+  "cons-s": 30,
+  "digraph-sh": 20,
+  "digraph-th-quiet": 19,
+  "cons-v": 5,
+  "cons-z": 12,
+  "digraph-th-voiced": 8,
+  "digraph-zh": 6,
+  "cons-h": 25,
+  "digraph-ng": 4,
+  "cons-l": 0,
+  "cons-r": 8,
+  "r-air": 11
+ },
+ "weak_voices_with_pass": {
+  "stop-p": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "stop-ck": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "stop-g": [
+   "v1",
+   "v2",
+   "v3",
+   "v6"
+  ],
+  "cons-w": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "extra-qu": [
+   "v1",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "cons-f": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "cons-s": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "digraph-sh": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "digraph-th-quiet": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "cons-v": [
+   "v1",
+   "v4",
+   "v6"
+  ],
+  "cons-z": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "digraph-th-voiced": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "digraph-zh": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "cons-h": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "digraph-ng": [
+   "v1",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "cons-l": [],
+  "cons-r": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "r-air": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ]
+ },
+ "extra_models_weak_classes": {
+  "('h', 'eqmatch')": "12/12",
+  "('h', 'knnvc')": "0/12",
+  "('h', 'praat')": "12/12",
+  "('h', 'seed')": "1/12",
+  "('stop', 'eqmatch')": "24/24",
+  "('stop', 'knnvc')": "0/24",
+  "('stop', 'praat')": "16/24",
+  "('stop', 'seed')": "8/24",
+  "('unvoiced_fric', 'eqmatch')": "22/42",
+  "('unvoiced_fric', 'knnvc')": "11/42",
+  "('unvoiced_fric', 'praat')": "30/42",
+  "('unvoiced_fric', 'seed')": "23/42"
+ },
+ "neural_or_shift_only": {
+  "total": 540,
+  "pass": 262,
+  "by_class": {
+   "h": "13/36",
+   "ng-k": "6/6",
+   "sonorant": "23/66",
+   "stop": "48/132",
+   "unvoiced_fric": "64/126",
+   "voiced_fric": "31/42",
+   "vowel": "77/132"
+  }
+ },
+ "neural_only": {
+  "total": 462,
+  "pass": 204,
+  "by_class": {
+   "h": "1/24",
+   "ng-k": "6/6",
+   "sonorant": "23/66",
+   "stop": "32/108",
+   "unvoiced_fric": "34/84",
+   "voiced_fric": "31/42",
+   "vowel": "77/132"
+  },
+  "by_model": {
+   "knnvc": "11/78",
+   "openvoice": "23/66",
+   "seed": "139/276",
+   "seedf0": "31/42"
+  }
+ },
+ "no_pass_neural_any_voice": [
+  "cons-l",
+  "cons-m",
+  "cons-n",
+  "schwa",
+  "short-e",
+  "short-o",
+  "short-oo",
+  "stop-t"
+ ],
+ "voices_passing_any_take": {
+  "v1": "37/77",
+  "v2": "28/77",
+  "v3": "35/77",
+  "v4": "37/77",
+  "v5": "31/77",
+  "v6": "36/77"
+ }
+}

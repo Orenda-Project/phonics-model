@@ -1,0 +1,49 @@
+speaker_id	sound_out_id	class	weak_r9b	approved_sound_out_source	web_reference_source	note
+stop-p	p	stop	yes	yes	yes	
+stop-b	b	stop	no	yes	no	
+stop-t	t	stop	no	yes	no	
+stop-d	d	stop	no	yes	no	
+stop-ck	k	stop	yes	yes	yes	
+stop-g	g	stop	yes	yes	yes	
+stop-j	j	stop	no	yes	no	
+digraph-ch	ch	stop	no	yes	no	
+cons-w	w	sonorant	yes	yes	yes	
+cons-y	y	sonorant	no	yes	no	
+extra-qu	kw	stop	yes	yes	yes	
+extra-x	ks	stop	no	yes	no	
+cons-f	f	unvoiced_fric	yes	NO	yes	Sound Out id f has no ear-correct take (RECORDING-REQUEST 2026-12-15)
+cons-s	s	unvoiced_fric	yes	yes	yes	
+digraph-sh	sh	unvoiced_fric	yes	yes	yes	
+digraph-th-quiet	th	unvoiced_fric	yes	yes	yes	
+cons-v	v	voiced_fric	yes	yes	yes	
+cons-z	z	voiced_fric	yes	yes	yes	
+digraph-th-voiced	dh	voiced_fric	yes	yes	yes	
+digraph-zh	-	voiced_fric	yes	NO	yes	no Sound Out sound with this identity
+cons-h	h	h	yes	yes	yes	
+cons-m	m	sonorant	no	yes	no	
+cons-n	n	sonorant	no	yes	no	
+digraph-ng	ng	sonorant	yes	yes	yes	
+cons-l	l	sonorant	yes	yes	yes	
+cons-r	r	sonorant	yes	yes	yes	
+short-a	a	vowel	no	yes	no	
+short-e	e	vowel	no	yes	no	
+short-i	i	vowel	no	yes	no	
+short-o	o	vowel	no	yes	no	
+short-u	u	vowel	no	yes	no	
+short-oo	uh	vowel	no	yes	no	
+long-a	ey	vowel	no	yes	no	
+long-e	iy	vowel	no	yes	no	
+long-i	ay	vowel	no	yes	no	
+long-o	ow	vowel	no	yes	no	
+long-oo	uw	vowel	no	yes	no	
+aw-au	ao	vowel	no	NO	yes	Sound Out id ao has no ear-correct take (RECORDING-REQUEST 2026-12-15)
+oi-oy	oy	vowel	no	yes	no	
+ow-ou	aw	vowel	no	yes	no	
+r-ar	aa-r	vowel	no	NO	yes	Sound Out id aa-r has no ear-correct take (RECORDING-REQUEST 2026-12-15)
+r-or	ao	vowel	no	NO	yes	Sound Out id ao has no ear-correct take (RECORDING-REQUEST 2026-12-15)
+r-er	er	vowel	no	yes	no	
+r-ear	-	vowel	no	NO	yes	no Sound Out sound with this identity
+r-air	eh-r	vowel	yes	yes	yes	
+schwa	-	vowel	no	NO	yes	no Sound Out sound with this identity
+r-ure	-	vowel	no	NO	yes	no Sound Out sound with this identity
+-	ng-k	sonorant+stop	no	yes	no	Sound Out only ('nk' as in bank): no speaker id

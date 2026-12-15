@@ -1,0 +1,407 @@
+[
+ {
+  "snd": "stop-p",
+  "ref": "so_p",
+  "takes": [
+   "so_p.v1.praat",
+   "so_p.v2.seed",
+   "so_p.v3.seed",
+   "so_p.v4.praat",
+   "so_p.v5.praat",
+   "so_p.v6.praat",
+   "so_p.v1.eqmatch"
+  ]
+ },
+ {
+  "snd": "stop-ck",
+  "ref": "so_k",
+  "takes": [
+   "so_k.v1.praat",
+   "so_k.v2.praat",
+   "so_k.v3.praat",
+   "so_k.v4.praat",
+   "so_k.v5.praat",
+   "so_k.v6.seed",
+   "so_k.v1.eqmatch"
+  ]
+ },
+ {
+  "snd": "stop-g",
+  "ref": "so_g",
+  "takes": [
+   "so_g.v1.seed",
+   "so_g.v2.seed",
+   "so_g.v3.seed",
+   "so_g.v4.seed",
+   "so_g.v5.seed",
+   "so_g.v6.seed"
+  ]
+ },
+ {
+  "snd": "cons-w",
+  "ref": "so_w",
+  "takes": [
+   "so_w.v1.openvoice",
+   "so_w.v2.openvoice",
+   "so_w.v3.openvoice",
+   "so_w.v4.openvoice",
+   "so_w.v5.openvoice",
+   "so_w.v6.openvoice"
+  ]
+ },
+ {
+  "snd": "extra-qu",
+  "ref": "so_kw",
+  "takes": [
+   "web_extra-qu.v1.seed",
+   "so_kw.v2.seed",
+   "so_kw.v3.seed",
+   "so_kw.v4.seed",
+   "web_extra-qu.v5.seed",
+   "so_kw.v6.seed"
+  ]
+ },
+ {
+  "snd": "cons-f",
+  "ref": "web_cons-f",
+  "takes": [
+   "web_cons-f.v1.praat",
+   "web_cons-f.v2.seed",
+   "web_cons-f.v3.praat",
+   "web_cons-f.v4.seed",
+   "web_cons-f.v5.knnvc",
+   "web_cons-f.v6.knnvc",
+   "web_cons-f.v1.eqmatch"
+  ]
+ },
+ {
+  "snd": "cons-s",
+  "ref": "so_s",
+  "takes": [
+   "so_s.v1.praat",
+   "so_s.v2.praat",
+   "so_s.v3.praat",
+   "so_s.v4.praat",
+   "so_s.v5.praat",
+   "so_s.v6.praat",
+   "so_s.v2.eqmatch"
+  ]
+ },
+ {
+  "snd": "digraph-sh",
+  "ref": "so_sh",
+  "takes": [
+   "so_sh.v1.praat",
+   "so_sh.v2.praat",
+   "so_sh.v3.praat",
+   "so_sh.v4.seed",
+   "so_sh.v5.praat",
+   "so_sh.v6.praat",
+   "so_sh.v2.eqmatch"
+  ]
+ },
+ {
+  "snd": "digraph-th-quiet",
+  "ref": "so_th",
+  "takes": [
+   "so_th.v1.knnvc",
+   "so_th.v2.praat",
+   "so_th.v3.praat",
+   "so_th.v4.knnvc",
+   "so_th.v5.praat",
+   "so_th.v6.praat",
+   "so_th.v2.eqmatch"
+  ]
+ },
+ {
+  "snd": "cons-v",
+  "ref": "so_v",
+  "takes": [
+   "so_v.v1.seedf0",
+   "so_v.v2.seedf0",
+   "so_v.v3.seedf0",
+   "so_v.v4.seedf0",
+   "so_v.v5.seedf0",
+   "so_v.v6.seedf0"
+  ]
+ },
+ {
+  "snd": "cons-z",
+  "ref": "so_z",
+  "takes": [
+   "so_z.v1.seedf0",
+   "so_z.v2.seedf0",
+   "so_z.v3.seedf0",
+   "so_z.v4.seedf0",
+   "so_z.v5.seedf0",
+   "so_z.v6.seedf0"
+  ]
+ },
+ {
+  "snd": "digraph-th-voiced",
+  "ref": "so_dh",
+  "takes": [
+   "web_digraph-th-voiced.v1.seedf0",
+   "so_dh.v2.seedf0",
+   "so_dh.v3.seedf0",
+   "web_digraph-th-voiced.v4.seedf0",
+   "web_digraph-th-voiced.v5.seedf0",
+   "web_digraph-th-voiced.v6.seedf0"
+  ]
+ },
+ {
+  "snd": "digraph-zh",
+  "ref": "web_digraph-zh",
+  "takes": [
+   "web_digraph-zh.v1.seedf0",
+   "web_digraph-zh.v2.seedf0",
+   "web_digraph-zh.v3.seedf0",
+   "web_digraph-zh.v4.seedf0",
+   "web_digraph-zh.v5.seedf0",
+   "web_digraph-zh.v6.seedf0"
+  ]
+ },
+ {
+  "snd": "cons-h",
+  "ref": "so_h",
+  "takes": [
+   "so_h.v1.praat",
+   "so_h.v2.praat",
+   "so_h.v3.praat",
+   "so_h.v4.praat",
+   "so_h.v5.praat",
+   "so_h.v6.praat",
+   "so_h.v1.eqmatch"
+  ]
+ },
+ {
+  "snd": "digraph-ng",
+  "ref": "so_ng",
+  "takes": [
+   "so_ng.v1.openvoice",
+   "so_ng.v2.openvoice",
+   "so_ng.v3.openvoice",
+   "so_ng.v4.openvoice",
+   "so_ng.v5.openvoice",
+   "so_ng.v6.openvoice"
+  ]
+ },
+ {
+  "snd": "cons-l",
+  "ref": "so_l",
+  "takes": [
+   "so_l.v1.openvoice",
+   "so_l.v2.openvoice",
+   "so_l.v3.openvoice",
+   "so_l.v4.openvoice",
+   "so_l.v5.openvoice",
+   "so_l.v6.openvoice"
+  ]
+ },
+ {
+  "snd": "cons-r",
+  "ref": "so_r",
+  "takes": [
+   "so_r.v1.openvoice",
+   "so_r.v2.openvoice",
+   "so_r.v3.openvoice",
+   "so_r.v4.openvoice",
+   "so_r.v5.openvoice",
+   "so_r.v6.openvoice"
+  ]
+ },
+ {
+  "snd": "r-air",
+  "ref": "so_eh-r",
+  "takes": [
+   "so_eh-r.v1.seed",
+   "web_r-air.v2.seed",
+   "so_eh-r.v3.seed",
+   "so_eh-r.v4.seed",
+   "so_eh-r.v5.seed",
+   "so_eh-r.v6.seed"
+  ]
+ },
+ {
+  "snd": "stop-b",
+  "ref": "so_b",
+  "takes": [
+   "so_b.v1.seed"
+  ]
+ },
+ {
+  "snd": "stop-t",
+  "ref": "so_t",
+  "takes": [
+   "so_t.v1.seed"
+  ]
+ },
+ {
+  "snd": "stop-d",
+  "ref": "so_d",
+  "takes": [
+   "so_d.v3.seed"
+  ]
+ },
+ {
+  "snd": "stop-j",
+  "ref": "so_j",
+  "takes": [
+   "so_j.v5.seed"
+  ]
+ },
+ {
+  "snd": "digraph-ch",
+  "ref": "so_ch",
+  "takes": [
+   "so_ch.v1.seed"
+  ]
+ },
+ {
+  "snd": "cons-y",
+  "ref": "so_y",
+  "takes": [
+   "so_y.v1.openvoice"
+  ]
+ },
+ {
+  "snd": "extra-x",
+  "ref": "so_ks",
+  "takes": [
+   "so_ks.v1.seed"
+  ]
+ },
+ {
+  "snd": "cons-m",
+  "ref": "so_m",
+  "takes": [
+   "so_m.v1.openvoice"
+  ]
+ },
+ {
+  "snd": "cons-n",
+  "ref": "so_n",
+  "takes": [
+   "so_n.v1.openvoice"
+  ]
+ },
+ {
+  "snd": "short-a",
+  "ref": "so_a",
+  "takes": [
+   "so_a.v4.seed"
+  ]
+ },
+ {
+  "snd": "short-i",
+  "ref": "so_i",
+  "takes": [
+   "so_i.v1.seed"
+  ]
+ },
+ {
+  "snd": "short-u",
+  "ref": "so_u",
+  "takes": [
+   "so_u.v2.seed"
+  ]
+ },
+ {
+  "snd": "long-a",
+  "ref": "so_ey",
+  "takes": [
+   "so_ey.v4.seed"
+  ]
+ },
+ {
+  "snd": "long-e",
+  "ref": "so_iy",
+  "takes": [
+   "so_iy.v5.seed"
+  ]
+ },
+ {
+  "snd": "long-i",
+  "ref": "so_ay",
+  "takes": [
+   "so_ay.v1.seed"
+  ]
+ },
+ {
+  "snd": "long-o",
+  "ref": "so_ow",
+  "takes": [
+   "so_ow.v6.seed"
+  ]
+ },
+ {
+  "snd": "long-oo",
+  "ref": "so_uw",
+  "takes": [
+   "so_uw.v4.seed"
+  ]
+ },
+ {
+  "snd": "aw-au",
+  "ref": "web_aw-au",
+  "takes": [
+   "web_aw-au.v3.seed"
+  ]
+ },
+ {
+  "snd": "oi-oy",
+  "ref": "so_oy",
+  "takes": [
+   "so_oy.v4.seed"
+  ]
+ },
+ {
+  "snd": "ow-ou",
+  "ref": "so_aw",
+  "takes": [
+   "so_aw.v6.seed"
+  ]
+ },
+ {
+  "snd": "r-ar",
+  "ref": "web_r-ar",
+  "takes": [
+   "web_r-ar.v1.seed"
+  ]
+ },
+ {
+  "snd": "r-or",
+  "ref": "web_r-or",
+  "takes": [
+   "web_r-or.v1.seed"
+  ]
+ },
+ {
+  "snd": "r-er",
+  "ref": "so_er",
+  "takes": [
+   "so_er.v3.seed"
+  ]
+ },
+ {
+  "snd": "r-ear",
+  "ref": "web_r-ear",
+  "takes": [
+   "web_r-ear.v3.seed"
+  ]
+ },
+ {
+  "snd": "r-ure",
+  "ref": "web_r-ure",
+  "takes": [
+   "web_r-ure.v1.seed"
+  ]
+ },
+ {
+  "snd": "ng-k",
+  "ref": "so_ng-k",
+  "takes": [
+   "so_ng-k.v6.seed"
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sounds in more voices: ear review</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:#f4f6f8;color:#14202b;padding:12px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.25rem;margin:4px 0 6px}
+.top{background:#fff;border:1px solid #d5dce3;border-radius:12px;padding:12px;margin-bottom:12px}
+.top p{margin:4px 0;color:#3a4a58}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #1f5fae;background:#1f5fae;color:#fff;cursor:pointer}
+button.sec{background:#fff;color:#1f5fae}
+label.f{display:flex;align-items:center;gap:8px;min-height:44px}
+#count{font-weight:600}
+textarea{width:100%;min-height:120px;margin-top:8px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid #b9c4ce;border-radius:8px;padding:8px;display:none}
+.card{background:#fff;border:1px solid #d5dce3;border-radius:12px;padding:12px;margin-bottom:12px}
+.card header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e6ebef;padding-bottom:8px;margin-bottom:8px}
+.big{font-size:2.6rem;font-weight:700;min-width:84px;text-align:center;color:#1f5fae;line-height:1}
+.say{font-size:1.05rem}
+.row{padding:8px 0;border-top:1px solid #eef1f4}
+.row:first-of-type{border-top:0}
+.row.ref{background:#eaf5ec;border-radius:8px;padding:8px;border:1px solid #c5e3cb}
+.lab{font-weight:600;margin-bottom:4px}
+audio{width:100%;height:44px;display:block}
+.verd{display:flex;gap:18px;margin-top:6px}
+.verd label,.faults label{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:6px}
+.verd input,.faults input{width:22px;height:22px}
+.faults{display:flex;flex-wrap:wrap;gap:0 14px;font-size:.93rem}
+.cm{width:100%;min-height:44px;font:inherit;border:1px solid #b9c4ce;border-radius:8px;padding:6px 10px;margin-top:4px}
+.take.done{opacity:.55}
+.hide{display:none!important}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Sounds in more voices: ear review</h1>
+<p>Each card has a green <b>Correct reference</b>, then the same sound in other voices. Listen to the reference first. Mark each take <b>Correct</b> or <b>Wrong</b>. Tick what is wrong if you like. Your marks are saved on this device.</p>
+<p>%%N%% clips in all. The first cards are the sounds our speaker gets wrong.</p>
+<div class="bar"><label class="f"><input type="checkbox" id="onlyNew"> only not marked yet</label><span id="count"></span></div>
+<div class="bar"><button id="copy">Copy review as text</button><button class="sec" id="show">Show text</button></div>
+<textarea id="out" readonly aria-label="Review text"></textarea></div>
+%%CARDS%%
+</div>
+<script>
+(function(){
+var KEY='vc_aug_v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+var takes=[].slice.call(document.querySelectorAll('.take'));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rec(t){var id=t.dataset.take,r=S[id]||(S[id]={v:'',f:[],c:''});return r}
+function readRow(t){var r=rec(t),v=t.querySelector('input[type=radio]:checked');r.v=v?v.value:'';r.f=[].slice.call(t.querySelectorAll('.faults input:checked')).map(function(x){return x.value});r.c=t.querySelector('.cm').value;save();refresh()}
+takes.forEach(function(t){var r=S[t.dataset.take];if(r){if(r.v){var el=t.querySelector('input[type=radio][value='+r.v+']');if(el)el.checked=true}
+(r.f||[]).forEach(function(f){var el=t.querySelector('.faults input[value="'+f+'"]');if(el)el.checked=true});t.querySelector('.cm').value=r.c||''}
+t.addEventListener('change',function(){readRow(t)});t.querySelector('.cm').addEventListener('input',function(){readRow(t)})});
+function refresh(){var only=document.getElementById('onlyNew').checked,n=0;
+takes.forEach(function(t){var r=S[t.dataset.take],m=!!(r&&r.v);if(m)n++;t.classList.toggle('done',m);t.classList.toggle('hide',only&&m)});
+[].forEach.call(document.querySelectorAll('.card'),function(c){var open=c.querySelectorAll('.take:not(.hide)').length;c.classList.toggle('hide',only&&open===0)});
+document.getElementById('count').textContent=n+' of '+takes.length+' marked'}
+document.getElementById('onlyNew').addEventListener('change',refresh);
+function text(){var L=[];takes.forEach(function(t){var r=S[t.dataset.take];if(!r||!r.v)return;var snd=t.closest('.card').dataset.sound;
+L.push([snd,t.dataset.voice,t.dataset.take,r.v==='c'?'Correct':'Wrong',(r.f||[]).join(', '),(r.c||'').replace(/[|\n]/g,' ')].join(' | '))});return L.join('\n')}
+var out=document.getElementById('out');
+function show(){out.value=text()||'(nothing marked yet)';out.style.display='block'}
+document.getElementById('show').addEventListener('click',show);
+document.getElementById('copy').addEventListener('click',function(){show();var s=text();out.focus();out.select();var ok=false;
+try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).catch(function(){})}ok=document.execCommand('copy')}catch(e){}
+this.textContent=ok?'Copied':'Select the text below and copy it';var b=this;setTimeout(function(){b.textContent='Copy review as text'},2500)});
+refresh();
+})();
+</script></body></html>
