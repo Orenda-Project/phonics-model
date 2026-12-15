@@ -1,0 +1,15 @@
+{
+ "no_cue": 1611,
+ "one_cue": 5147,
+ "word_or_example_word": 7989,
+ "v6_contradicts": 428,
+ "kept": 412,
+ "v6_not_a_clean_sound": 82,
+ "source_excluded_title(silent letters, word families, songs, other languages)": 17,
+ "noisy_or_music": 26,
+ "letter_name": 31,
+ "cue_conflict": 7,
+ "per_video_cap": 55,
+ "clipped": 3,
+ "pool_one_cue_strong_v6_not_kept": 234
+}

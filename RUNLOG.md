@@ -361,3 +361,18 @@ Up to 4 runs of ours when the GPU is free; at most 2 (ideally 1) while another p
 
 ### Job 3 state (other repos, for reference)
 Sound Out 1.2.0 (versionCode 6) built and signed, bundle at `~/Documents/free_work/sound-out-releases/SoundOut-v1.2.0-build6-2026-12-15.aab`; owner uploads to Play himself. Sound Garden live with the new sounds (PR #13, #14). Not done: new-voice SHORT blend clips (both apps still play old short clips on blend/read screens), ao / aa-r / f still old, Sound Garden hard-coded-date test, owner review of the 80-clip word sample (https://claude.ai/artifact/KWo3AbPXPMoeUpemWwiqCW), Sound Out repo is private so its web app is offline.
+
+## 2026-12-15 15:30 — YouTube harvest round 2 (machine labels, not ear-checked)
+
+Report: `harvest/REPORT-r2.md`. Result: 354 adult clips (round 1: 78), 42 of 47 sounds, 33 speaker ids; `cc` tier 65 clips from 24 videos (consonants and digraphs only); no sound reaches 20 clips from 8 speakers. Why round 1 failed: it labelled every speech burst by position or title and rejected 71% for words; no isolated-sound test, no captions, OCR on 2 videos. Round 2 keeps a clip only when 2+ different cue types agree (chapter/title, example word, written letters, chart order, on-screen letters) and v6 does not contradict. YouTube sign-in walls refused about 60% of fetches (96 of 400 picked videos downloaded). Ear page for Kamal: `/tmp/claude-1000/s/305642130852/scratchpad/yt-harvest2/index.html` (copy on spark `harvest/r2/page/index.html`). Data (audio, captions) only on spark `~/kamal/phonics-model/harvest/r2/`; git has manifests with ids and timestamps.
+
+Resume (spark, `cd ~/kamal/phonics-model/harvest`, `PY=~/kamal/phonics-model/.venv-h/bin/python`, deno at `~/kamal/bin/deno`):
+```
+$PY r2_fetch.py pick                 # rank videos from r2/search.jsonl (skips ones already fetched)
+$PY r2_fetch.py one                  # metadata + captions + audio, one stream, skips sign-in walls (run only when YouTube allows)
+nice -n 10 $PY r2_cand.py --all-new  # cues + v6 per video -> r2/cands/ID.json (old videos: --all-old --redo)
+$PY r2_ocr.py --min 6 ID ...         # optional on-screen letters, downloads 360p video, deletes it after
+$PY r2_select.py && $PY r2_stats.py --json r2/stats_r2.json > r2/stats_r2.md
+$PY r2_page.py r2/page/index.html    # ear page, then scp to the laptop
+```
+Next: Kamal's ear verdicts on the page decide which cue pairs and grade to trust; only the `cc` tier may go into a shipped model, and CC BY attribution needs the video id (in the manifest). One-cue pool with strong v6 (234 clips) is in `harvest/r2_pool_one_cue.jsonl`, not kept.

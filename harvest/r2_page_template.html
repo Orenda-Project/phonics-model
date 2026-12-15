@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ear sample: harvested sounds (private)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5a6675;--line:#d9dee6;--accent:#1f5fbf;--ok:#1a7f4b;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:860px;margin:auto}h1{font-size:1.3rem;margin:0 0 6px}p.lead{margin:0 0 8px;color:var(--mute)}
+main{max-width:860px;margin:auto;padding:0 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+h2{font-size:1.1rem;margin:0 0 2px}h2 small{color:var(--mute);font-weight:400}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.row:first-of-type{border-top:0}.who{min-width:150px;font-weight:600}.who span{display:block;font-weight:400;color:var(--mute);font-size:.85rem}
+audio{height:40px;max-width:100%}
+label.t{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff}
+label.t input{width:18px;height:18px}label.t:has(input:checked){border-color:var(--accent);background:#eaf1fc;font-weight:600}
+textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;resize:vertical}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line);z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:860px;margin:auto}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:focus-visible,label.t:focus-within,textarea:focus-visible,audio:focus-visible{outline:3px solid #7aa7ec;outline-offset:2px}
+#msg{color:var(--ok)}.none{color:var(--mute)}
+</style></head><body>
+<div class="bar"><button id="copy" type="button">Copy review as text</button><span id="msg" role="status"></span><span id="count" class="none"></span></div>
+<header><h1>Ear sample: sounds found in videos</h1>
+<p class="lead">Private page, for review only. The first player in each box is a good human example. Below it are sounds a machine picked out of videos. The machine can be wrong, so your ear decides.</p>
+<p class="lead">For each clip, tick one: <b>Correct</b> (it is exactly that sound, alone), <b>Wrong</b> (a different sound), <b>Letter name</b> (it says the name of the letter, like "ess"), or <b>Noisy</b> (music, a second voice, a word stuck to it, cut off). Add a comment if you like. Your ticks stay in this browser.</p></header>
+<main id="main"></main>
+<script>
+/*DATA*/
+const KEY="yt-harvest2-review-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};const main=document.getElementById("main");
+const VERD=[["correct","Correct"],["wrong","Wrong"],["letter","Letter name"],["noisy","Noisy"]];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+DATA.forEach((d,si)=>{const s=document.createElement("section");
+ let h=`<h2>${esc(d.sid)} <small>${esc(d.ipa)}, as in "${esc(d.example)}"</small>${d.weak?'<span class="tag">checked first</span>':''}</h2>`;
+ h+=`<div class="row"><div class="who">Good example<span>human, public</span></div>${d.ref?`<audio controls preload="none" src="data:audio/mpeg;base64,${d.ref}"></audio>`:'<span class="none">no example file</span>'}</div>`;
+ if(!d.clips.length)h+='<div class="row"><span class="none">No clips found for this sound yet.</span></div>';
+ d.clips.forEach((c,ci)=>{const k=d.sid+"|"+c.id;const cur=st[k]||{};
+  h+=`<div class="row"><div class="who">Clip ${ci+1}<span>speaker ${esc(c.spk)}</span></div><audio controls preload="none" src="data:audio/mpeg;base64,${c.a}"></audio><div>`+
+  VERD.map(v=>`<label class="t"><input type="radio" name="r${si}_${ci}" data-k="${esc(k)}" value="${v[0]}" ${cur.v===v[0]?"checked":""}>${v[1]}</label>`).join(" ")+
+  `</div><textarea data-c="${esc(k)}" placeholder="Comment (optional)" aria-label="Comment for ${esc(d.sid)} clip ${ci+1}">${esc(cur.c||"")}</textarea></div>`});
+ s.innerHTML=h;main.appendChild(s)});
+main.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=Object.assign(st[k]||{},{v:e.target.value});save();cnt()}});
+main.addEventListener("input",e=>{const k=e.target.dataset.c;if(k){st[k]=Object.assign(st[k]||{},{c:e.target.value});save()}});
+function cnt(){const n=Object.values(st).filter(x=>x.v).length;let t=0;DATA.forEach(d=>t+=d.clips.length);document.getElementById("count").textContent=n+" of "+t+" clips marked"}cnt();
+document.getElementById("copy").onclick=async()=>{const L=["Ear review of harvested sounds"];DATA.forEach(d=>d.clips.forEach(c=>{const x=st[d.sid+"|"+c.id]||{};
+ if(x.v||x.c)L.push(`${d.sid} | ${c.id} | ${c.spk} | ${x.v||"not marked"}${x.c?" | "+x.c.replace(/\s+/g," "):""}`)}));
+ const t=L.join("\n");const m=document.getElementById("msg");
+ try{await navigator.clipboard.writeText(t);m.textContent="Copied "+(L.length-1)+" lines."}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");m.textContent="Copied "+(L.length-1)+" lines."}catch(_){m.textContent="Could not copy. Select the text below."}a.remove()}
+ setTimeout(()=>m.textContent="",4000)};
+</script></body></html>
