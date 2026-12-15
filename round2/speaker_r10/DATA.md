@@ -21,3 +21,8 @@ Text -> phonemes with espeak-ng en-gb (GPL; used offline only to make labels, ne
 - The round-9 public isolated set includes speaker `iso_alice` (75 clips), a voice modelled on ElevenLabs output ("same open decision" per the coordinator). Run A therefore carries that flag too; treat A as public-tier only if Kamal clears iso_alice.
 - Run F adds the 106 ear-approved voice-converted takes (`round2/vc_aug/approved.jsonl`, 107 listed, 1 skipped: sound `ng-k` has no speaker id). Their licence flags: river_voice_open_terms, teacher_derived_converted, elevenlabs_tts_origin (41), gpl_kaggle (4). **Any model trained on them is INTERNAL tier until Kamal decides.** They are mapped to the matching VCTK speaker id (v1..v6 = p225, p236, p266, p226, p243, p263), flag `alone`, each repeated 8x. No approved takes for m, f, zh.
 - `round2/aug_safe/metadata_aug.csv` (another agent) is NOT used.
+
+## Third isolated set (YouTube harvest, added in run J only)
+`harvest/r2/approved.jsonl`: 216 clips (109 ear-correct, 107 unheard with v6 top-1 agreeing with the two-cue label), tier: 180 research (standard YouTube licence) + 36 cc. 29 harvest speakers folded into 3 shared speaker slots (hash of spk), flag alone, 2 rows per clip (432 rows). **Any model trained on these (run J) is INTERNAL only.** Run G is internal too (vc_aug takes). Run A is public-tier except the iso_alice flag above.
+Known gap: no isolated clip of aw-au in any set; no approved clip for m, f, zh in vc_aug.
+Listening-page audio: public human references (public web clips) + synthesized clips from models G and A (VCTK speaker p225, CC BY) + round 9 j9pub (Alice voice, for comparison). The G clips come from an internal-tier model: the page is for Kamal's ear review only, not for publishing.
