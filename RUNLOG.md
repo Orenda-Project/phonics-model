@@ -418,3 +418,7 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 - Relaunched 20:09 (pid 877113). Running at 20:17: K (cuts, 12000), L (cuts+MRD), M, P (no cuts); Q killed by the watchdog at mem 54 GB (relaunches when allowed). GPU 96%, steps ~0.3-0.4 it/s per run.
 - Reboot-proof: user crontab `@reboot sleep 90 && ... queue_overnight.py` installed (crontab works without sudo). Runs resume from their last ckpt by themselves.
 - Critic (scripts/critic10.py) not yet run; decoder test not yet done.
+
+### Loop state 20:55 PKT (round 1)
+- Running on spark: K (cuts, 12000), R (K + fricative rows x3, 8000), L (cuts+MRD), M (no cuts). Critic table per snapshot: `bash scripts/crit.sh res/<RUN><STEP>_iso_v03 TAG` -> res/critic_TAG.tsv. Best machine so far still G3000 / J1000 (34/31); K1000 30/28. UTMOS ratio r9 0.75, G3000 0.89, J2000 0.95, K1000 0.94. Decoder is not the bottleneck (reconstruction 39/47 vs 31/47 text-generated).
+- Next: critic each 1000-step snapshot of K and R, compare R vs K at equal steps; next change per the gap named. Do not restart queue with pkill -f / grep patterns that match my own ssh command (killed it once; restarted).
