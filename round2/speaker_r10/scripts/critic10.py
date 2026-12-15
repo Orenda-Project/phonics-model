@@ -10,7 +10,7 @@ for s in "stop-p stop-b stop-t stop-d stop-ck stop-g stop-j digraph-ch".split():
 for s in "cons-f cons-s digraph-sh digraph-th-quiet cons-h extra-x".split(): CLS[s] = "unvoiced_fric"
 for s in "cons-v cons-z digraph-zh digraph-th-voiced".split(): CLS[s] = "voiced_fric"
 for s in "cons-m cons-n digraph-ng cons-l cons-r cons-w cons-y extra-qu".split(): CLS[s] = "nasal_liquid_glide"
-EAR_OK = set("stop-b stop-t stop-d stop-j digraph-ch cons-y extra-x cons-m cons-n short-a short-e short-i short-o short-u short-oo long-a long-e long-i long-o long-oo aw-au oi-oy ow-ou r-ar r-or r-er r-ear schwa r-ure".split())
+W18 = set("stop-p stop-ck stop-g cons-w extra-qu cons-f cons-s digraph-sh digraph-th-quiet cons-v cons-z digraph-th-voiced digraph-zh cons-h digraph-ng cons-l cons-r r-air".split())
 def load(p):
     y, sr = sf.read(p, dtype="float32"); y = y.mean(1) if y.ndim > 1 else y
     return librosa.resample(y, orig_sr=sr, target_sr=22050) if sr != 22050 else y
@@ -55,7 +55,7 @@ for sid in sids:
     if fm["dur"] < 0.6 * fr_["dur"]: fl.append("too short")
     if cl in ("stop", "unvoiced_fric") and fm["voiced"] - fr_["voiced"] > 0.3: fl.append("buzzy")
     if cl == "voiced_fric" and fm["hnr"] > fr_["hnr"] + 8 and fm["hi6"] < 0.5 * fr_["hi6"]: fl.append("buzzy")
-    if fm["tail_db"] > -12 or fm["head_db"] > -6: fl.append("cut off")
+    if fm["tail_db"] > fr_["tail_db"] + 8 or fm["head_db"] > fr_["head_db"] + 8: fl.append("cut off")
     if cl in ("stop", "unvoiced_fric", "voiced_fric") and fm["late_voiced"] > 0.6 and fr_["late_voiced"] < 0.3: fl.append("added vowel")
     if fm["floor_db"] > fr_["floor_db"] + 12: fl.append("noise")
     if cl in ("vowel", "nasal_liquid_glide") and fm["f0std"] < 0.5 * max(fr_["f0std"], 0.3) and fm["f0jit"] < 0.5 * fr_["f0jit"]: fl.append("robotic (flat f0)")
@@ -80,8 +80,8 @@ if gaps:
     fr_, n, t, c, f = max(gaps); print(f"BIGGEST GAP: {c} / {f} ({n} of {t} sounds)")
 mm = [r["mos"] for r in rows if r["mos"] == r["mos"]]
 if mm: print("MOS model mean %.2f vs reference %.2f (ratio %.2f)" % (np.mean(mm), np.mean([r["mosref"] for r in rows]), np.mean(mm) / np.mean([r["mosref"] for r in rows])))
-ok = [(r["sid"] in EAR_OK, r["v6"]) for r in rows if r["v6"] == r["v6"]]
+ok = [(r["sid"] not in W18, r["v6"]) for r in rows if r["v6"] == r["v6"]]
 if ok and len({a for a, _ in ok}) == 2:
     from itertools import product
     pos = [v for a, v in ok if a]; neg = [v for a, v in ok if not a]; auc = np.mean([(p > q) + 0.5 * (p == q) for p, q in product(pos, neg)])
-    print(f"calibration (only meaningful for round-9 clips): v6 vs ear labels AUC {auc:.2f}; critic 'no wrong-sound flag' agrees with ear on {np.mean([((('wrong sound' not in r['faults']) == (r['sid'] in EAR_OK))) for r in rows]):.2f}")
+    print(f"calibration (only meaningful for round-9 clips): v6 vs ear labels AUC {auc:.2f}; critic 'no wrong-sound flag' agrees with ear on {np.mean([((('wrong sound' not in r['faults']) == (r['sid'] not in W18))) for r in rows]):.2f}")
