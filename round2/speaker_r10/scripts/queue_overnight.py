@@ -90,13 +90,14 @@ Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_S
     rs = {r: last_step(r) for r in ["A", "B", "C", "G", "H", "J", "K", "KB", "KC", "KD", "L", "M", "N"] if os.path.isdir(f"runs/{r}")}
     open("OVERNIGHT_STATUS.md", "w").write("# Overnight status (queue)\nRuns and last checkpoint step: %s\nFailed stages: %s\nTop checkpoints by machine score:\n| tag | score | ckpt |\n|---|---|---|\n%s\n\nPer-snapshot table: `bash /tmp/summ_r10.sh`-style summary of logs/snap_*.tsv. Final wavs: res/final_page_wavs/. HF folder: hf_ready/ (push from the laptop; token never on spark).\n" % (rs, st["failed"], "\n".join(lines)))
     log("FINAL done"); sys.exit(0)
+PREV = [99.0]; LAST = [0.0]
 log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
 while True:
     try:
         if time.time() >= DEADLINE: finalize()
         if not st["pre"] or (not st["built"] and os.path.exists(f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv")): build()  # no-cuts data at once; rebuild with cuts when the csv lands
-        m, fg = mem(), foreign_gb(); run = running()
-        allowed = 1 if (fg > 8 or m < 40) else 2 if (fg > 1.5 or m < 50) else 4 if m >= 60 else 3
+        m, fg = mem(), foreign_gb(); run = running(); m_eff = max(m, PREV[0]); PREV[0] = m  # one low reading (a run starting up) does not kill anything
+        allowed = 1 if (fg > 8 or m_eff < 40) else 2 if (fg > 1.5 or m_eff < 44) else 3 if m_eff < 50 else 4
         # J: let it continue to 3000 (flat by rule afterwards) then stop
         if "J" in run and last_step("J") >= 3000 and os.path.exists("exports/J_3000.done"): kill_run("J", run["J"]); run.pop("J")
         # build priority list
@@ -117,14 +118,14 @@ while True:
             r = order[-1]; kill_run(r, run[r]); run.pop(r)
         nrun = len(run)
         for w in want:
-            if nrun >= allowed or w in run: continue
+            if nrun >= allowed or w in run or time.time() - LAST[0] < 360: continue  # stagger launches: startup spikes memory
             if m - 12 < 40: break
             if w in VARS: csv, steps, lr, extra = VARS[w]
             else: csv, steps, lr = "metadata_K.csv", main[1], main[2]; extra = ""
             b = best()
             base = f"{S}/{b[0][1]}" if b else f"{S}/runs/G/ckpts/step3000.ckpt"
             if w in VARS and "K" in [x for x in want]: pass
-            try: launch(w, csv, base, steps, lr, extra); nrun += 1; m -= 12
+            try: launch(w, csv, base, steps, lr, extra); nrun += 1; m -= 12; LAST[0] = time.time()
             except Exception as e: st["failed"].append(w); save(); log("launch fail", w, e)
         # crashed run detection: wanted, not running, was launched > 20 min ago without new ckpt -> skip after 3 relaunches
         # watchers for running runs

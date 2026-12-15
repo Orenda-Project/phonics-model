@@ -422,3 +422,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 ### Loop state 20:55 PKT (round 1)
 - Running on spark: K (cuts, 12000), R (K + fricative rows x3, 8000), L (cuts+MRD), M (no cuts). Critic table per snapshot: `bash scripts/crit.sh res/<RUN><STEP>_iso_v03 TAG` -> res/critic_TAG.tsv. Best machine so far still G3000 / J1000 (34/31); K1000 30/28. UTMOS ratio r9 0.75, G3000 0.89, J2000 0.95, K1000 0.94. Decoder is not the bottleneck (reconstruction 39/47 vs 31/47 text-generated).
 - Next: critic each 1000-step snapshot of K and R, compare R vs K at equal steps; next change per the gap named. Do not restart queue with pkill -f / grep patterns that match my own ssh command (killed it once; restarted).
+
+### Loop state 21:45 PKT
+- K at 4000, R at 1000, L at 500 (relaunched after flapping). critdog.sh (spark, detached) writes logs/critic_log.txt for each new iso_v03 snapshot; queue restart script scripts/restartq.sh (kills by awk on args, never pkill -f). Compare R vs K at equal steps; critic gap so far: voiced fricatives (zh, th-voiced, v), v6 ~0, vowels flagged robotic everywhere (flag not discriminative).
