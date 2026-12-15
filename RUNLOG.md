@@ -428,3 +428,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 23:40 PKT
 - K at 9500 (plateau on v6, UTMOS ratio 0.98 at K9000). Foreign GPU job 25.6 GB present, queue allows 1 run. R stopped at 1000, L 500, M 0; they resume from ckpt when allowed. Best by machine still G3000/J1000/K8000 (33). Next: KB..KD chain after K12000, critic on each; finalize at 11:00 writes hf_ready.
+
+### Loop state 23:50 PKT (lead plan: text-side fixes)
+- S running (dedicated symbols, base runs/S/base_K8000_sym.ckpt, csv data/mix/metadata_S.csv); S2 (metadata_S2.csv: voiced-fricative cuts as isolated + drop bad originals) queued next. K stopped at 9500 (resumable). Scripts: build_S10.py, build_S2.py, trainchk.py, killrun.sh. After S3000 critic vs K3000: kill S via scripts/killrun.sh S and let S2 run.
