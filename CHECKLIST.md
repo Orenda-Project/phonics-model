@@ -106,6 +106,7 @@ Two models: the speaker says the sound, the listener hears a child and says if i
 - [x] D2 Listener v6 (done 2026-12-12: target NOT met, 67% correct accepted; tiny students worse than v5 tiny, keep v5 tiny in app): clean the test set, more real isolated speakers from open sources, letter-name and noise negatives; output `round2/listener_v6/RESULTS.md`
 - [x] D2b Listener v7 tiny (done 2026-12-14: stricter, much better on phone audio and wrong clips, but accepts fewer clean correct clips than v5 tiny; target not met)
 - [ ] D2c Listener v8: raise accept on correct clips without losing strictness (longer run D, combined child+phone verifier, Chaski added-vowel clips as negatives)
+- [x] D6 Overnight close-out 2026-12-15: all 6 speaker stages scored (no public stage beats j9pub beyond noise), tiny listener F and X1 exported (default F), F/X1 + j9pub export + internal j9int and v8 teacher T2_12 uploaded to private HF (`listener/tiny`, `speaker/tiny_r9_public`, `internal/`). Machine scores only. Proof: RUNLOG 2026-12-15 afternoon, `round2/speaker_r9/RESULTS.md` section 10
 - [ ] D3 Cross-test again with the new listener and new speakers; upload both to HF; loop while scores still move
 
 ## Future: reading listener (Kamal, 2026-12-14)

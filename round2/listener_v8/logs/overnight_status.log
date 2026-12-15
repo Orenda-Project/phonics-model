@@ -1,0 +1,215 @@
+2026-12-14 20:53:31 runner_start pid=3625452 deadline=2026-12-15 11:00
+2026-12-14 20:53:31 dry_start stage=T1
+2026-12-14 20:54:26 segment_done stage=dry_T1 step=29
+2026-12-14 20:54:31 dry_end stage=T1 exit=0 ok=True
+2026-12-14 20:54:31 seg_start stage=T1 seg_end=2000 total=6000 attempt=0
+2026-12-14 21:04:06 ckpt stage=T1 step=500 s_per_step=1.13
+2026-12-14 21:15:46 ckpt stage=T1 step=1000 s_per_step=1.26
+2026-12-14 21:27:21 ckpt stage=T1 step=1500 s_per_step=1.31
+2026-12-14 21:39:42 ckpt stage=T1 step=2000 s_per_step=1.35
+2026-12-14 21:39:53 segment_done stage=T1 step=2000
+2026-12-14 21:39:57 seg_end stage=T1 exit=0 step=2000 minutes=45
+2026-12-14 21:39:57 verify_start stage=T1 step=2000
+2026-12-14 21:39:58 verify_end stage=T1 step=2000 exit=1
+2026-12-14 21:39:58 seg_start stage=T1 seg_end=4000 total=6000 attempt=0
+2026-12-14 21:40:12 seg_end stage=T1 exit=1 step=2000 minutes=0
+2026-12-14 21:40:12 seg_crashed_retry stage=T1
+2026-12-14 21:41:12 seg_start stage=T1 seg_end=4000 total=6000 attempt=1
+2026-12-14 21:41:25 seg_end stage=T1 exit=1 step=2000 minutes=0
+2026-12-14 21:41:25 seg_crashed_retry stage=T1
+2026-12-14 21:42:25 seg_start stage=T1 seg_end=4000 total=6000 attempt=2
+2026-12-14 21:42:38 seg_end stage=T1 exit=1 step=2000 minutes=0
+2026-12-14 21:42:38 seg_crashed_retry stage=T1
+2026-12-14 21:43:38 seg_start stage=T1 seg_end=6000 total=6000 attempt=0
+2026-12-14 21:43:52 seg_end stage=T1 exit=1 step=2000 minutes=0
+2026-12-14 21:43:52 seg_crashed_retry stage=T1
+2026-12-14 21:44:52 seg_start stage=T1 seg_end=6000 total=6000 attempt=1
+2026-12-14 21:45:05 seg_end stage=T1 exit=1 step=2000 minutes=0
+2026-12-14 21:45:05 seg_crashed_retry stage=T1
+2026-12-14 21:46:05 seg_start stage=T1 seg_end=6000 total=6000 attempt=2
+2026-12-14 21:46:19 seg_end stage=T1 exit=1 step=2000 minutes=0
+2026-12-14 21:46:19 seg_crashed_retry stage=T1
+2026-12-14 21:47:19 dry_start stage=T2_1
+2026-12-14 21:48:23 segment_done stage=dry_T2_1 step=29
+2026-12-14 21:48:28 dry_end stage=T2_1 exit=0 ok=True
+2026-12-14 21:48:28 seg_start stage=T2_1 seg_end=2000 total=2000 attempt=0
+2026-12-14 22:00:53 ckpt stage=T2_1 step=500 s_per_step=1.47
+2026-12-14 22:13:04 ckpt stage=T2_1 step=1000 s_per_step=1.46
+2026-12-14 22:25:13 ckpt stage=T2_1 step=1500 s_per_step=1.46
+2026-12-14 22:37:23 ckpt stage=T2_1 step=2000 s_per_step=1.46
+2026-12-14 22:37:34 segment_done stage=T2_1 step=2000
+2026-12-14 22:37:38 seg_end stage=T2_1 exit=0 step=2000 minutes=49
+2026-12-14 22:37:38 verify_start stage=T2_1 step=2000
+2026-12-14 22:37:39 verify_end stage=T2_1 step=2000 exit=1
+2026-12-14 22:37:39 dry_start stage=T2_2
+2026-12-14 22:38:45 segment_done stage=dry_T2_2 step=29
+2026-12-14 22:38:50 dry_end stage=T2_2 exit=0 ok=True
+2026-12-14 22:38:50 seg_start stage=T2_2 seg_end=2000 total=2000 attempt=0
+2026-12-14 22:51:19 ckpt stage=T2_2 step=500 s_per_step=1.47
+2026-12-14 23:03:28 ckpt stage=T2_2 step=1000 s_per_step=1.46
+2026-12-14 23:14:53 ckpt stage=T2_2 step=1500 s_per_step=1.43
+2026-12-14 23:26:37 ckpt stage=T2_2 step=2000 s_per_step=1.43
+2026-12-14 23:26:47 segment_done stage=T2_2 step=2000
+2026-12-14 23:26:52 seg_end stage=T2_2 exit=0 step=2000 minutes=48
+2026-12-14 23:26:52 verify_start stage=T2_2 step=2000
+2026-12-14 23:26:53 verify_end stage=T2_2 step=2000 exit=1
+2026-12-14 23:26:53 dry_start stage=T2_3
+2026-12-14 23:27:58 segment_done stage=dry_T2_3 step=29
+2026-12-14 23:28:03 dry_end stage=T2_3 exit=0 ok=True
+2026-12-14 23:28:03 seg_start stage=T2_3 seg_end=2000 total=2000 attempt=0
+2026-12-14 23:40:12 ckpt stage=T2_3 step=500 s_per_step=1.44
+2026-12-14 23:52:09 ckpt stage=T2_3 step=1000 s_per_step=1.43
+2026-12-15 00:04:04 ckpt stage=T2_3 step=1500 s_per_step=1.43
+2026-12-15 00:15:23 ckpt stage=T2_3 step=2000 s_per_step=1.41
+2026-12-15 00:15:34 segment_done stage=T2_3 step=2000
+2026-12-15 00:15:38 seg_end stage=T2_3 exit=0 step=2000 minutes=48
+2026-12-15 00:15:38 verify_start stage=T2_3 step=2000
+2026-12-15 00:15:39 verify_end stage=T2_3 step=2000 exit=1
+2026-12-15 00:15:39 dry_start stage=T2_4
+2026-12-15 00:16:44 segment_done stage=dry_T2_4 step=29
+2026-12-15 00:16:48 dry_end stage=T2_4 exit=0 ok=True
+2026-12-15 00:16:48 seg_start stage=T2_4 seg_end=2000 total=2000 attempt=0
+2026-12-15 00:29:00 ckpt stage=T2_4 step=500 s_per_step=1.44
+2026-12-15 00:40:58 ckpt stage=T2_4 step=1000 s_per_step=1.44
+2026-12-15 00:52:57 ckpt stage=T2_4 step=1500 s_per_step=1.44
+2026-12-15 01:04:57 ckpt stage=T2_4 step=2000 s_per_step=1.44
+2026-12-15 01:05:08 segment_done stage=T2_4 step=2000
+2026-12-15 01:05:12 seg_end stage=T2_4 exit=0 step=2000 minutes=48
+2026-12-15 01:05:12 verify_start stage=T2_4 step=2000
+2026-12-15 01:05:14 verify_end stage=T2_4 step=2000 exit=1
+2026-12-15 01:05:14 dry_start stage=T2_5
+2026-12-15 01:06:20 segment_done stage=dry_T2_5 step=29
+2026-12-15 01:06:25 dry_end stage=T2_5 exit=0 ok=True
+2026-12-15 01:06:25 seg_start stage=T2_5 seg_end=2000 total=2000 attempt=0
+2026-12-15 01:18:39 ckpt stage=T2_5 step=500 s_per_step=1.45
+2026-12-15 01:30:41 ckpt stage=T2_5 step=1000 s_per_step=1.44
+2026-12-15 01:42:43 ckpt stage=T2_5 step=1500 s_per_step=1.44
+2026-12-15 01:54:48 ckpt stage=T2_5 step=2000 s_per_step=1.45
+2026-12-15 01:55:01 segment_done stage=T2_5 step=2000
+2026-12-15 01:55:05 seg_end stage=T2_5 exit=0 step=2000 minutes=49
+2026-12-15 01:55:05 verify_start stage=T2_5 step=2000
+2026-12-15 01:55:06 verify_end stage=T2_5 step=2000 exit=1
+2026-12-15 01:55:06 dry_start stage=T2_6
+2026-12-15 01:56:14 segment_done stage=dry_T2_6 step=29
+2026-12-15 01:56:19 dry_end stage=T2_6 exit=0 ok=True
+2026-12-15 01:56:19 seg_start stage=T2_6 seg_end=2000 total=2000 attempt=0
+2026-12-15 02:08:36 ckpt stage=T2_6 step=500 s_per_step=1.45
+2026-12-15 02:20:39 ckpt stage=T2_6 step=1000 s_per_step=1.45
+2026-12-15 02:32:42 ckpt stage=T2_6 step=1500 s_per_step=1.45
+2026-12-15 02:44:45 ckpt stage=T2_6 step=2000 s_per_step=1.45
+2026-12-15 02:44:57 segment_done stage=T2_6 step=2000
+2026-12-15 02:45:02 seg_end stage=T2_6 exit=0 step=2000 minutes=49
+2026-12-15 02:45:02 verify_start stage=T2_6 step=2000
+2026-12-15 02:45:03 verify_end stage=T2_6 step=2000 exit=1
+2026-12-15 02:45:03 dry_start stage=T2_7
+2026-12-15 02:46:10 segment_done stage=dry_T2_7 step=29
+2026-12-15 02:46:15 dry_end stage=T2_7 exit=0 ok=True
+2026-12-15 02:46:15 seg_start stage=T2_7 seg_end=2000 total=2000 attempt=0
+2026-12-15 02:58:17 ckpt stage=T2_7 step=500 s_per_step=1.42
+2026-12-15 03:10:19 ckpt stage=T2_7 step=1000 s_per_step=1.43
+2026-12-15 03:22:21 ckpt stage=T2_7 step=1500 s_per_step=1.44
+2026-12-15 03:34:25 ckpt stage=T2_7 step=2000 s_per_step=1.44
+2026-12-15 03:34:37 segment_done stage=T2_7 step=2000
+2026-12-15 03:34:41 seg_end stage=T2_7 exit=0 step=2000 minutes=48
+2026-12-15 03:34:41 verify_start stage=T2_7 step=2000
+2026-12-15 03:34:43 verify_end stage=T2_7 step=2000 exit=1
+2026-12-15 03:34:43 dry_start stage=T2_8
+2026-12-15 03:35:50 segment_done stage=dry_T2_8 step=29
+2026-12-15 03:35:55 dry_end stage=T2_8 exit=0 ok=True
+2026-12-15 03:35:55 seg_start stage=T2_8 seg_end=2000 total=2000 attempt=0
+2026-12-15 03:48:07 ckpt stage=T2_8 step=500 s_per_step=1.44
+2026-12-15 03:58:16 ckpt stage=T2_8 step=1000 s_per_step=1.33
+2026-12-15 04:07:19 ckpt stage=T2_8 step=1500 s_per_step=1.25
+2026-12-15 04:15:33 ckpt stage=T2_8 step=2000 s_per_step=1.18
+2026-12-15 04:15:44 segment_done stage=T2_8 step=2000
+2026-12-15 04:15:48 seg_end stage=T2_8 exit=0 step=2000 minutes=40
+2026-12-15 04:15:48 verify_start stage=T2_8 step=2000
+2026-12-15 04:15:49 verify_end stage=T2_8 step=2000 exit=1
+2026-12-15 04:15:49 dry_start stage=T2_9
+2026-12-15 04:16:33 segment_done stage=dry_T2_9 step=29
+2026-12-15 04:16:38 dry_end stage=T2_9 exit=0 ok=True
+2026-12-15 04:16:38 seg_start stage=T2_9 seg_end=2000 total=2000 attempt=0
+2026-12-15 04:25:45 ckpt stage=T2_9 step=500 s_per_step=1.08
+2026-12-15 04:34:51 ckpt stage=T2_9 step=1000 s_per_step=1.08
+2026-12-15 04:43:57 ckpt stage=T2_9 step=1500 s_per_step=1.09
+2026-12-15 04:52:46 ckpt stage=T2_9 step=2000 s_per_step=1.08
+2026-12-15 04:52:58 segment_done stage=T2_9 step=2000
+2026-12-15 04:53:02 seg_end stage=T2_9 exit=0 step=2000 minutes=36
+2026-12-15 04:53:02 verify_start stage=T2_9 step=2000
+2026-12-15 04:53:04 verify_end stage=T2_9 step=2000 exit=1
+2026-12-15 04:53:04 dry_start stage=T2_10
+2026-12-15 04:53:59 segment_done stage=dry_T2_10 step=29
+2026-12-15 04:54:03 dry_end stage=T2_10 exit=0 ok=True
+2026-12-15 04:54:03 seg_start stage=T2_10 seg_end=2000 total=2000 attempt=0
+2026-12-15 05:03:24 ckpt stage=T2_10 step=500 s_per_step=1.1
+2026-12-15 05:12:32 ckpt stage=T2_10 step=1000 s_per_step=1.1
+2026-12-15 05:21:39 ckpt stage=T2_10 step=1500 s_per_step=1.1
+2026-12-15 05:30:47 ckpt stage=T2_10 step=2000 s_per_step=1.1
+2026-12-15 05:30:59 segment_done stage=T2_10 step=2000
+2026-12-15 05:31:03 seg_end stage=T2_10 exit=0 step=2000 minutes=37
+2026-12-15 05:31:03 verify_start stage=T2_10 step=2000
+2026-12-15 05:31:04 verify_end stage=T2_10 step=2000 exit=1
+2026-12-15 05:31:04 dry_start stage=T2_11
+2026-12-15 05:32:00 segment_done stage=dry_T2_11 step=29
+2026-12-15 05:32:04 dry_end stage=T2_11 exit=0 ok=True
+2026-12-15 05:32:04 seg_start stage=T2_11 seg_end=2000 total=2000 attempt=0
+2026-12-15 05:41:22 ckpt stage=T2_11 step=500 s_per_step=1.1
+2026-12-15 05:50:04 ckpt stage=T2_11 step=1000 s_per_step=1.07
+2026-12-15 05:58:00 ckpt stage=T2_11 step=1500 s_per_step=1.03
+2026-12-15 06:07:05 ckpt stage=T2_11 step=2000 s_per_step=1.05
+2026-12-15 06:07:16 segment_done stage=T2_11 step=2000
+2026-12-15 06:07:20 seg_end stage=T2_11 exit=0 step=2000 minutes=35
+2026-12-15 06:07:20 verify_start stage=T2_11 step=2000
+2026-12-15 06:07:22 verify_end stage=T2_11 step=2000 exit=1
+2026-12-15 06:07:22 dry_start stage=T2_12
+2026-12-15 06:08:17 segment_done stage=dry_T2_12 step=29
+2026-12-15 06:08:22 dry_end stage=T2_12 exit=0 ok=True
+2026-12-15 06:08:22 seg_start stage=T2_12 seg_end=2000 total=2000 attempt=0
+2026-12-15 06:17:42 ckpt stage=T2_12 step=500 s_per_step=1.1
+2026-12-15 06:26:32 ckpt stage=T2_12 step=1000 s_per_step=1.08
+2026-12-15 06:35:39 ckpt stage=T2_12 step=1500 s_per_step=1.08
+2026-12-15 06:44:45 ckpt stage=T2_12 step=2000 s_per_step=1.09
+2026-12-15 06:44:57 segment_done stage=T2_12 step=2000
+2026-12-15 06:45:01 seg_end stage=T2_12 exit=0 step=2000 minutes=37
+2026-12-15 06:45:01 verify_start stage=T2_12 step=2000
+2026-12-15 06:45:02 verify_end stage=T2_12 step=2000 exit=1
+2026-12-15 06:45:02 dry_start stage=T2_13
+2026-12-15 06:45:58 segment_done stage=dry_T2_13 step=29
+2026-12-15 06:46:03 dry_end stage=T2_13 exit=0 ok=True
+2026-12-15 06:46:03 seg_start stage=T2_13 seg_end=2000 total=2000 attempt=0
+2026-12-15 06:55:23 ckpt stage=T2_13 step=500 s_per_step=1.1
+2026-12-15 07:04:28 ckpt stage=T2_13 step=1000 s_per_step=1.09
+2026-12-15 07:14:17 ckpt stage=T2_13 step=1500 s_per_step=1.12
+2026-12-15 07:25:45 ckpt stage=T2_13 step=2000 s_per_step=1.19
+2026-12-15 07:25:56 segment_done stage=T2_13 step=2000
+2026-12-15 07:26:01 seg_end stage=T2_13 exit=0 step=2000 minutes=40
+2026-12-15 07:26:01 verify_start stage=T2_13 step=2000
+2026-12-15 07:55:13 verify_end stage=T2_13 step=2000 exit=0
+2026-12-15 07:55:19 eval_done stage=T2_13 step=2000 m3=M3 | T1c clean acc 71 wa 5 | T1c phone-sim acc 51 wa 6 | Chaski LOSO acc 57 wa 15 | NN acc 72 wa 11
+2026-12-15 07:55:19 dry_start stage=T2_14
+2026-12-15 07:56:23 segment_done stage=dry_T2_14 step=29
+2026-12-15 07:56:28 dry_end stage=T2_14 exit=0 ok=True
+2026-12-15 07:56:28 seg_start stage=T2_14 seg_end=2000 total=2000 attempt=0
+2026-12-15 08:08:26 ckpt stage=T2_14 step=500 s_per_step=1.41
+2026-12-15 08:19:46 ckpt stage=T2_14 step=1000 s_per_step=1.39
+2026-12-15 08:31:37 ckpt stage=T2_14 step=1500 s_per_step=1.4
+2026-12-15 08:43:10 ckpt stage=T2_14 step=2000 s_per_step=1.4
+2026-12-15 08:43:22 segment_done stage=T2_14 step=2000
+2026-12-15 08:43:26 seg_end stage=T2_14 exit=0 step=2000 minutes=47
+2026-12-15 08:43:26 verify_start stage=T2_14 step=2000
+2026-12-15 09:13:49 verify_end stage=T2_14 step=2000 exit=0
+2026-12-15 09:13:55 eval_done stage=T2_14 step=2000 m3=M3 | T1c clean acc 68 wa 5 | T1c phone-sim acc 51 wa 6 | Chaski LOSO acc 57 wa 16 | NN acc 72 wa 11
+2026-12-15 09:13:55 dry_start stage=T2_15
+2026-12-15 09:15:00 segment_done stage=dry_T2_15 step=29
+2026-12-15 09:15:05 dry_end stage=T2_15 exit=0 ok=True
+2026-12-15 09:15:05 seg_start stage=T2_15 seg_end=2000 total=2000 attempt=0
+2026-12-15 09:26:49 ckpt stage=T2_15 step=500 s_per_step=1.39
+2026-12-15 09:37:32 ckpt stage=T2_15 step=1000 s_per_step=1.34
+2026-12-15 09:47:37 ckpt stage=T2_15 step=1500 s_per_step=1.29
+2026-12-15 09:56:50 ckpt stage=T2_15 step=2000 s_per_step=1.25
+2026-12-15 09:57:01 segment_done stage=T2_15 step=2000
+2026-12-15 09:57:06 seg_end stage=T2_15 exit=0 step=2000 minutes=42
+2026-12-15 09:57:06 verify_start stage=T2_15 step=2000
+2026-12-15 10:20:58 verify_end stage=T2_15 step=2000 exit=0
+2026-12-15 10:21:04 eval_done stage=T2_15 step=2000 m3=M3 | T1c clean acc 67 wa 5 | T1c phone-sim acc 51 wa 6 | Chaski LOSO acc 55 wa 15 | NN acc 72 wa 11
+2026-12-15 10:21:04 runner_end reason=deadline_or_no_time

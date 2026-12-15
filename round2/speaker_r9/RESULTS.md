@@ -107,3 +107,20 @@ Runs one stage at a time until 2026-12-15 11:00 PKT: `j9pub` (done) -> `vint` (i
 
 ## Files
 `scripts/`: `cs9.py`, `mk_sets9.py`, `mel8.py`, `bigb9.py`, `train_vocbb9.py`, `train_ac9.py`, `synth9.py`, `eval9.sh`, `evalv9.sh`, `score9.sh`, `agg9.py`, `persound9.py`, `hiband9.py`, `meter9.py`, `audit_targets9.py`, `mk_webval9.py`, `export9.py`, `collect9.py`, `overnight_queue.sh`, copies of the round 8 helpers. `res/`: tables, per-clip scores, audit, status log (no audio).
+
+## 10. Overnight stages scored (2026-12-15; machine scores, nobody has listened)
+
+Same listener (v6, 10% verifier), same 5 voices x 47 sounds, same synthesis (`score_overnight.sh`, `pool9.py`; tables in `res/pool_overnight.md`, `res/persound_overnight_focus.md`, per-clip `res/s6_*`). `vint` (internal vocoder alone, 3000 steps) is a vocoder, not a speaker: not scored as one. Snapshots (`*_s1500`, `_s4500` etc.) were not scored.
+
+| stage | data tier | steps | v6 verifier-ok (se about 0.025) | v6 top-1 | ok diff vs j9pub (paired) |
+|---|---|---|---|---|---|
+| j9pub | public | 9000 | 0.166 | 0.243 | |
+| j9pub_x1 | public | +3000 | 0.191 | 0.281 | +0.026 +/- 0.018 |
+| j9pub_x2 | public | +6000 | 0.191 | 0.268 | +0.026 +/- 0.019 |
+| j9pub_x3 | public | +9000 | 0.187 | 0.260 | +0.021 +/- 0.019 |
+| j9pub_x4 | public | +12000 | 0.196 | 0.285 | +0.030 +/- 0.020 |
+| j9pub_x5 | public | +15000 | 0.196 | 0.247 | +0.030 +/- 0.020 |
+| j9int | INTERNAL | 8000 | 0.221 | 0.345 | +0.055 +/- 0.030 |
+
+**Verdict: no public overnight stage beats j9pub by more than noise** (best x4/x5: +0.03 ok, 1.5 standard errors; x4 top-1 +0.043 +/- 0.024). Extensions are flat from x1 on. The internal j9int is the only row near significance (+1.8 se ok, +3.2 se top-1) and it cannot ship. Export therefore stays `speaker_tiny/export/final9_public` (j9pub). Still wrong in all 5 voices (ok 0/5): g, quiet th, voiced th, long oo, qu, ng (x1-x5: ng 0/5 except x5), l (x5 1/5), r-air, short oo, short e, b, ck, z, f, s... (x4: 27 sounds at 0/5; j9pub 28; j9int 23). v is ok in 1-3 of 5 voices for x1-x5; zh 0/5 in every public stage, 3/5 in j9int (but j9int loses v: 1/5, p 0.06).
+Listening page for the ear: `listen_cfg_r9b.json` built with `scripts/build_review_page_r9b.py` (mp3 mono, Correct/Wrong): per sound a public real web reference first, then j9pub_x4, then j9pub. Built page and audio are kept outside git.

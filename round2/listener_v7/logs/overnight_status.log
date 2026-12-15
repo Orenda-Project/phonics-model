@@ -1,0 +1,44 @@
+2026-12-14 17:25:11 queue_start pid=3330489 deadline=2026-12-15 11:00
+2026-12-14 18:15:13 F2_ended step=6000
+2026-12-14 18:17:55 eval_done stage=F score_T1c_accept_at_le10wrong=0.5063157894736842
+2026-12-14 18:17:55 init_choice best=F E=0.47368421052631576 F=0.5063157894736842
+2026-12-14 18:17:55 dry_start stage=G
+2026-12-14 18:19:17 dry_end stage=G exit=0 ok=True
+2026-12-14 18:19:17 stage_start stage=G attempt=0 from_step=0 to_step=6000 est_end=21:19
+2026-12-14 20:19:02 stage_end stage=G exit=0 step=6000 last=step_6000/6000_1mb:1.644_3mb:1.573_5mb:1.571_7166s minutes=120
+2026-12-14 20:21:38 eval_done stage=G score_T1c_accept_at_le10wrong=0.48
+2026-12-14 20:21:38 dry_start stage=H
+2026-12-14 20:22:19 dry_end stage=H exit=0 ok=True
+2026-12-14 20:22:19 stage_start stage=H attempt=0 from_step=0 to_step=10000 est_end=01:22
+2026-12-15 00:10:18 stage_end stage=H exit=0 step=10000 last=step_10000/10000_5mb:1.526_13665s minutes=228
+2026-12-15 00:11:30 eval_done stage=H score_T1c_accept_at_le10wrong=0.48
+2026-12-15 00:11:30 dry_start stage=I
+2026-12-15 00:12:52 dry_end stage=I exit=0 ok=True
+2026-12-15 00:12:52 stage_start stage=I attempt=0 from_step=0 to_step=8000 est_end=04:12
+2026-12-15 04:13:46 stage_end stage=I exit=0 step=8000 last=step_8000/8000_1mb:1.599_3mb:1.517_5mb:1.525_14433s minutes=241
+2026-12-15 04:16:30 eval_done stage=I score_T1c_accept_at_le10wrong=0.5263157894736842
+2026-12-15 04:16:30 extend stage=X1 from_run=I steps=4000 score=0.5263157894736842
+2026-12-15 04:16:30 dry_start stage=X1
+2026-12-15 04:17:28 dry_end stage=X1 exit=0 ok=True
+2026-12-15 04:17:28 stage_start stage=X1 attempt=0 from_step=0 to_step=4000 est_end=06:17
+2026-12-15 05:49:05 stage_end stage=X1 exit=0 step=4000 last=step_4000/4000_1mb:1.590_3mb:1.516_5mb:1.527_5478s minutes=92
+2026-12-15 05:51:43 eval_done stage=X1 score_T1c_accept_at_le10wrong=0.5657894736842105
+2026-12-15 05:51:43 extend stage=X2 from_run=X1 steps=4000 score=0.5657894736842105
+2026-12-15 05:51:44 dry_start stage=X2
+2026-12-15 05:52:49 dry_end stage=X2 exit=0 ok=True
+2026-12-15 05:52:49 stage_start stage=X2 attempt=0 from_step=0 to_step=4000 est_end=07:52
+2026-12-15 07:28:54 stage_end stage=X2 exit=0 step=4000 last=step_4000/4000_1mb:1.600_3mb:1.525_5mb:1.530_5747s minutes=96
+2026-12-15 07:31:29 eval_done stage=X2 score_T1c_accept_at_le10wrong=0.5526315789473685
+2026-12-15 07:31:29 extend stage=X3 from_run=X1 steps=4000 score=0.5657894736842105
+2026-12-15 07:31:29 dry_start stage=X3
+2026-12-15 07:32:45 dry_end stage=X3 exit=0 ok=True
+2026-12-15 07:32:45 stage_start stage=X3 attempt=0 from_step=0 to_step=4000 est_end=09:32
+2026-12-15 09:28:37 stage_end stage=X3 exit=0 step=4000 last=step_4000/4000_1mb:1.582_3mb:1.510_5mb:1.519_6932s minutes=116
+2026-12-15 09:31:19 eval_done stage=X3 score_T1c_accept_at_le10wrong=0.49315789473684213
+2026-12-15 09:31:19 extend stage=X4 from_run=X1 steps=2155 score=0.5657894736842105
+2026-12-15 09:31:19 dry_start stage=X4
+2026-12-15 09:32:44 dry_end stage=X4 exit=0 ok=True
+2026-12-15 09:32:44 stage_start stage=X4 attempt=0 from_step=0 to_step=2155 est_end=10:37
+2026-12-15 10:22:14 stage_end stage=X4 exit=0 step=2000 last=step_2100/2155_1mb:1.592_3mb:1.511_5mb:1.527_2900s minutes=49
+2026-12-15 10:24:57 eval_done stage=X4 score_T1c_accept_at_le10wrong=0.4868421052631579
+2026-12-15 10:24:57 queue_end reason=deadline

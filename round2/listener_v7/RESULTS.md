@@ -240,3 +240,8 @@ Reading: no tiny run moves T1c clean past about 57 or ear-correct past 70, and n
 Any listening, any real phone microphone, any real child saying an isolated sound, NNCES / early-literacy / L2-ARCTIC phone labels (recogniser- or label-file-based), the letter-name file ordering, on-device speed (CPU ms from spark, 1 thread: 0.7 / 1.4 / 2.1 ms plus 0.25 ms features), early-literacy val/test as a child-held-out test (leaky), and the chaski_flags.json negatives (calibration uses clip-built added-vowel negatives instead).
 
 Files: `export/` (tiny ONNX 1/3/5 MB from run F, thresholds.json, scorer.py, example.py, sids.json), `scripts/`, `preds/`, `logs/`.
+
+## Overnight 2026-12-14/15 (runs G, H, I, X1-X4; machine scores, nobody has listened)
+Calibrated M3, 3 MB, accepted / wrong accepted (T1c clean | phone-sim | Chaski LOSO | NNCES children | top-1 T1c). Full text: `logs/overnight_results.md`.
+F 49/7 | 36/8 | 40/15 | 40/8 | 51 -- G 45/7 | 36/8 | 48/17 | 40/8 | 49 -- I 53/9 | 43/8 | 42/16 | 39/8 | 54 -- **X1 57/9 | 47/9 | 49/18 | 49/10 | 50** -- X2 55/9 | 43/9 | 46/17 | 51/11 | 53 -- X3 46/8 | 37/7 | 43/16 | 43/8 | 51 -- X4 49/8 | 41/7 | 36/13 | 42/8 | 50 -- v6 big 74/7 | 58/9 | 56/14 | 43/9 | 67.
+Verdict: X1 accepts more on clean audio but its wrong-accept is 9 on clean, 18 on phone speakers and 10 on children, against a 10% budget; F is 7 / 15 / 8. Neither meets the budget on Chaski, X1 misses it further. **Default stays F.** Both exported 3 MB (`listener/tiny/F_3mb`, `X1_3mb` on HF, private). No tiny reaches 80% accept. F and X1 saw L2-ARCTIC (CC BY-NC), Hindi letter names (CC BY-NC-SA), early-literacy (doubtful) and the Kaggle phoneme set (GPL-3, origin unknown): research tier until the licence is settled.

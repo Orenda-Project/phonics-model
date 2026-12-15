@@ -26,3 +26,6 @@ T2_15 was being evaluated at 09:57; see `logs/overnight_results.md` for it and a
 
 ## Not verified
 Any listening, any real phone microphone, a real child saying an isolated sound, NNCES / early-literacy / L2-ARCTIC labels (recogniser or label-file based), early-literacy leak (split by filename hash, no speaker ids), ear set is 188 clips (27 correct).
+
+## Upload 2026-12-15
+Best snapshot kept for the Hub: T2_12 (T1c 70/5, phone-sim 51/7, Chaski 53/15, NNCES 73/11, top-1 72, ear-correct accepted 81%, wrong 6%): `final.pt`, `verifier.pt`, `calib_v8_T2_12_2000.json` in private `oyekamal/phonics-models/internal/listener_v8_teacher/`. INTERNAL ONLY (non-commercial training data).
