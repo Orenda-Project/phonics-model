@@ -58,7 +58,7 @@ def launch(run, csv, base, steps, lr, extra=""):
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
 BASES = {"S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt", "V1": f"{S}/runs/R/ckpts/step5000.ckpt", "V2": f"{S}/runs/R/ckpts/step5000.ckpt", "V3": f"{S}/runs/R/ckpts/step5000.ckpt"}
-VARS = {"V1": ("metadata_V1.csv", 3000, "5e-5", ""), "V2": ("metadata_V2.csv", 3000, "5e-5", ""), "V3": ("metadata_V3.csv", 3000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+VARS = {"V1": ("metadata_V1.csv", 0, "5e-5", ""), "V2": ("metadata_V2.csv", 2000, "5e-5", ""), "V3": ("metadata_V3.csv", 2000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5")]  # KB..KD dropped: K is on a plateau on the ruler, lowering lr only polishes
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
@@ -103,6 +103,11 @@ Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_S
 """
         if run[0] in "ST" and os.path.exists("data/mix/S_symbols.json"): shutil.copy("data/mix/S_symbols.json", "hf_ready/isolated_symbols.json"); card += "NOTE: this model uses a dedicated symbol id per isolated sound (isolated_symbols.json: sound -> id); input is [1, 0, ID, 0, 2], no alone flag.\n"
         open("hf_ready/MODEL_CARD.md", "w").write(card); open("hf_ready/sizes.txt", "w").write(sh("ls -l hf_ready"))
+    try:  # best single-voice baked table (chosen tag in logs/best_bake.txt)
+        tag = open("logs/best_bake.txt").read().split()[0]; sv = "hf_ready/single_voice"; os.makedirs(sv, exist_ok=True)
+        for f in glob.glob(f"res/bake/{tag}/best/*.wav") + [f"res/bake/{tag}/best.json", f"res/bake/{tag}/best/check2.json", f"res/critic_bake_{tag}.tsv", "logs/best_bake.txt"]:
+            if os.path.exists(f): shutil.copy(f, sv)
+    except Exception as e: log("single voice copy failed", e)
     rs = {r: last_step(r) for r in ["A", "B", "C", "G", "H", "J", "K", "KB", "KC", "KD", "L", "M", "N"] if os.path.isdir(f"runs/{r}")}
     open("OVERNIGHT_STATUS.md", "w").write("# Overnight status (queue)\nRuns and last checkpoint step: %s\nFailed stages: %s\nTop checkpoints by machine score:\n| tag | score | ckpt |\n|---|---|---|\n%s\n\nPer-snapshot table: `bash /tmp/summ_r10.sh`-style summary of logs/snap_*.tsv. Final wavs: res/final_page_wavs/. HF folder: hf_ready/ (push from the laptop; token never on spark).\n" % (rs, st["failed"], "\n".join(lines)))
     log("FINAL done"); sys.exit(0)
@@ -122,7 +127,7 @@ while True:
         if os.path.exists("data/mix/metadata_T.csv") and not done("T", 4500) and "T" not in st["failed"]: want.append("T")
         if os.path.exists(BASES["S"]) and not done("S", 3000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
         for v in ("V1", "V2", "V3"):
-            if os.path.exists(f"data/mix/metadata_{v}.csv") and not done(v, 3000) and v not in st["failed"]: want.insert(0, v)  # single-voice specialisation
+            if os.path.exists(f"data/mix/metadata_{v}.csv") and not done(v, VARS[v][1]) and v not in st["failed"]: want.insert(0, v)  # single-voice specialisation
         if not done("U", 6000) and "U" not in st["failed"]: want.append("U")  # decoder-only fine-tune (human clips through the decoder score 0.65 vs 0.82 for the clips themselves)
         if not done("R", 5000) and "R" not in st["failed"]: want.append("R")  # best per step on the multi-speaker ruler
         if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 3500) and "S2" not in st["failed"]: want.append("S2")

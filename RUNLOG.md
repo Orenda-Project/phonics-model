@@ -449,3 +449,6 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 04:20 PKT (single voice plan)
 - Per-voice table logs/voices_VR5000.txt. Running V1 (p228), V2 (iso_v03), V3 (harv_0) from R5000 + U + L; vdog.sh writes logs/vdog.txt (own-voice ruler per export). Step 3 (per-sound baked settings, second checker = tiny listener v7 5mb in round2/listener_v7/export, scorer.py TinyListener) after the best voice is known.
+
+### Loop state 05:30 PKT
+- Voice specialisation: no gain, stopped. Baked single-voice table R5000/vctk_p228 (scripts/bake.sh; res/bake/R5000_p228/best): tiny v7 27 correct/17 not_sure/3 wrong vs human 29/16/2, round 9 18/20/9; UTMOS ratio 1.00. logs/best_bake.txt names the table finalize ships in hf_ready/single_voice. Running: U, L; baking U2000/p228 and R5000/iso_v03.
