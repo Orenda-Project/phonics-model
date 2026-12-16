@@ -452,3 +452,10 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 
 ### Loop state 05:30 PKT
 - Voice specialisation: no gain, stopped. Baked single-voice table R5000/vctk_p228 (scripts/bake.sh; res/bake/R5000_p228/best): tiny v7 27 correct/17 not_sure/3 wrong vs human 29/16/2, round 9 18/20/9; UTMOS ratio 1.00. logs/best_bake.txt names the table finalize ships in hf_ready/single_voice. Running: U, L; baking U2000/p228 and R5000/iso_v03.
+
+## 2026-12-16 09:45: lead resumed (builder agent stopped: model weekly limit, resets 2026-12-17 09:00)
+- Queue alive (L, P, Q training; deadline 11:00 PKT). Spark has not rebooted since 17:56.
+- Bake results, tiny v7 listener (correct / not sure / wrong), voice p228: R5000 best-of 27/17/3; R5000 with fixed-noise export (reproducible per sound from stored noise) 25/18/4; U2000 24/19/4; R5000 on iso_v03 23/17/7. Human refs 29/16/2, round 9 18/20/9.
+- Honest on-demand number (median10.py, 8 random draw sets with baked settings): 17-23 correct, 4-7 wrong per set; median-by-v6 set 23/19/5.
+- Listening page built from R5000fix_p228 best clips + 10 plain words (R5000, p228) with build_page10b.py (fixed two script hooks on removed buttons); published privately: https://claude.ai/artifact/7jt3x1ndUTyqxTVUwdRDkk
+- Next: 11:00 finalize -> pull hf_ready/ to the laptop, add the fixed-noise model + R5000fix_p228 clips + best.json, push to private HF oyekamal/phonics-models internal/speaker_r10/ (token from the laptop only).
