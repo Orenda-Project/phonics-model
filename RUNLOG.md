@@ -468,3 +468,9 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 - Run W launched 10:38 from runs/R/ckpts/step5000.ckpt, lr 5e-5, to step 8000. Judge it on the ruler AND on the added-vowel fault for m/n/sh (critic10 late_voiced / tail), not v6 alone.
 - Trap hit: `pkill -f queue_overnight.py` inside `ssh '...'` killed the ssh shell itself (pattern matched its own command line). Use `ps -eo pid,cmd | grep "[q]ueue_overnight"` and kill by pid.
 - Still owed: HF push of the R5000 fixed-noise model + best takes (from the laptop, private repo).
+
+## 2026-12-16 11:40: gauntlet loop running (Kamal: "dont stop until i said so")
+- Queue DEADLINE now 2027-01-31 (effectively no stop). L finished 8000; ruler L1000-L7000 0.514-0.535, same plateau as every variant (R8000 0.535, U6000 0.538). Training variants do not move the ruler.
+- Critic gap found: critic10 never flags m/n (nasals not checked for added vowel) and missed sh; v6 gives m 0.93, n 0.95 while Kamal hears "ma"/"na". Energy test (scripts/tailvowel10.py) also fails (ref m scores more vowel-like than ours). Dropped.
+- New independent critic scripts/phonrec10.py: greedy CTC phones from wav2vec2-lv-60-espeak (not used in training or v6). R5000fix best: m "n aː", n "n aː", sh "ʃ a h", v "v a r", y "j a", l "dʒ a"; refs: n "n", sh "ʃ", v "v", m (nothing). Matches Kamal's ear. Table: round2/speaker_r10/phonrec_R5000fix_vs_ref.txt.
+- Next: phone-critic all 60 candidate takes per consonant (logs/phonrec_cands.log, res/bake/R5000fix_p228/phonrec.tsv), pick takes with no vowel phone, then best v6; if none, trim the tail at the CTC vowel onset.

@@ -1,0 +1,97 @@
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 37423.14it/s]
+## res/bake/R5000fix_p228/best
+aw-au              q o ɑ
+cons-f             ʃ
+cons-h             f aː
+cons-l             dʒ a
+cons-m             n aː
+cons-n             n aː
+cons-r             ð r a s
+cons-s             s
+cons-v             v a r
+cons-w             w ɑ5
+cons-y             j a
+cons-z             f i
+digraph-ch         ts.h a
+digraph-ng         y l
+digraph-sh         ʃ a h
+digraph-th-quiet   d aː s ə
+digraph-th-voiced  t ɑ5
+digraph-zh         b i r aː
+extra-qu           x ɑ
+extra-x            k s
+long-a             ph ei5
+long-e             i
+long-i             h aɪ
+long-o             h a a uː
+long-oo            b ʉ
+oi-oy              l oɪ
+ow-ou              x aʊ
+r-air              ɛ j a r
+r-ar               ɑ
+r-ear              ð iː a
+r-er               aː
+r-or               q o ɑ
+r-ure              b w a h
+schwa              d a
+short-a            aː
+short-e            aː
+short-i            eː
+short-o            p aː
+short-oo           b u
+short-u            ɑ
+stop-b             b a h
+stop-ck            k
+stop-d             d a
+stop-g             t a5
+stop-j             dʒ aː
+stop-p             f a
+stop-t             t
+## res/crit/r9_ref
+aw-au              ɑ
+cons-f             
+cons-h             ħ
+cons-l             uː
+cons-m             
+cons-n             n
+cons-r             
+cons-s             s
+cons-v             v
+cons-w             u
+cons-y             j i
+cons-z             z
+digraph-ch         t
+digraph-ng         n a
+digraph-sh         ʃ
+digraph-th-quiet   
+digraph-th-voiced  a m i
+digraph-zh         ʒ i ʒ
+extra-qu           k uː
+extra-x            k s
+long-a             eɪ
+long-e             ʔ iː
+long-i             aː
+long-o             
+long-oo            uː
+oi-oy              oː
+ow-ou              aʊ
+r-air              eɪ
+r-ar               ɑ
+r-ear              iː
+r-er               ʉ
+r-or               ɔːɹ ɹ
+r-ure              uː
+schwa              ʔ aː
+short-a            aː
+short-e            ʔ aː
+short-i            eː
+short-o            
+short-oo           q
+short-u            aː
+stop-b             b a
+stop-ck            k
+stop-d             d
+stop-g             ɡ
+stop-j             dʒ ø
+stop-p             
+stop-t             t
