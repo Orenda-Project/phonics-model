@@ -3,7 +3,7 @@
 Deadline 2026-12-16 11:00 PKT. Never touches other users' processes. A failing stage is logged and skipped. Resume = just start it again (state in queue_state.json)."""
 import os, re, sys, json, time, glob, signal, shutil, subprocess, datetime as dt
 R = os.path.expanduser("~/kamal/phonics-model"); S = f"{R}/round2/speaker_r10"; os.chdir(S)
-DEADLINE = dt.datetime(2026, 12, 17, 11, 0, tzinfo=dt.timezone(dt.timedelta(hours=5))).timestamp()
+DEADLINE = dt.datetime(2027, 1, 31, 11, 0, tzinfo=dt.timezone(dt.timedelta(hours=5))).timestamp()
 T0 = time.time(); STATE = "queue_state.json"
 try: st = json.load(open(STATE))
 except Exception: st = {"built": False, "pre": False, "stage": 0, "failed": [], "stopped_by_dog": []}  # missing/corrupt state (reboot) = start from nothing; runs resume from checkpoints
@@ -57,8 +57,8 @@ def launch(run, csv, base, steps, lr, extra=""):
     if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
-BASES = {"W": f"{S}/runs/R/ckpts/step5000.ckpt", "S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt", "V1": f"{S}/runs/R/ckpts/step5000.ckpt", "V2": f"{S}/runs/R/ckpts/step5000.ckpt", "V3": f"{S}/runs/R/ckpts/step5000.ckpt"}
-VARS = {"W": ("metadata_W.csv", 8000, "5e-5", ""), "V1": ("metadata_V1.csv", 0, "5e-5", ""), "V2": ("metadata_V2.csv", 2000, "5e-5", ""), "V3": ("metadata_V3.csv", 2000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+BASES = {"X": f"{S}/runs/R/ckpts/step5000.ckpt", "X2": f"{S}/runs/R/ckpts/step5000.ckpt", "W": f"{S}/runs/R/ckpts/step5000.ckpt", "S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt", "V1": f"{S}/runs/R/ckpts/step5000.ckpt", "V2": f"{S}/runs/R/ckpts/step5000.ckpt", "V3": f"{S}/runs/R/ckpts/step5000.ckpt"}
+VARS = {"X": ("metadata_X.csv", 8000, "5e-5", ""), "X2": ("metadata_X2.csv", 8000, "5e-5", ""), "W": ("metadata_W.csv", 8000, "5e-5", ""), "V1": ("metadata_V1.csv", 0, "5e-5", ""), "V2": ("metadata_V2.csv", 2000, "5e-5", ""), "V3": ("metadata_V3.csv", 2000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5")]  # KB..KD dropped: K is on a plateau on the ruler, lowering lr only polishes
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
@@ -130,6 +130,8 @@ while True:
             if os.path.exists(f"data/mix/metadata_{v}.csv") and not done(v, VARS[v][1]) and v not in st["failed"]: want.insert(0, v)  # single-voice specialisation
         if not done("U", 6000) and "U" not in st["failed"]: want.append("U")  # decoder-only fine-tune (human clips through the decoder score 0.65 vs 0.82 for the clips themselves)
         if not done("R", 5000) and "R" not in st["failed"]: want.append("R")  # best per step on the multi-speaker ruler
+        if os.path.exists("data/mix/metadata_X.csv") and not done("X", 8000) and "X" not in st["failed"]: want.insert(0, "X")  # W + vowel-cut iso/aug for m/n/sh/l/y (cleanvow10)
+        if os.path.exists("data/mix/metadata_X2.csv") and not done("X2", 8000) and "X2" not in st["failed"]: want.insert(0, "X2")  # X minus held/harv clips that carry a vowel (m/n/l/y); was W + vowel-cut iso/aug for m/n/sh/l/y (cleanvow10)
         if os.path.exists("data/mix/metadata_W.csv") and not done("W", 8000) and "W" not in st["failed"]: want.insert(0, "W")  # held-sound clips (hold10.py, checker-passed): fix the added vowel on m/n/sh
         if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 3500) and "S2" not in st["failed"]: want.append("S2")
         if st["pre"] and not st["built"]:
@@ -141,6 +143,7 @@ while True:
             if main: want.append(main[0])
             for v in ("R", "L", "M", "P", "Q"):
                 if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
+        want = [w for w in want if w == "X2"]; allowed = min(allowed, 1)  # Kamal 12-16: ONE run only (other developers need spark); X2 = vowel-clean m/n/sh/l/y
         active = [w for w in want if w in run]
         while len(run) > allowed:   # yield: newest (last in priority) first
             order = [w for w in want if w in run] + [r for r in run if r not in want]
