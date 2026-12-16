@@ -459,3 +459,12 @@ Private pages: early round 10 page (G3000 vs A4000 vs r9) https://claude.ai/arti
 - Honest on-demand number (median10.py, 8 random draw sets with baked settings): 17-23 correct, 4-7 wrong per set; median-by-v6 set 23/19/5.
 - Listening page built from R5000fix_p228 best clips + 10 plain words (R5000, p228) with build_page10b.py (fixed two script hooks on removed buttons); published privately: https://claude.ai/artifact/7jt3x1ndUTyqxTVUwdRDkk
 - Next: 11:00 finalize -> pull hf_ready/ to the laptop, add the fixed-noise model + R5000fix_p228 clips + best.json, push to private HF oyekamal/phonics-models internal/speaker_r10/ (token from the laptop only).
+
+## 2026-12-16 10:40: RESUME HERE: queue runs to 2026-12-17 11:00, new run W (held sounds)
+- Kamal: "dont stop the training". Queue DEADLINE moved to 2026-12-17 11:00 PKT (line 6 of scripts/queue_overnight.py; backup .bak1216). Finalize + hf_ready now happens then, not 12-16.
+- Kamal's ear review of r10 page (reviews/speaker_r10_ear_review_2026-12-16.txt): 36/46 correct (r9 14/29); main fault: m, n, sh end with an added "a"; wrong: qu, th-quiet, ng, l, y, short-o, schwa, r-ure.
+- Held-sound set (scripts/hold10.py, .venv-a): approved VCTK cut-outs of holdable sounds, edges trimmed 15%, lengthened to 0.40-0.60 s, fades. Methods pv512 / pv2048 / tile (pitch-period loop). v6 pass (top1 right and ver>=0.38) vs the unstretched cut: hiss sounds keep it (sh 138->144, s 144->130, f 120->114, z 120->107); voiced sounds lose half or more (m 139->74/97 best-of-methods, n 106->76, ng 123->46, l 43->35).
+- Kept only checker-passed, one per source cut: 968 clips (data/mix/hold_passed.csv, symlinks h_* in data/mix/wavs, flag 250). metadata_W.csv = metadata_K_fric.csv + these (29,996 rows).
+- Run W launched 10:38 from runs/R/ckpts/step5000.ckpt, lr 5e-5, to step 8000. Judge it on the ruler AND on the added-vowel fault for m/n/sh (critic10 late_voiced / tail), not v6 alone.
+- Trap hit: `pkill -f queue_overnight.py` inside `ssh '...'` killed the ssh shell itself (pattern matched its own command line). Use `ps -eo pid,cmd | grep "[q]ueue_overnight"` and kill by pid.
+- Still owed: HF push of the R5000 fixed-noise model + best takes (from the laptop, private repo).
