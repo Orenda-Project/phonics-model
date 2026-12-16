@@ -1,0 +1,88 @@
+Speaker r10 review 2026-12-16 (owner ear; r10 = R5000 fixed-noise best take per sound, VCTK voice p228; r9 = round 9 j9pub; r10w = R5000 plain word take)
+Overall: -
+
+stop-p | r10 | correct | - |
+stop-p | r9 | correct | robotic |
+stop-ck | r10 | correct | - |
+stop-ck | r9 | wrong | - |
+stop-g | r10 | correct | - |
+stop-g | r9 | wrong | - |
+cons-w | r10 | correct | - |
+cons-w | r9 | wrong | - |
+extra-qu | r10 | wrong | robotic |
+extra-qu | r9 | wrong | wrong sound |
+cons-f | r10 | correct | robotic |
+cons-f | r9 | correct | robotic |
+cons-s | r10 | correct | - |
+cons-s | r9 | correct | robotic |
+digraph-sh | r10 | correct | robotic | its like sha why end with aa sounds
+digraph-sh | r9 | wrong | - | its like sha why end with aa sounds
+digraph-th-quiet | r10 | wrong | - |
+digraph-th-quiet | r9 | wrong | - |
+cons-v | r10 | correct | robotic |
+cons-v | r9 | wrong | robotic, background noise |
+cons-z | r10 | correct | robotic |
+cons-z | r9 | wrong | robotic, background noise |
+digraph-th-voiced | r10 | correct | robotic, background noise |
+digraph-th-voiced | r9 | wrong | - |
+digraph-zh | r10 | correct | robotic |
+digraph-zh | r9 | wrong | - |
+cons-h | r10 | correct | robotic |
+cons-h | r9 | wrong | - |
+digraph-ng | r10 | wrong | - |
+digraph-ng | r9 | correct | - |
+cons-l | r10 | wrong | - |
+cons-l | r9 | wrong | - |
+cons-r | r10 | correct | robotic |
+cons-r | r9 | wrong | - |
+r-air | r10 | correct | - |
+r-air | r9 | wrong | wrong sound |
+stop-b | r10 | correct | - |
+stop-b | r9 | correct | - |
+stop-t | r10 | correct | - |
+stop-t | r9 | correct | robotic |
+stop-d | r10 | correct | - |
+stop-d | r9 | correct | robotic |
+stop-j | r10 | correct | - |
+stop-j | r9 | correct | robotic |
+digraph-ch | r10 | correct | robotic |
+digraph-ch | r9 | correct | robotic |
+cons-y | r10 | wrong | robotic |
+cons-y | r9 | wrong | robotic |
+extra-x | r10 | correct | robotic |
+extra-x | r9 | correct | robotic |
+cons-m | r10 | wrong | - | its mmm not ma
+cons-m | r9 | correct | robotic |
+cons-n | r10 | wrong | - | its nn not na
+short-a | r10 | correct | robotic |
+short-a | r9 | correct | robotic |
+short-e | r10 | correct | - |
+short-e | r9 | correct | robotic |
+short-i | r10 | correct | robotic |
+short-o | r10 | wrong | wrong sound |
+short-o | r9 | correct | - |
+short-u | r10 | correct | - |
+short-oo | r10 | correct | - |
+long-a | r10 | correct | - |
+long-e | r10 | correct | - |
+long-i | r10 | correct | - |
+long-oo | r10 | correct | - |
+aw-au | r10 | correct | - |
+oi-oy | r10 | correct | - |
+ow-ou | r10 | correct | - |
+r-ar | r10 | correct | - |
+r-or | r10 | correct | - |
+r-er | r10 | correct | robotic |
+r-ear | r10 | correct | - |
+schwa | r10 | wrong | - |
+r-ure | r10 | wrong | - |
+word-ship | r10w | wrong | - |
+word-thin | r10w | correct | - |
+word-van | r10w | correct | - |
+word-zip | r10w | correct | - |
+word-ring | r10w | correct | - |
+word-leg | r10w | correct | - |
+word-pig | r10w | correct | - |
+word-fish | r10w | correct | - |
+word-chin | r10w | correct | - |
+word-zoo | r10w | correct | - |
