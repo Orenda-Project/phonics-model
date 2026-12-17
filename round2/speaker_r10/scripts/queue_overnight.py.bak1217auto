@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Round 10 overnight queue (runs on spark, needs no laptop). Detached: setsid nohup nice -n 10 python3 scripts/queue_overnight.py >> logs/queue_overnight.log 2>&1 &
+Deadline 2026-12-16 11:00 PKT. Never touches other users' processes. A failing stage is logged and skipped. Resume = just start it again (state in queue_state.json)."""
+import os, re, sys, json, time, glob, signal, shutil, subprocess, datetime as dt
+R = os.path.expanduser("~/kamal/phonics-model"); S = f"{R}/round2/speaker_r10"; os.chdir(S)
+DEADLINE = dt.datetime(2027, 1, 31, 11, 0, tzinfo=dt.timezone(dt.timedelta(hours=5))).timestamp()
+T0 = time.time(); STATE = "queue_state.json"
+try: st = json.load(open(STATE))
+except Exception: st = {"built": False, "pre": False, "stage": 0, "failed": [], "stopped_by_dog": []}  # missing/corrupt state (reboot) = start from nothing; runs resume from checkpoints
+st.setdefault("pre", False)
+def log(*a): print(dt.datetime.now().strftime("%m-%d %H:%M:%S"), *a, flush=True)
+def save(): json.dump(st, open(STATE + ".tmp", "w")); os.replace(STATE + ".tmp", STATE)
+def sh(c, t=600):
+    try: return subprocess.run(["bash", "-c", c], capture_output=True, text=True, timeout=t).stdout
+    except Exception as e: log("sh fail", c[:60], e); return ""
+def mem(): return int([l for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0].split()[1]) / 1e6
+def ours(cmd): return "r10" in cmd or "/kamal/" in cmd or "sound-garden" in cmd
+def foreign_gb():
+    t = 0.0
+    for l in sh("nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits").splitlines():
+        try:
+            pid, m = [x.strip() for x in l.split(",")]; cmd = open(f"/proc/{pid}/cmdline").read().replace("\0", " ")
+            if not ours(cmd): t += float(m) / 1024
+        except Exception: pass
+    return t
+def running():
+    d = {}
+    for l in sh("ps -eo pid,cmd").splitlines():
+        m = re.search(r"^\s*(\d+) python3 -m piper_tts.train fit .*--data.voice_name en_GB-r10(\w+) ", l)
+        if m: d.setdefault(m.group(2), []).append(int(m.group(1)))
+    return {k: min(v) for k, v in d.items()}
+def ckpts(run): return sorted(glob.glob(f"runs/{run}/ckpts/step*.ckpt"), key=lambda p: int(re.search(r"step(\d+)", p).group(1)))
+def last_step(run): c = ckpts(run); return int(re.search(r"step(\d+)", c[-1]).group(1)) if c else 0
+def scores():
+    sc = {}
+    for f in glob.glob("logs/snap_*.tsv"):
+        for l in open(f):
+            t = l.split("\t")
+            if len(t) < 4 or "s12" in t[1]: continue
+            m = re.search(r"recal 0.380 \(provisional\): all (\d+)/47", t[3]); o = re.search(r"old 0.698: all (\d+)/47", t[3]); v = re.search(r"mean_ver=([\d.]+)", t[3])
+            if m and o and v: sc.setdefault(t[1], []).append((int(m.group(1)), int(o.group(1)), float(v.group(1))))
+    out = {}
+    for k, v in sc.items():
+        mm = re.match(r"([A-Z]\w*?)(\d+)$", k)
+        if not mm or len(v) < 2: continue
+        run, step = mm.group(1), int(mm.group(2)); p = f"runs/{run}/ckpts/step{step}.ckpt"
+        if os.path.exists(p): out[p] = (sum(x[0] for x in v) / len(v) + 0.1 * sum(x[1] for x in v) / len(v) + 5 * sum(x[2] for x in v) / len(v), k)
+    return out
+def best(n=1, exclude=()):
+    s = sorted(((v[0], p, v[1]) for p, v in scores().items() if p not in exclude), reverse=True); return s[:n]
+def launch(run, csv, base, steps, lr, extra=""):
+    ck = ckpts(run)
+    if ck: b, ex = "NONE", f"--ckpt_path {S}/{ck[-1]}"
+    else: b, ex = base, ""
+    cmd = f"setsid nohup nice -n 10 bash scripts/train10.sh {run} {S}/data/mix/{csv} {b} {steps} 32 {lr} {lr} --data.num_workers 8 {extra} {ex} >> logs/train_{run}.log 2>&1 < /dev/null &"
+    log("LAUNCH", run, csv, "base", base if not ck else "resume " + ck[-1], steps, lr, extra); sh(cmd)
+    if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
+def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
+# ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
+BASES = {"X": f"{S}/runs/R/ckpts/step5000.ckpt", "X2": f"{S}/runs/R/ckpts/step5000.ckpt", "Y": f"{S}/runs/X2/ckpts/step8000.ckpt", "Y3": f"{S}/runs/Y/ckpts/step1000.ckpt", "W": f"{S}/runs/R/ckpts/step5000.ckpt", "S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt", "V1": f"{S}/runs/R/ckpts/step5000.ckpt", "V2": f"{S}/runs/R/ckpts/step5000.ckpt", "V3": f"{S}/runs/R/ckpts/step5000.ckpt"}
+VARS = {"X": ("metadata_X.csv", 8000, "5e-5", ""), "X2": ("metadata_X2.csv", 30000, "5e-5", ""), "Y": ("metadata_Y.csv", 60000, "2e-5", ""), "Y3": ("metadata_Y3.csv", 60000, "1e-5", ""),  # Y3 DRAFT (not in want): start only if Y_4000 3-draw is still worse than Y_1000; stop Y first
+     "W": ("metadata_W.csv", 8000, "5e-5", ""), "V1": ("metadata_V1.csv", 0, "5e-5", ""), "V2": ("metadata_V2.csv", 2000, "5e-5", ""), "V3": ("metadata_V3.csv", 2000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+CHAIN = [("K", 12000, "5e-5")]  # KB..KD dropped: K is on a plateau on the ruler, lowering lr only polishes
+def build():
+    cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
+    log("BUILD K, cuts file", os.path.exists(cf)); sh(f"cd {R} && nice -n 10 .venv-a/bin/python round2/speaker_r10/scripts/build_K10.py", 1700)
+    if os.path.exists(f"data/mix/metadata_K.csv"):
+        rows = [l for l in open("data/mix/metadata_K.csv") if not l.startswith("cut_")]; open("data/mix/metadata_K_nocuts.csv", "w").writelines(rows); st["pre"] = True; st["built"] = os.path.exists(cf); save(); log("built K rows", len(open("data/mix/metadata_K.csv").readlines()))
+    else: st["failed"].append("build K"); log("BUILD FAILED"); st["pre"] = True; st["built"] = True; save()
+def split_tag(tag):
+    for k in range(1, len(tag)):
+        if tag[:k][0].isalpha() and tag[k:].isdigit() and os.path.exists(f"exports/{tag[:k]}_{tag[k:]}.onnx"): return tag[:k], tag[k:]
+    return re.match(r"([A-Z]\w*?)(\d+)$", tag).groups()
+def ruler_top(n):  # rank by the 564-clip ruler (mean v6) when it exists; ties/missing fall back to best()
+    out = []
+    try:
+        for l in open("logs/ruler.txt"):
+            m = re.match(r"(\w+): mean_v6 ([\d.]+)", l)
+            if m and not m.group(1).endswith(("a", "b")): out.append((float(m.group(2)), "", m.group(1)))
+    except Exception: pass
+    seen = {}
+    for sc, p, t in out: seen[t] = (sc, p, t)
+    return sorted(seen.values(), reverse=True)[:n]
+def done(run, steps): return last_step(run) >= steps
+def finalize():
+    log("DEADLINE reached: finalize")
+    for r, p in running().items(): kill_run(r, p)
+    for r in ("snap10.sh",): sh("ps -eo pid,cmd | grep 'snap10.sh' | grep -v grep | awk '{print $1}' | xargs -r kill")
+    top = ruler_top(3) or best(3); os.makedirs("res/final_page_wavs", exist_ok=True); os.makedirs("hf_ready", exist_ok=True); lines = []
+    for sc, p, tag in top:
+        run, step = split_tag(tag); onx = f"exports/{run}_{step}.onnx"
+        if not os.path.exists(onx): continue
+        sh(f"source {R}/.venv-piper/bin/activate; SETTINGS=res/sweepG3000/best_settings_vctk_p225.json python scripts/eval10.py {onx} res/final_page_wavs/{tag} vctk_p225 > /dev/null 2>&1", 900)
+        lines.append(f"| {tag} | {sc:.2f} | {p} |")
+    if top:
+        run, step = split_tag(top[0][2]); onx = f"exports/{run}_{step}.onnx"
+        out = sh(f"source {R}/.venv-piper/bin/activate; python scripts/fold_sid10.py {onx} vctk_p225 hf_ready/{run}{step}_p225 2>&1 | tail -2", 1200)
+        for f in (onx, onx + ".json"): shutil.copy(f, "hf_ready/")
+        card = f"""# Speaker round 10 ({run} step {step}), INTERNAL tier
+Date: 2026-12-16. Piper-medium VITS, 22.05 kHz, multi-speaker (VCTK 0.92 CC BY 4.0 + isolated sounds), warm start alba medium (MIT checkpoint, CC BY data). Flags: 250 alone, 249 cut, 251 word.
+**INTERNAL only**: trained with research-tier YouTube clips, River-derived / voice-converted takes, the iso_alice voice (ElevenLabs-modelled) and teacher-derived clips. Not for public release until Kamal decides.
+Files: {run}_{step}.onnx (fp32 multi-speaker + .json speaker table), *_fold.onnx (speaker baked) and *_fold_int8.onnx (baked + int8). Sizes/RTF line from the export: {out.strip()}
+Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_STATUS.md. Nobody has listened. Inference: stops 0.12 s, noise_w 0, per-sound settings in res/sweepG3000/best_settings_vctk_p225.json.
+"""
+        if run[0] in "ST" and os.path.exists("data/mix/S_symbols.json"): shutil.copy("data/mix/S_symbols.json", "hf_ready/isolated_symbols.json"); card += "NOTE: this model uses a dedicated symbol id per isolated sound (isolated_symbols.json: sound -> id); input is [1, 0, ID, 0, 2], no alone flag.\n"
+        open("hf_ready/MODEL_CARD.md", "w").write(card); open("hf_ready/sizes.txt", "w").write(sh("ls -l hf_ready"))
+    try:  # best single-voice baked table (chosen tag in logs/best_bake.txt)
+        tag = open("logs/best_bake.txt").read().split()[0]; sv = "hf_ready/single_voice"; os.makedirs(sv, exist_ok=True)
+        for f in glob.glob(f"res/bake/{tag}/best/*.wav") + [f"res/bake/{tag}/best.json", f"res/bake/{tag}/best/check2.json", f"res/critic_bake_{tag}.tsv", "logs/best_bake.txt"]:
+            if os.path.exists(f): shutil.copy(f, sv)
+    except Exception as e: log("single voice copy failed", e)
+    rs = {r: last_step(r) for r in ["A", "B", "C", "G", "H", "J", "K", "KB", "KC", "KD", "L", "M", "N"] if os.path.isdir(f"runs/{r}")}
+    open("OVERNIGHT_STATUS.md", "w").write("# Overnight status (queue)\nRuns and last checkpoint step: %s\nFailed stages: %s\nTop checkpoints by machine score:\n| tag | score | ckpt |\n|---|---|---|\n%s\n\nPer-snapshot table: `bash /tmp/summ_r10.sh`-style summary of logs/snap_*.tsv. Final wavs: res/final_page_wavs/. HF folder: hf_ready/ (push from the laptop; token never on spark).\n" % (rs, st["failed"], "\n".join(lines)))
+    log("FINAL done"); sys.exit(0)
+PREV = [99.0]; LAST = [0.0]
+log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
+while True:
+    try:
+        if time.time() >= DEADLINE: finalize()
+        if not st["pre"] or (not st["built"] and os.path.exists(f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv")): build()  # no-cuts data at once; rebuild with cuts when the csv lands
+        m, fg = mem(), foreign_gb(); run = running(); m_eff = max(m, PREV[0]); PREV[0] = m  # one low reading (a run starting up) does not kill anything
+        allowed = 1 if (fg > 8 or m_eff < 40) else 2 if (fg > 1.5 or m_eff < 44) else 3 if m_eff < 50 else 4
+        # J: let it continue to 3000 (flat by rule afterwards) then stop
+        if "J" in run and last_step("J") >= 3000 and os.path.exists("exports/J_3000.done"): kill_run("J", run["J"]); run.pop("J")
+        # build priority list
+        want = []
+        if "J" in run: want.append("J")
+        if os.path.exists("data/mix/metadata_T.csv") and not done("T", 4500) and "T" not in st["failed"]: want.append("T")
+        if os.path.exists(BASES["S"]) and not done("S", 3000) and "S" not in st["failed"]: want.append("S")  # dedicated isolated-sound symbols: top priority
+        for v in ("V1", "V2", "V3"):
+            if os.path.exists(f"data/mix/metadata_{v}.csv") and not done(v, VARS[v][1]) and v not in st["failed"]: want.insert(0, v)  # single-voice specialisation
+        if not done("U", 6000) and "U" not in st["failed"]: want.append("U")  # decoder-only fine-tune (human clips through the decoder score 0.65 vs 0.82 for the clips themselves)
+        if not done("R", 5000) and "R" not in st["failed"]: want.append("R")  # best per step on the multi-speaker ruler
+        if os.path.exists("data/mix/metadata_X.csv") and not done("X", 8000) and "X" not in st["failed"]: want.insert(0, "X")  # W + vowel-cut iso/aug for m/n/sh/l/y (cleanvow10)
+        if os.path.exists("data/mix/metadata_X2.csv") and not done("X2", 30000) and "X2" not in st["failed"]: want.insert(0, "X2")  # X minus held/harv clips that carry a vowel (m/n/l/y); was W + vowel-cut iso/aug for m/n/sh/l/y (cleanvow10)
+        if os.path.exists("data/mix/metadata_W.csv") and not done("W", 8000) and "W" not in st["failed"]: want.insert(0, "W")  # held-sound clips (hold10.py, checker-passed): fix the added vowel on m/n/sh
+        if os.path.exists("data/mix/metadata_S2.csv") and not done("S2", 3500) and "S2" not in st["failed"]: want.append("S2")
+        if st["pre"] and not st["built"]:
+            want += [v for v in ("M", "P", "Q") if not done(v, VARS[v][1]) and v not in st["failed"]]
+        if st["built"]:
+            main = None
+            for i, (n, steps, lr) in enumerate(CHAIN):
+                if not done(n, steps) and n not in st["failed"]: main = (n, steps, lr); break
+            if main: want.append(main[0])
+            for v in ("R", "L", "M", "P", "Q"):
+                if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
+        # 12-17: speaker un-paused for run Y only (X2 stays stopped at 11000). Y = X2_8000 warm start, lr 2e-5, data metadata_Y.csv (vowel-free 'alone' clips); one run at a time, and never while the listener's train_tiny9 job is alive.
+        want = ["Y"] if (os.path.exists("data/mix/metadata_Y.csv") and not done("Y", 60000) and "Y" not in st["failed"]) else []; allowed = min(allowed, 1)
+        # 12-17 Kamal approved running alongside the listener: no wait on train_tiny9 (40 GB memory guard below stays)
+        active = [w for w in want if w in run]
+        while len(run) > allowed:   # yield: newest (last in priority) first
+            order = [w for w in want if w in run] + [r for r in run if r not in want]
+            r = order[-1]; kill_run(r, run[r]); run.pop(r)
+        nrun = len(run)
+        for w in want:
+            if nrun >= allowed or w in run or time.time() - LAST[0] < 360: continue  # stagger launches: startup spikes memory
+            if m - 12 < 40: break
+            if w in VARS: csv, steps, lr, extra = VARS[w]
+            else: csv, steps, lr = "metadata_K.csv", main[1], main[2]; extra = ""
+            b = best()
+            base = f"{S}/{b[0][1]}" if b else f"{S}/runs/G/ckpts/step3000.ckpt"
+            if w in BASES: base = BASES[w]
+            if w in VARS and "K" in [x for x in want]: pass
+            try: launch(w, csv, base, steps, lr, extra); nrun += 1; m -= 12; LAST[0] = time.time()
+            except Exception as e: st["failed"].append(w); save(); log("launch fail", w, e)
+        # crashed run detection: wanted, not running, was launched > 20 min ago without new ckpt -> skip after 3 relaunches
+        # watchers for running runs
+        for r in running():
+            if not sh(f"ps -eo cmd | grep 'snap10.sh {r} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {r} 12000 > logs/snap_watch_{r}.log 2>&1 < /dev/null &")
+        # disk
+        if int(sh("df --output=avail -BG . | tail -1").strip().rstrip("G") or 999) < 150:
+            keep = {p for _, p, _ in best(4)}
+            for r in glob.glob("runs/*"):
+                if os.path.basename(r) in running(): continue
+                for c in ckpts(os.path.basename(r)):
+                    if c not in keep and int(re.search(r"step(\d+)", c).group(1)) % 2000: os.remove(c); log("pruned", c)
+        log("tick mem %.0f foreign %.1f allowed %d running %s steps %s" % (m, fg, allowed, sorted(running()), {r: last_step(r) for r in running()}))
+    except SystemExit: raise
+    except Exception as e: log("tick error", repr(e))
+    time.sleep(120)

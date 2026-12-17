@@ -112,6 +112,55 @@ Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_S
     rs = {r: last_step(r) for r in ["A", "B", "C", "G", "H", "J", "K", "KB", "KC", "KD", "L", "M", "N"] if os.path.isdir(f"runs/{r}")}
     open("OVERNIGHT_STATUS.md", "w").write("# Overnight status (queue)\nRuns and last checkpoint step: %s\nFailed stages: %s\nTop checkpoints by machine score:\n| tag | score | ckpt |\n|---|---|---|\n%s\n\nPer-snapshot table: `bash /tmp/summ_r10.sh`-style summary of logs/snap_*.tsv. Final wavs: res/final_page_wavs/. HF folder: hf_ready/ (push from the laptop; token never on spark).\n" % (rs, st["failed"], "\n".join(lines)))
     log("FINAL done"); sys.exit(0)
+
+# ---- 12-17 overnight auto-gate / auto-switch / auto-bake (speaker_auto.py holds the pure rules). Demo 12-18 11:00 PKT: no new run starts after 08:30; no new bake starts after 08:00 (a bake takes ~1 h; last bake must end by 09:15).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speaker_auto as SA
+PKT = dt.timezone(dt.timedelta(hours=5)); STOP_NEW = dt.datetime(2026, 12, 18, 8, 30, tzinfo=PKT).timestamp(); BAKE_LAST = dt.datetime(2026, 12, 18, 8, 0, tzinfo=PKT).timestamp()
+DRY = "--dry" in sys.argv
+st.setdefault("cur", "Y"); st.setdefault("used", ["Y"]); st.setdefault("var", {}); st.setdefault("best", None); st.setdefault("bakefail", {})
+for _n, (_c, _l, _b) in st["var"].items(): VARS[_n] = (_c, 60000, _l, ""); BASES[_n] = f"{S}/{_b}"
+VARS["Y3"] = ("metadata_Y3.csv", 60000, "1e-5", ""); VARS["Y4"] = ("metadata_Y3.csv", 60000, "5e-6", ""); VARS["Y5"] = ("metadata_Y5.csv", 60000, "1e-5", "")
+def best_ckpt(tag):
+    r, n = tag.rsplit("_", 1); p = f"runs/{r}/ckpts/step{n}.ckpt"; return p if os.path.exists(p) else None
+def bake_busy(): return bool(sh("ps -eo cmd | grep -E '[b]ake_best.sh|[b]akeY1000.sh|[b]akeX2.sh|[b]ake10.py|[p]honrec10.py res/bake'").strip())
+def bake_tick(best):
+    if not best: return
+    T = f"{best}fix_p228"; D = f"res/bake/{T}"; busy = bake_busy()
+    if os.path.exists(f"{D}/best_clean.json") and not busy:
+        cur = os.path.realpath("res/bake/BEST") if os.path.exists("res/bake/BEST") else ""
+        if cur != os.path.realpath(D):
+            log("BAKE OK ->", "res/bake/BEST =", T, "(dry)" if DRY else "")
+            if not DRY: os.symlink(T, "res/bake/BEST.tmp") if not os.path.lexists("res/bake/BEST.tmp") else None; os.replace("res/bake/BEST.tmp", "res/bake/BEST")
+    elif not busy and os.path.exists(f"exports/{best}.onnx") and st["bakefail"].get(T, 0) < 2 and time.time() < BAKE_LAST:
+        log("BAKE START", best, "(dry)" if DRY else "")
+        if not DRY: st["bakefail"][T] = st["bakefail"].get(T, 0) + 1; save(); sh(f"setsid nohup nice -n 10 bash scripts/bake_best.sh {best} > logs/bake_{best}.log 2>&1 < /dev/null &")
+def auto_tick(run):
+    """-> want list. Gate: best export by the 3-draw vowtest (ruler floor). Switch: current run's last 2 x3 results both worse than best -> stop it, start next variant from the best checkpoint."""
+    x3d, rul = SA.x3(), SA.rulers(); best = SA.pick_best(x3d, rul); cur = st["cur"]
+    if best and best != st["best"]:
+        log("BEST_SPEAKER", best, x3d[best], "ruler", SA.ruler_of(best, rul), "(dry)" if DRY else "")
+        if not DRY: st["best"] = best; open("res/BEST_SPEAKER.txt", "w").write(best + "\n"); save()
+    bake_tick(best)
+    stopped = time.time() >= STOP_NEW
+    if not stopped and best:
+        sw = SA.should_switch(x3d, best, cur) or (cur not in run and done(cur, 60000))
+        if sw:
+            bc = best_ckpt(best)
+            if not bc: log("switch blocked: best ckpt missing", best)
+            else:
+                name, csv, lr = SA.next_variant(st["used"], best, VARS)
+                log("SWITCH", cur, "->", name, csv, lr, "from", bc, "best", best, x3d[best], "last2", [(t, x3d[t]) for _, t in SA.run_results(x3d, cur)[-2:]], "(dry)" if DRY else "")
+                if not DRY:
+                    st["used"].append(name); st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, ""); BASES[name] = f"{S}/{bc}"; st["cur"] = name; save()
+                    if cur in run: kill_run(cur, run[cur])
+                    cur = name
+    if not stopped and not DRY:
+        for r in list(run):   # an old run that survived its SIGTERM
+            if r != cur: log("old run still alive, stopping again", r); kill_run(r, run[r])
+    return [] if stopped else [cur]
+
+if DRY:
+    log("DRY RUN (no side effects): cur", st["cur"], "running", running()); print("want", auto_tick(running())); sys.exit(0)
 PREV = [99.0]; LAST = [0.0]
 log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
 while True:
@@ -144,9 +193,7 @@ while True:
             if main: want.append(main[0])
             for v in ("R", "L", "M", "P", "Q"):
                 if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
-        # 12-17: speaker un-paused for run Y only (X2 stays stopped at 11000). Y = X2_8000 warm start, lr 2e-5, data metadata_Y.csv (vowel-free 'alone' clips); one run at a time, and never while the listener's train_tiny9 job is alive.
-        want = ["Y"] if (os.path.exists("data/mix/metadata_Y.csv") and not done("Y", 60000) and "Y" not in st["failed"]) else []; allowed = min(allowed, 1)
-        # 12-17 Kamal approved running alongside the listener: no wait on train_tiny9 (40 GB memory guard below stays)
+        want = auto_tick(run); allowed = min(allowed, 1)  # one run of ours at a time; mem guard below (m - 12 < 40) kept
         active = [w for w in want if w in run]
         while len(run) > allowed:   # yield: newest (last in priority) first
             order = [w for w in want if w in run] + [r for r in run if r not in want]
@@ -169,7 +216,7 @@ while True:
             if not sh(f"ps -eo cmd | grep 'snap10.sh {r} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {r} 12000 > logs/snap_watch_{r}.log 2>&1 < /dev/null &")
         # disk
         if int(sh("df --output=avail -BG . | tail -1").strip().rstrip("G") or 999) < 150:
-            keep = {p for _, p, _ in best(4)}
+            keep = {p for _, p, _ in best(4)} | {p for p in (best_ckpt(st["best"]),) if p} if st.get("best") else {p for _, p, _ in best(4)}
             for r in glob.glob("runs/*"):
                 if os.path.basename(r) in running(): continue
                 for c in ckpts(os.path.basename(r)):

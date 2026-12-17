@@ -1,0 +1,1 @@
+@reboot sleep 90 && cd /home/taleemabad/kamal/phonics-model/round2/speaker_r10 && setsid nohup nice -n 10 python3 scripts/queue_overnight.py >> logs/queue_overnight.log 2>&1 < /dev/null &
