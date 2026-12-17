@@ -143,7 +143,7 @@ while True:
             if main: want.append(main[0])
             for v in ("R", "L", "M", "P", "Q"):
                 if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
-        want = [w for w in want if w == "X2"]; allowed = min(allowed, 1)  # Kamal 12-16: ONE run only (other developers need spark); X2 = vowel-clean m/n/sh/l/y
+        want = []; allowed = min(allowed, 0)  # 12-17 11:25 speaker PAUSED: X2 past 8000 regresses on the vowel gate (34->41/51); GPU to listener v9. Restore .bakX2run to resume X2.  # Kamal 12-16: ONE run only (other developers need spark); X2 = vowel-clean m/n/sh/l/y
         active = [w for w in want if w in run]
         while len(run) > allowed:   # yield: newest (last in priority) first
             order = [w for w in want if w in run] + [r for r in run if r not in want]
