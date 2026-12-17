@@ -8,7 +8,8 @@ def log(ev, **kv): open(LOG, "a").write(f"{now()} {ev} " + " ".join(f"{k}={v}" f
 def avail(): return int(subprocess.check_output("free -g | awk '/^Mem/{print $7}'", shell=True).decode().strip())
 START_GB = 44
 import datetime
-CUTOFF = datetime.datetime(2026, 12, 18, 7, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=5))).timestamp()   # no new job starts after 07:30 PKT 12-18; MIN_GB = 40
+CUTOFF = datetime.datetime(2026, 12, 18, 8, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=5))).timestamp()   # no new job starts after 08:30 PKT 12-18
+FINAL_END = CUTOFF + 1800   # a job must be estimated (1.5 s/step) to end by 09:00 PKT so eval + BEST_LISTENER.txt are final by 09:15; MIN_GB = 40
 BASE = ["--teacher", "../listener_v6/runs/c5_chk/final.pt", "--verifier", "../listener_v6/runs/c5_chk/verifier.pt", "--bs", "96", "--workers", "4", "--ckpt-every", "500", "--sizes", "3mb,5mb", "--narrow", "0.35"]
 # name, list, data arms, packs, init, steps, lr
 STAGES_ALL = [("v9all", "all", "hil,r2,r3,chk,pcoll,ln7", "work/nnces,work/l2arctic,work/elit", "X1", 6000, "6e-4"),
@@ -22,9 +23,9 @@ def run_once(name, lst, data, packs, init, steps, lr, dry=False):
     if i: cmd += ["--init", i]
     if s0 > 0: cmd += ["--start", str(s0)]
     if dry: cmd[cmd.index("--ckpt-every") + 1] = "1000"
-    if time.time() > CUTOFF: log("cutoff_no_new_job", stage=nm); return None
+    if time.time() > CUTOFF or (not dry and time.time() + (st - s0) * 1.5 > FINAL_END): log("cutoff_no_new_job", stage=nm, reason="after 08:30 or would end after 09:00 PKT"); return None
     while avail() < START_GB:
-        if time.time() > CUTOFF: log("cutoff_no_new_job", stage=nm); return None
+        if time.time() > CUTOFF or (not dry and time.time() + (st - s0) * 1.5 > FINAL_END): log("cutoff_no_new_job", stage=nm, reason="after 08:30 or would end after 09:00 PKT"); return None
         log("wait_mem", avail_gb=avail(), stage=nm); time.sleep(600)
     out = open(f"logs/train_{nm}.log", "a"); pr = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, env=ENV, cwd=V7); log("start", stage=nm, pid=pr.pid, from_step=s0, to=st, avail_gb=avail())
     t0 = time.time(); killed = False; hist = []
