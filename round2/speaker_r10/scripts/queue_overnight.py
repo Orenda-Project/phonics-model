@@ -145,7 +145,7 @@ while True:
                 if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
         # 12-17: speaker un-paused for run Y only (X2 stays stopped at 11000). Y = X2_8000 warm start, lr 2e-5, data metadata_Y.csv (vowel-free 'alone' clips); one run at a time, and never while the listener's train_tiny9 job is alive.
         want = ["Y"] if (os.path.exists("data/mix/metadata_Y.csv") and not done("Y", 60000) and "Y" not in st["failed"]) else []; allowed = min(allowed, 1)
-        if "Y" not in run and sh("ps -eo cmd | grep '[t]rain_tiny9.py'").strip(): want = []; log("waiting: listener train_tiny9 still running")
+        # 12-17 Kamal approved running alongside the listener: no wait on train_tiny9 (40 GB memory guard below stays)
         active = [w for w in want if w in run]
         while len(run) > allowed:   # yield: newest (last in priority) first
             order = [w for w in want if w in run] + [r for r in run if r not in want]
