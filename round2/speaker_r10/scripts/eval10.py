@@ -9,7 +9,7 @@ FOLD = bool(os.environ.get("FOLDED")); cfg = json.load(open(os.environ.get("CFG"
 ids = json.load(open(f"{R}/round2/speaker_piper/scripts/ids2.json")); inv = {r["sid"]: r for r in csv.DictReader(open(f"{R}/inventory/en.tsv"), delimiter="\t")}
 pm = json.load(open(f"{R}/ckpt/en/en_GB/alba/medium/config.json"))["phoneme_id_map"]; SCHWA = pm["ə"][0]
 sess = ort.InferenceSession(ONNX, providers=["CPUExecutionProvider"])
-def syn(i, ns, ls, nw, seed=0):
+def syn(i, ns, ls, nw, seed=int(os.environ.get("SEED", "0"))):
     np.random.seed(seed)
     return sess.run(None, {"input": np.array([i], dtype=np.int64), "input_lengths": np.array([len(i)], dtype=np.int64), "scales": np.array([ns, ls, nw], dtype=np.float32), **({} if FOLD else {"sid": np.array([spk], dtype=np.int64)})})[0].squeeze().astype(np.float32)
 UNV = {"cons-f", "cons-s", "digraph-sh", "digraph-th-quiet", "cons-h", "extra-x"}; STOP = {"stop-p", "stop-b", "stop-t", "stop-d", "stop-ck", "stop-g", "stop-j", "digraph-ch"}
