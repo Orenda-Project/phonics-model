@@ -1,0 +1,20 @@
+X2 rows 28848 -> Y rows 26491; added 692
+cons-f             {'250_dropped': 117, '250_kept': 461, '249_cutclean': 54, '249_cutdirty': 32, '249_cutnocons': 25, '250_added_from_cuts': 79}
+cons-h             {'250_dropped': 672, '250_kept': 124, '250_cut': 4, '249_cutnocons': 78, '249_cutdirty': 20, '249_cutclean': 2, '250_added_from_cuts': 80}
+cons-l             {'250_kept': 44, '249_cutdirty': 100, '249_cutnocons': 10, '249_cutclean': 5, '250_added_from_cuts': 15}
+cons-m             {'250_kept': 84, '249_cutdirty': 62, '249_cutclean': 30, '249_cutnocons': 10, '250_added_from_cuts': 40}
+cons-n             {'250_kept': 99, '249_cutnocons': 4, '249_cutdirty': 85, '249_cutclean': 28, '250_added_from_cuts': 32}
+cons-r             {'250_dropped': 186, '250_kept': 38, '249_cutdirty': 59, '249_cutnocons': 34, '249_cutclean': 17, '250_added_from_cuts': 51}
+cons-s             {'250_dropped': 321, '250_kept': 565, '250_cut': 180, '249_cutclean': 72, '249_cutnocons': 11, '249_cutdirty': 29, '250_added_from_cuts': 72}
+cons-v             {'250_kept': 87, '250_dropped': 524, '250_cut': 40, '249_cutnocons': 29, '249_cutclean': 18, '249_cutdirty': 72, '250_added_from_cuts': 47}
+cons-w             {'250_dropped': 215, '250_kept': 15, '250_cut': 15}
+cons-y             {'250_kept': 6, '249_cutdirty': 77, '249_cutnocons': 16, '249_cutclean': 8, '250_added_from_cuts': 24}
+cons-z             {'250_dropped': 258, '250_cut': 100, '250_kept': 96, '249_cutdirty': 97, '249_cutnocons': 11, '249_cutclean': 5, '250_added_from_cuts': 16}
+digraph-ng         {'250_kept': 42, '250_dropped': 79, '249_cutdirty': 75, '249_cutnocons': 26, '249_cutclean': 8, '250_added_from_cuts': 34}
+digraph-sh         {'250_kept': 652, '249_cutclean': 70, '249_cutdirty': 15, '249_cutnocons': 24, '250_added_from_cuts': 70}
+digraph-th-quiet   {'250_kept': 374, '250_dropped': 269, '249_cutclean': 2, '249_cutnocons': 17, '249_cutdirty': 4, '250_added_from_cuts': 19}
+digraph-th-voiced  {'250_kept': 49, '250_dropped': 157, '249_cutdirty': 47, '249_cutnocons': 45, '249_cutclean': 21, '250_added_from_cuts': 66}
+digraph-zh         {'250_dropped': 151, '250_kept': 62, '249_cutnocons': 47, '249_cutdirty': 15, '250_added_from_cuts': 47}
+extra-qu           {'250_dropped': 74, '250_cut': 48, '250_kept': 5}
+extra-x            {'250_cut': 8, '250_kept': 72, '250_dropped': 26}
+TOTAL {'250_dropped': 3049, '250_kept': 2875, '249_cutclean': 340, '249_cutdirty': 789, '249_cutnocons': 387, '250_added_from_cuts': 692, '250_cut': 395}
