@@ -1,0 +1,32 @@
+{
+ "pos_by_tier_src": {
+  "all|aug_safe:web_polyu": 909,
+  "all|harvest_r2:cc": 36,
+  "all|harvest_r2:research": 180,
+  "all|vc_aug": 106,
+  "clean|aug_safe:chaski": 225,
+  "clean|vctk_cut": 4406
+ },
+ "pos_total": 5862,
+ "pos_clean": 4631,
+ "neg": 9,
+ "regfix": {
+  "registry_row_not_an_iso_source": 274,
+  "drop": 89,
+  "cut": 36,
+  "keep": 1
+ },
+ "exclusions": {
+  "aug_vowel_drop": 126,
+  "aug_source_speaker_is_val_or_test": 1247
+ },
+ "aug_detail": {
+  "all|web_polyu|real|untouched": 102,
+  "all|web_polyu|conv|untouched": 807,
+  "clean|chaski|real|untouched": 190,
+  "clean|chaski|real|cut": 33,
+  "clean|chaski|real|keep": 2
+ },
+ "sounds_clean": 43,
+ "sounds_all": 47
+}
