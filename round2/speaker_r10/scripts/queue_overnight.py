@@ -57,8 +57,8 @@ def launch(run, csv, base, steps, lr, extra=""):
     if not sh(f"ps -eo cmd | grep 'snap10.sh {run} ' | grep -v grep"): sh(f"setsid nohup bash scripts/snap10.sh {run} {steps} > logs/snap_watch_{run}.log 2>&1 < /dev/null &")
 def kill_run(run, pid): log("STOP", run, "pid", pid, "step", last_step(run)); os.kill(pid, signal.SIGTERM)
 # ---- plan: name -> (csv, steps, lr, extra); K main chain + variants
-BASES = {"X": f"{S}/runs/R/ckpts/step5000.ckpt", "X2": f"{S}/runs/R/ckpts/step5000.ckpt", "W": f"{S}/runs/R/ckpts/step5000.ckpt", "S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt", "V1": f"{S}/runs/R/ckpts/step5000.ckpt", "V2": f"{S}/runs/R/ckpts/step5000.ckpt", "V3": f"{S}/runs/R/ckpts/step5000.ckpt"}
-VARS = {"X": ("metadata_X.csv", 8000, "5e-5", ""), "X2": ("metadata_X2.csv", 30000, "5e-5", ""), "W": ("metadata_W.csv", 8000, "5e-5", ""), "V1": ("metadata_V1.csv", 0, "5e-5", ""), "V2": ("metadata_V2.csv", 2000, "5e-5", ""), "V3": ("metadata_V3.csv", 2000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
+BASES = {"X": f"{S}/runs/R/ckpts/step5000.ckpt", "X2": f"{S}/runs/R/ckpts/step5000.ckpt", "Y": f"{S}/runs/X2/ckpts/step8000.ckpt", "W": f"{S}/runs/R/ckpts/step5000.ckpt", "S": f"{S}/runs/S/base_K8000_sym.ckpt", "S2": f"{S}/runs/S/base_K8000_sym.ckpt", "T": f"{S}/runs/S2/ckpts/step3000.ckpt", "U": f"{S}/runs/R/ckpts/step3000.ckpt", "V1": f"{S}/runs/R/ckpts/step5000.ckpt", "V2": f"{S}/runs/R/ckpts/step5000.ckpt", "V3": f"{S}/runs/R/ckpts/step5000.ckpt"}
+VARS = {"X": ("metadata_X.csv", 8000, "5e-5", ""), "X2": ("metadata_X2.csv", 30000, "5e-5", ""), "Y": ("metadata_Y.csv", 60000, "2e-5", ""), "W": ("metadata_W.csv", 8000, "5e-5", ""), "V1": ("metadata_V1.csv", 0, "5e-5", ""), "V2": ("metadata_V2.csv", 2000, "5e-5", ""), "V3": ("metadata_V3.csv", 2000, "5e-5", ""), "U": ("metadata_K_fric.csv", 6000, "1e-4", ""), "T": ("metadata_T.csv", 4500, "2e-4", ""), "S": ("metadata_S.csv", 8000, "5e-5", ""), "S2": ("metadata_S2.csv", 3500, "5e-5", ""), "R": ("metadata_K_fric.csv", 8000, "5e-5", ""), "P": ("metadata_K_nocuts.csv", 8000, "1e-4", ""), "Q": ("metadata_K_nocuts.csv", 8000, "5e-5", "--model.use_mrd true"), "L": ("metadata_K.csv", 8000, "5e-5", "--model.use_mrd true"), "M": ("metadata_K_nocuts.csv", 0, "5e-5", ""), "N": ("metadata_K.csv", 8000, "1e-4", "")}
 CHAIN = [("K", 12000, "5e-5")]  # KB..KD dropped: K is on a plateau on the ruler, lowering lr only polishes
 def build():
     cf = f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv"
@@ -143,7 +143,9 @@ while True:
             if main: want.append(main[0])
             for v in ("R", "L", "M", "P", "Q"):
                 if not done(v, VARS[v][1]) and v not in st["failed"]: want.append(v)
-        want = []; allowed = min(allowed, 0)  # 12-17 11:25 speaker PAUSED: X2 past 8000 regresses on the vowel gate (34->41/51); GPU to listener v9. Restore .bakX2run to resume X2.  # Kamal 12-16: ONE run only (other developers need spark); X2 = vowel-clean m/n/sh/l/y
+        # 12-17: speaker un-paused for run Y only (X2 stays stopped at 11000). Y = X2_8000 warm start, lr 2e-5, data metadata_Y.csv (vowel-free 'alone' clips); one run at a time, and never while the listener's train_tiny9 job is alive.
+        want = ["Y"] if (os.path.exists("data/mix/metadata_Y.csv") and not done("Y", 60000) and "Y" not in st["failed"]) else []; allowed = min(allowed, 1)
+        if "Y" not in run and sh("ps -eo cmd | grep '[t]rain_tiny9.py'").strip(): want = []; log("waiting: listener train_tiny9 still running")
         active = [w for w in want if w in run]
         while len(run) > allowed:   # yield: newest (last in priority) first
             order = [w for w in want if w in run] + [r for r in run if r not in want]
