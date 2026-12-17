@@ -22,10 +22,10 @@ def run_once(name, lst, data, packs, init, steps, lr, dry=False):
     while avail() < START_GB:
         log("wait_mem", avail_gb=avail(), stage=nm); time.sleep(600)
     out = open(f"logs/train_{nm}.log", "a"); pr = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, env=ENV, cwd=V7); log("start", stage=nm, pid=pr.pid, from_step=s0, to=st, avail_gb=avail())
-    t0 = time.time(); killed = False
+    t0 = time.time(); killed = False; hist = []
     while pr.poll() is None:
-        time.sleep(30)
-        if time.time() - t0 > 240 and avail() < MIN_GB: log("kill_low_mem", pid=pr.pid, avail_gb=avail()); pr.send_signal(signal.SIGTERM); killed = True; time.sleep(20); break
+        time.sleep(60); hist = (hist + [avail()])[-3:]   # guard: max of the last 3 readings (one per minute) must be low, never a single reading; no check during the first 5 min of startup
+        if time.time() - t0 > 300 and len(hist) == 3 and max(hist) < MIN_GB: log("kill_low_mem", pid=pr.pid, avail_gb=hist); pr.send_signal(signal.SIGTERM); killed = True; time.sleep(20); break
     log("end", stage=nm, rc=pr.poll(), step=step_of(nm), killed=killed); return killed
 for (name, lst, data, packs, init, steps, lr) in STAGES:
     if step_of(name) >= steps: log("skip_done", stage=name); continue
