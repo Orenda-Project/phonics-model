@@ -9,7 +9,7 @@ def avail(): return int(subprocess.check_output("free -g | awk '/^Mem/{print $7}
 START_GB = 46; MIN_GB = 40
 BASE = ["--teacher", "../listener_v6/runs/c5_chk/final.pt", "--verifier", "../listener_v6/runs/c5_chk/verifier.pt", "--bs", "96", "--workers", "4", "--ckpt-every", "500", "--sizes", "3mb,5mb", "--narrow", "0.35"]
 # name, list, data arms, packs, init, steps, lr
-STAGES = [("v9all", "all", "hil,r2,r3,chk,pcoll,ln7", "work/nnces,work/l2arctic,work/elit", "X1", 6000, "6e-4"),
+STAGES_ALL = [("v9all", "all", "hil,r2,r3,chk,pcoll,ln7", "work/nnces,work/l2arctic,work/elit", "X1", 6000, "6e-4"),
           ("v9clean", "clean", "hil,chk", "work/nnces", "", 10000, "2e-3")]
 def step_of(n): p = f"runs/{n}/step.txt"; return int(open(p).read()) if os.path.exists(p) else 0
 def run_once(name, lst, data, packs, init, steps, lr, dry=False):
@@ -27,12 +27,28 @@ def run_once(name, lst, data, packs, init, steps, lr, dry=False):
         time.sleep(60); hist = (hist + [avail()])[-3:]   # guard: max of the last 3 readings (one per minute) must be low, never a single reading; no check during the first 5 min of startup
         if time.time() - t0 > 300 and len(hist) == 3 and max(hist) < MIN_GB: log("kill_low_mem", pid=pr.pid, avail_gb=hist); pr.send_signal(signal.SIGTERM); killed = True; time.sleep(20); break
     log("end", stage=nm, rc=pr.poll(), step=step_of(nm), killed=killed); return killed
+ADOPT = os.environ.get("V9_ADOPT_PID")   # a run started by the previous queue process: wait for it (never start a second run), then continue
+while ADOPT and os.path.exists(f"/proc/{ADOPT}"): time.sleep(30)
+if ADOPT: log("adopted_run_ended", pid=ADOPT, step=step_of("v9all"))
+STAGES = [x for x in STAGES_ALL if x[0] in os.environ.get("V9_STAGES", "v9all").split(",")]   # v9clean stays defined; start it later with V9_STAGES=v9clean
+def evaluate(name):
+    sh = lambda c, o: subprocess.call(c, shell=True, stdout=open(o, "a"), stderr=subprocess.STDOUT, env=dict(ENV, CUDA_VISIBLE_DEVICES=""))
+    os.makedirs(f"export/{name}", exist_ok=True)
+    sh(f"nice -n 10 {PY} -I {V9}/scripts/export_tiny7.py {V9}/runs/{name} {V9}/export/{name}", f"logs/export_{name}.log")
+    for sz in ("3mb", "5mb"):
+        f = f"{V9}/export/{name}/listener_v7_tiny_{sz}.onnx"
+        if os.path.exists(f): sh(f"nice -n 10 bash {V7}/scripts/eval_model7.sh {name}_{sz} {f}", f"logs/eval_{name}_{sz}.log")
+    log("eval_done", stage=name)
 for (name, lst, data, packs, init, steps, lr) in STAGES:
-    if step_of(name) >= steps: log("skip_done", stage=name); continue
+    if step_of(name) >= steps:
+        log("skip_done", stage=name)
+        if not os.path.exists(f"logs/eval_{name}_3mb.log"): log("gpu_free", stage=name); evaluate(name)
+        continue
     if step_of(name) == 0:
         while run_once(name, lst, data, packs, init, steps, lr, dry=True): pass
         if "training done" not in open(f"logs/train_dry_{name}.log").read(): log("dry_failed", stage=name); continue
     for att in range(20):
         if not run_once(name, lst, data, packs, init, steps, lr): break
     log("stage_done", stage=name, step=step_of(name))
+    if step_of(name) >= steps: log("gpu_free", stage=name); evaluate(name)   # eval and export are CPU only; the GPU is free from gpu_free
 log("queue_end")
