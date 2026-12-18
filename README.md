@@ -43,7 +43,7 @@ python latest/listener/check.py m.wav m    # prints correct, not sure or wrong
 
 | Model | Score | Notes |
 |---|---|---|
-| Speaker Y9_250 (Piper-medium VITS, voice vctk_p228, 77 MB) | extra vowel heard in 87 of 153 test takes (lower is better); m/n/sh/l/y wrong in 23 of 45; ruler 0.560 | weak sounds: l, y, ng, r, w, qu, zh, quiet th |
+| Speaker Y11_500 (Piper-medium VITS, voice vctk_p228, 77 MB) | extra vowel heard in 77 of 153 test takes (lower is better); m/n/sh/l/y wrong in 20 of 45; ruler 0.577 | weak sounds: l, y, ng, r, w, qu, zh, quiet th |
 | Listener X1 (3 MB) | 57% of correct sounds accepted, 9% of wrong ones accepted (clean test set) | phone-sim 47/9, children 49/10, Chaski 49/18; the 80/10 target was not met |
 
 Never use the listener alone to tell a child "wrong".
