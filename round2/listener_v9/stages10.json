@@ -1,0 +1,52 @@
+[
+ {
+  "name": "v10a",
+  "script": "train_tiny9.py",
+  "list": "all",
+  "init": "X1",
+  "steps": 3000,
+  "lr": "1.5e-4",
+  "poswt": 1.0,
+  "seed": 51
+ },
+ {
+  "name": "v10b",
+  "script": "train_tiny10.py",
+  "list": "all",
+  "init": "X1",
+  "steps": 3000,
+  "lr": "2e-4",
+  "poswt": 2.5,
+  "seed": 52
+ },
+ {
+  "name": "v10c",
+  "script": "train_tiny10.py",
+  "list": "all",
+  "init": "X1",
+  "steps": 3000,
+  "lr": "1e-4",
+  "poswt": 4.0,
+  "seed": 53
+ },
+ {
+  "name": "v10d",
+  "script": "train_tiny10.py",
+  "list": "all",
+  "init": "X1",
+  "steps": 5000,
+  "lr": "3e-4",
+  "poswt": 2.5,
+  "seed": 54
+ },
+ {
+  "name": "v10e",
+  "script": "train_tiny10.py",
+  "list": "all",
+  "init": "X1",
+  "steps": 3000,
+  "lr": "2e-4",
+  "poswt": 6.0,
+  "seed": 55
+ }
+]
