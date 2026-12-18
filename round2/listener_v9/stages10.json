@@ -30,23 +30,33 @@
   "seed": 53
  },
  {
+  "name": "avgX1v10a",
+  "script": "train_tiny9.py",
+  "list": "all",
+  "init": "X1",
+  "steps": 3000,
+  "lr": "1e-4",
+  "poswt": 1.0,
+  "seed": 0
+ },
+ {
   "name": "v10d",
   "script": "train_tiny10.py",
   "list": "all",
   "init": "X1",
-  "steps": 5000,
-  "lr": "3e-4",
-  "poswt": 2.5,
+  "steps": 3000,
+  "lr": "1e-4",
+  "poswt": 1.5,
   "seed": 54
  },
  {
-  "name": "v10e",
-  "script": "train_tiny10.py",
+  "name": "v10f",
+  "script": "train_tiny9.py",
   "list": "all",
   "init": "X1",
-  "steps": 3000,
-  "lr": "2e-4",
-  "poswt": 6.0,
-  "seed": 55
+  "steps": 4000,
+  "lr": "4e-4",
+  "poswt": 1.0,
+  "seed": 56
  }
 ]
