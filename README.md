@@ -1,5 +1,24 @@
 # phonics-model
 
+> **Research preview. Not for commercial use.** The models trained in this project (speaker and listener, published at https://huggingface.co/oyekamal/phonics-models) were trained partly on non-commercial or unclear-licence data. Nobody has approved their sound by ear, and their scores are machine scores. Do not use them in a commercial product. The code, plans and notes in this repo contain no audio and no model weights.
+>
+> **Licence of each part**
+>
+> | Part | Licence or status |
+> |---|---|
+> | Code, plans, notes, manifests in this repo | No licence file yet: all rights reserved until one is added. Read, cite and reproduce the method; ask before reusing the code. |
+> | Piper / VITS training code and the alba base checkpoint | Piper training code GPL-3.0; base checkpoint MIT (rhasspy/piper-checkpoints); its data is CC BY 4.0 (Alba corpus, Hi-Fi TTS) |
+> | CSTR VCTK, LibriTTS-R, Hi-Fi TTS | CC BY 4.0 (attribution required) |
+> | Common Phone, Common Voice Urdu, NNCES children | CC0 |
+> | L2-ARCTIC | CC BY-NC (non-commercial) |
+> | Hindi-speaker letter names | CC BY-NC-SA (non-commercial) |
+> | Kaggle phoneme sound collection | GPL-3.0, origin unknown |
+> | Early-literacy screening set | Licence doubtful |
+> | ReadingCraft audio, teacher clips, YouTube harvest clips | Rights reserved or standard YouTube licence: used for private research training and comparison only. No such audio is in this repo or on Hugging Face. |
+> | Model weights (`oyekamal/phonics-models`) | Research preview. Because they saw the NC, GPL and rights-reserved sets above, treat them as non-commercial. A shippable model must be retrained on clean-tier data only. |
+>
+> Per-round detail on which data each model saw is in [RUNLOG.md](RUNLOG.md) and `round2/*/DATA.md`. Parts of the text below are from the early planning stage and are out of date; RUNLOG.md is current.
+
 A plan to train a small model of our own that says English phonics sounds the way a phonics teacher does: the pure sound, never the letter name. It must be tiny enough to run offline in the browser and on low-end Android. English comes first, then Urdu.
 
 **Status: research and plan only. Nothing is recorded or trained yet, and nobody has listened to any model output.**
