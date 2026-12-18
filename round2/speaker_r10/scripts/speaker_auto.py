@@ -46,3 +46,17 @@ def b_next(used_b, b_chain=B_CHAIN):
     return None
 def b_can_start(avail_gb, foreign_gpu_gb, peak_gb, max_foreign_gb): return foreign_gpu_gb <= max_foreign_gb and avail_gb - peak_gb >= MIN_FREE_GB
 def b_must_stop(avail_gb_eff): return avail_gb_eff < MIN_FREE_GB
+
+# ---- 12-18 weekend generator (Kamal: training never runs out of work). Pure helpers; the queue holds the history in queue_state.json st["gen"].
+# New variants are always around the CURRENT BEST checkpoint: warm start from it, metadata_Y6 mix, lr in GEN_LRS, a new explicit seed, ckpt+export every 250, max GEN_STEPS steps,
+# and the queue stops them after 4 worse 3-draw gates (should_switch). A config (base ckpt, csv, lr, seed) is never used twice: the seed advances until the key is new.
+GEN_LRS = ["3e-6", "5e-6", "1e-5"]; GEN_CSV = "metadata_Y6.csv"; GEN_STEPS = 2000
+def cfg_key(c): return (c["base"], c["csv"], c["lr"], int(c["seed"]))
+def gen_variant(gen, base, lane="A"):
+    """gen = {name: cfg} history (any lane); base = best checkpoint path relative to speaker_r10. Returns a NEW cfg (never empty, never a repeat of a (base, csv, lr, seed) already in gen)."""
+    keys = {cfg_key(c) for c in gen.values()}
+    n = 1 + max([int(re.sub(r"\D", "", k) or 0) for k in gen] + [0])
+    for seed in range(1, 10 ** 6):
+        for lr in GEN_LRS:
+            c = dict(name=f"Yg{n}", csv=GEN_CSV, lr=lr, seed=seed, base=base, steps=GEN_STEPS, lane=lane)
+            if cfg_key(c) not in keys: return c

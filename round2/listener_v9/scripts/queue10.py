@@ -1,6 +1,7 @@
 """listener v10 queue (runs ON SPARK, detached, nice 10): ONE listener run at a time, stages read from stages10.json each loop (append to add work; never stops, idles only when the list is empty).
 Memory guard: start needs >= 44 GB available; after the first 5 min kill BY PID only if 3 consecutive minute readings are < 40 GB. Resumes from the 500-step checkpoints. Eval (CPU) runs in a thread while the next job trains."""
 import os, sys, json, time, subprocess, signal, threading
+STOPFILE = os.path.expanduser("~/kamal/phonics-model/STOP_NEW")   # Kamal's stop switch: `touch ~/kamal/phonics-model/STOP_NEW` = no NEW stage starts and none is generated (a running stage finishes); `rm` it to continue
 V9 = os.path.expanduser("~/kamal/phonics-model/round2/listener_v9"); V7 = V9.replace("listener_v9", "listener_v7"); os.chdir(V9)
 PY = os.path.expanduser("~/kamal/sound-garden-listen/venv/bin/python"); ENV = dict(os.environ, HF_HUB_OFFLINE="1", PCREP="8"); LOG = V9 + "/logs/queue10.log"
 now = lambda: time.strftime("%Y-%m-%d %H:%M:%S")
@@ -35,8 +36,19 @@ BASE = ["--teacher", "../listener_v6/runs/c5_chk/final.pt", "--verifier", "../li
 DATA = "hil,r2,r3,chk,pcoll,ln7"; PACKS = "work/nnces,work/l2arctic,work/elit"
 def step_of(n): p = f"runs/{n}/step.txt"; return int(open(p).read()) if os.path.exists(p) else 0
 def stages(): return json.load(open(V9 + "/stages10.json"))
+sys.path.insert(0, V9 + "/scripts"); import gen10   # weekend generator: when a lane has no pending stage, append a new one (history stays in stages10.json)
+GLOCK = threading.Lock(); EVDONE = set()
+def append_stage(lane):
+    """Under a lock: re-read stages10.json, generate the next stage for `lane`, write it back atomically (backup stages10.json.bak_gen once)."""
+    with GLOCK:
+        st = stages(); c = gen10.next_stage(lane, st); st.append(c)
+        if not os.path.exists(V9 + "/stages10.json.bak_gen"): open(V9 + "/stages10.json.bak_gen", "w").write(open(V9 + "/stages10.json").read())
+        open(V9 + "/stages10.json.tmp", "w").write(json.dumps(st, indent=1)); os.replace(V9 + "/stages10.json.tmp", V9 + "/stages10.json"); return c
 def run_once(S):
-    name = S["name"]; s0 = step_of(name); st = S["steps"]; laneB = S.get("lane", "A") == "B"; floor = B_MIN_GB if laneB else MIN_GB
+    name = S["name"]
+    if S.get("avg"):   # averaged-checkpoint stage: CPU only, no training
+        subprocess.call([PY, "-I", f"{V9}/scripts/avg10.py", name, str(S["steps"]), S.get("sizes", "3mb"), ",".join(S["avg"])], stdout=open(f"logs/train_{name}.log", "a"), stderr=subprocess.STDOUT, env=dict(ENV, CUDA_VISIBLE_DEVICES=""), cwd=V9); log("avg_done", stage=name, members=",".join(S["avg"])); return
+    s0 = step_of(name); st = S["steps"]; laneB = S.get("lane", "A") == "B"; floor = B_MIN_GB if laneB else MIN_GB
     pids = alive(name)
     if pids:
         log("adopt_running", stage=name, pid=pids[0])
@@ -70,19 +82,27 @@ def evaluate(name):
         if os.path.exists(f): sh(f"nice -n 10 bash {V7}/scripts/eval_model7.sh {name}_{sz} {f}", f"logs/eval_{name}_{sz}.log")
     need = [f"{V9}/export/{name}/listener_v7_tiny_{z}.onnx" for z in SZ] + [f"{V7}/preds/calib_{name}_{z}.json" for z in SZ]
     miss = [os.path.basename(p) for p in need if not os.path.exists(p)]
-    log("eval_FAILED_missing" if miss else "eval_done", stage=name, missing=",".join(miss))
+    log("eval_FAILED_missing" if miss else "eval_done", stage=name, missing=",".join(miss)); EVDONE.add(name)
     if not miss:
         subprocess.call(f"{PY} -I {V9}/scripts/pick9.py > logs/pick10.out 2>&1", shell=True); log("pick_done", best=open(V9 + "/BEST_LISTENER.txt").readline().strip())
 log("queue10_start", pid=os.getpid()); EV = set()
 def ev(n):
     if n in EV: return
     EV.add(n); threading.Thread(target=evaluate, args=(n,), daemon=True).start()
+T_IDLE = {}; T_GEN = {}
 def lane_loop(lane):
   while True:
       todo = [S for S in stages() if S.get("lane", "A") == lane and step_of(S['name']) < S['steps'] and not os.path.exists('logs/fail_' + S['name'])]
       for S in stages():   # finished but never evaluated (any lane; ev() dedups)
           if step_of(S['name']) >= S['steps'] and not os.path.exists('logs/eval_' + S['name'] + '_' + sizes_of(S)[0] + '.log'): ev(S['name'])
-      if not todo: time.sleep(120); continue
+      if os.path.exists(STOPFILE): time.sleep(120); continue   # STOP_NEW: nothing new starts, nothing is generated
+      if not todo:
+          if lane == "B" and any(n in EV and n not in EVDONE for n in [S["name"] for S in stages() if S.get("lane") == "B"]) and time.time() - T_IDLE.setdefault(lane, time.time()) < 1200: time.sleep(60); continue   # let the newest bigger run finish its eval first (up to 20 min) so the next stage continues from the best bigger one
+          if time.time() - T_GEN.get(lane, 0) < 600: time.sleep(120); continue   # at most one generated stage per lane per 10 min (a stage that fails at once must not spin the generator)
+          T_GEN[lane] = time.time()
+          try: c = append_stage(lane); log("gen_stage", lane=lane, stage=c["name"], init=c.get("init"), lr=c.get("lr"), seed=c.get("seed"), steps=c.get("steps"), sizes=c.get("sizes"), avg=",".join(c.get("avg", [])))
+          except Exception as e: log("gen_error", lane=lane, err=repr(e)); time.sleep(120)
+          T_IDLE.pop(lane, None); continue
       S = todo[0]
       for att in range(5):
           run_once(S)

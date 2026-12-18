@@ -123,6 +123,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speaker_a
 PKT = dt.timezone(dt.timedelta(hours=5)); STOP_NEW = float("inf"); BAKE_LAST = float("inf")  # 12-18 10:40: Kamal removed the 08:30 freeze: run until he says stop, GPU never idle
 DRY = "--dry" in sys.argv
 st.setdefault("cur", "Y"); st.setdefault("used", ["Y"]); st.setdefault("var", {}); st.setdefault("best", None); st.setdefault("bakefail", {})
+E250 = "--trainer.callbacks.every_n_train_steps=250"
 PRESET = ("Y8", "Y9", "Y10", "Y11")  # 12-18 12:40: variants with their own base/steps/extra; never overridden by st["var"] or the switch (the old override dropped the 250-step checkpoint flag)
 for _n, (_c, _l, _b) in st["var"].items():
     if _n not in PRESET: VARS[_n] = (_c, 60000, _l, "--trainer.callbacks.every_n_train_steps=250"); BASES[_n] = f"{S}/{_b}"
@@ -136,10 +137,20 @@ VARS["Y9"] = ("metadata_Y6.csv", 1500, "1e-5", "--trainer.callbacks.every_n_trai
 # 12-18 round 4, LANE B (second concurrent run, Kamal: use spare box capacity). Own chain, preset base/steps/extra, ckpt+export every 250, ends at 1500.
 #  Y10 = metadata_Y6 (25% sentences) warm-started from X2_8000 (a different base from every Y run) at lr 5e-6.
 #  Y11 = metadata_Y11 (25% sentences + 3 copies of the phone-checked alone clips = Y6 rows + Y3's d1_/d2_ copies) from Y_1000, lr 1e-5: alone-clip share up with fewer sentences, not the all-sentence mix that Y3/Y7 showed is worse.
-E250 = "--trainer.callbacks.every_n_train_steps=250"
 VARS["Y10"] = ("metadata_Y6.csv", 1500, "5e-6", E250); BASES["Y10"] = f"{S}/runs/X2/ckpts/step8000.ckpt"
 VARS["Y11"] = ("metadata_Y11.csv", 1500, "1e-5", E250); BASES["Y11"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
 B_CHAIN = SA.B_CHAIN; st.setdefault("curB", None); st.setdefault("usedB", [])
+st.setdefault("gen", {}); st.setdefault("retire", [])
+STOPFILE = f"{R}/STOP_NEW"   # Kamal's stop switch: `touch ~/kamal/phonics-model/STOP_NEW` = no NEW run starts (running ones finish: generated runs end at 2000 steps); `rm` it to continue
+def stop_new(): return time.time() >= STOP_NEW or os.path.exists(STOPFILE)
+def gen_register(c):   # make a generated cfg known to VARS / BASES / lane lists (also called at startup for the history)
+    VARS[c["name"]] = (c["csv"], c["steps"], c["lr"], f"{E250} --seed_everything {c['seed']}"); BASES[c["name"]] = f"{S}/{c['base']}"
+    if c["lane"] == "B" and c["name"] not in B_CHAIN: B_CHAIN.append(c["name"])
+for _c in st["gen"].values(): gen_register(_c)
+def new_gen(lane, bc):
+    """Append a new generated variant for `lane` (history in st["gen"] + logs/gen_variants.tsv). bc = best ckpt path."""
+    c = SA.gen_variant(st["gen"], bc, lane); st["gen"][c["name"]] = c; gen_register(c); st["used" if lane == "A" else "usedB"].append(c["name"]); save()
+    open("logs/gen_variants.tsv", "a").write("\t".join(str(x) for x in (dt.datetime.now().strftime("%m-%d %H:%M"), lane, c["name"], c["base"], c["csv"], c["lr"], c["seed"], c["steps"])) + "\n"); return c
 B_PEAK_GB = 14.0   # measured: Y9r1 start dropped MemAvailable by 14 GB in its first tick (steady state ~5-8 GB); the margin a new speaker run must leave
 B_MAX_FG = 8.0     # start lane B only when other users GPU memory is <= 8 GB (same threshold the old allowed-runs rule used for 2 runs)
 def best_ckpt(tag):
@@ -163,18 +174,20 @@ def auto_tick(run):
         log("BEST_SPEAKER", best, x3d[best], "ruler", SA.ruler_of(best, rul), "(dry)" if DRY else "")
         if not DRY: st["best"] = best; open("res/BEST_SPEAKER.txt.tmp", "w").write(best + "\n"); os.replace("res/BEST_SPEAKER.txt.tmp", "res/BEST_SPEAKER.txt"); save()
     bake_tick(best)
-    stopped = time.time() >= STOP_NEW
+    stopped = stop_new()
     if not stopped and best:
-        sw = SA.should_switch(x3d, best, cur) or (cur not in run and done(cur, VARS.get(cur, ("", 60000))[1]))
+        sw = SA.should_switch(x3d, best, cur) or (cur not in run and done(cur, VARS.get(cur, ("", 60000))[1])) or cur in st["retire"]
         if sw:
             bc = best_ckpt(best)
             if not bc: log("switch blocked: best ckpt missing", best)
             else:
-                name, csv, lr = SA.next_variant(st["used"], best, VARS)
+                nxt = [n for n, _, _ in SA.CHAIN if n not in st["used"]]
+                if nxt or DRY: name, csv, lr = SA.next_variant(st["used"], best, VARS) if nxt else ("Yg%d" % (1 + len(st["gen"])), SA.GEN_CSV, "gen")
+                else: g = new_gen("A", bc); name, csv, lr = g["name"], g["csv"], g["lr"]; st["used"].pop()   # new_gen already appended the name to used; the SWITCH code below appends it once
                 log("SWITCH", cur, "->", name, csv, lr, "from", bc, "best", best, x3d[best], "last2", [(t, x3d[t]) for _, t in SA.run_results(x3d, cur)[-2:]], "(dry)" if DRY else "")
                 if not DRY:
                     st["used"].append(name); st["cur"] = name
-                    if name not in PRESET: st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, "--trainer.callbacks.every_n_train_steps=250"); BASES[name] = f"{S}/{bc}"
+                    if name not in PRESET and name not in st["gen"]: st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, "--trainer.callbacks.every_n_train_steps=250"); BASES[name] = f"{S}/{bc}"
                     save()
                     if cur in run: kill_run(cur, run[cur])
                     cur = name
@@ -198,9 +211,16 @@ def lane_b_tick(run, m, m_eff, fg):
     if st["curB"] and st["curB"] not in runB and done(st["curB"], VARS[st["curB"]][1]): log("LANE B done", st["curB"]); st["curB"] = None; save()
     if SA.b_must_stop(m_eff) and runB:
         r, p = sorted(runB.items(), key=lambda kv: -kv[1])[0]; log("LANE B yield: memory", round(m_eff), "GB < 40, stopping", r, "by pid (resumes from its checkpoint later)"); kill_run(r, p); runB.pop(r); return m
+    if runB and st["curB"] in runB and st["curB"] in st["gen"] and st.get("best") and SA.should_switch(SA.x3(), st["best"], st["curB"]):
+        r = st["curB"]; log("LANE B generated run", r, "had 4 worse gates, stopping by pid"); kill_run(r, runB[r]); st["curB"] = None; save(); return m
     if runB: return m
+    if stop_new(): return m
     if not st["curB"]:
         nb = SA.b_next(st["usedB"], B_CHAIN)
+        if not nb:
+            bc = best_ckpt(st["best"]) if st.get("best") else None
+            if not bc: log("lane B: nothing to generate, best ckpt missing"); return m
+            nb = new_gen("B", bc)["name"]; st["usedB"].pop(); log("LANE B GEN", nb, st["gen"][nb])
         if not nb: return m
         st["curB"] = nb; st["usedB"].append(nb); save(); log("LANE B next", nb)
     w = st["curB"]
@@ -212,9 +232,40 @@ def lane_b_tick(run, m, m_eff, fg):
     try: launch(w, csv, BASES[w], steps, lr, extra); LAST[0] = time.time(); return m - B_PEAK_GB
     except Exception as e: st["failed"].append(w); st["curB"] = None; save(); log("lane B launch fail", w, e); return m
 
+def thin():
+    """Weekend disk control (every 30 min). Finished runs only (not running, not cur/curB): delete the per-run dataset cache (5 GB, rebuilt only if a run is resumed) and every ckpt whose export is done (exports/RUN_N.done) EXCEPT
+    steps that are multiples of 1000, the global best, every tag that was ever BEST_SPEAKER, the 4 best by the machine score, and every ckpt used as a base by any variant. Exports, res/ and logs are never touched. Manifest: logs/thin_manifest.tsv."""
+    try:
+        live = set(running()) | {st["cur"], st.get("curB")}
+        keep = {os.path.realpath(p) for p in BASES.values()} | {os.path.realpath(f"{S}/{v[2]}") for v in st["var"].values() if len(v) > 2} | {os.path.realpath(f"{S}/{c['base']}") for c in st["gen"].values()}
+        for t in [st.get("best")] + re.findall(r"BEST_SPEAKER (\w+)", open("logs/queue_overnight.log", errors="replace").read()):
+            p = best_ckpt(t) if t else None
+            if p: keep.add(os.path.realpath(p))
+        keep |= {os.path.realpath(p) for _, p, _ in best(4)}
+        freed = 0
+        for r in glob.glob("runs/*"):
+            run = os.path.basename(r)
+            if run in live or not os.path.isdir(f"{r}/ckpts"): continue
+            cs = ckpts(run)
+            if not cs or time.time() - os.path.getmtime(cs[-1]) < 3600: continue   # still fresh (a watcher may be exporting)
+            if all(os.path.exists(f"exports/{run}_{int(re.search(r'step(\d+)', c).group(1))}.done") for c in cs):   # every export done: its snap10.sh watcher only sleeps (they leaked 50+ of them); stop it BY PID
+                for l in sh("ps -eo pid,cmd").splitlines():
+                    m_ = re.match(r"\s*(\d+) bash scripts/snap10\.sh (\S+) ", l)
+                    if m_ and m_.group(2) == run: os.kill(int(m_.group(1)), signal.SIGTERM); open("logs/thin_manifest.tsv", "a").write(f"{dt.datetime.now():%m-%d %H:%M}\twatcher {run} pid {m_.group(1)}\n")
+            if os.path.isdir(f"{r}/cache"): freed += int(sh(f"du -sm {r}/cache | cut -f1") or 0); shutil.rmtree(f"{r}/cache", ignore_errors=True); open("logs/thin_manifest.tsv", "a").write(f"{dt.datetime.now():%m-%d %H:%M}\t{r}/cache\n")
+            for c in cs:
+                n = int(re.search(r"step(\d+)", c).group(1))
+                if n % 1000 == 0 or os.path.realpath(c) in keep or not os.path.exists(f"exports/{run}_{n}.done"): continue
+                freed += os.path.getsize(c) // 2 ** 20; os.remove(c); open("logs/thin_manifest.tsv", "a").write(f"{dt.datetime.now():%m-%d %H:%M}\t{c}\n")
+        if freed: log("thin freed MB", freed)
+    except Exception as e: log("thin error", repr(e))
+
 if DRY:
-    log("DRY RUN (no side effects): cur", st["cur"], "running", running()); print("want", auto_tick(SA.lane_a_runs(running(), B_CHAIN))); sys.exit(0)
-PREV = [99.0]; LAST = [0.0]
+    log("DRY RUN (no side effects): cur", st["cur"], "running", running()); print("want", auto_tick(SA.lane_a_runs(running(), B_CHAIN)))
+    _bc = best_ckpt(st["best"]) if st.get("best") else None; _g = dict(st["gen"])
+    for _lane in ("A", "B", "A", "B", "A"): _c = SA.gen_variant(_g, _bc, _lane); _g[_c["name"]] = _c; print("would append next, lane", _lane, "->", _c)
+    sys.exit(0)
+PREV = [99.0]; LAST = [0.0]; LAST_THIN = [0.0]
 log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
 while True:
     try:
@@ -274,6 +325,7 @@ while True:
                 if os.path.basename(r) in running(): continue
                 for c in ckpts(os.path.basename(r)):
                     if c not in keep and int(re.search(r"step(\d+)", c).group(1)) % 2000: os.remove(c); log("pruned", c)
+        if time.time() - LAST_THIN[0] > 1800: LAST_THIN[0] = time.time(); thin()
         m = lane_b_tick(runAll, m, m_eff, fg)
         log("tick mem %.0f foreign %.1f allowed %d running %s steps %s laneB %s" % (m, fg, allowed, sorted(running()), {r: last_step(r) for r in running()}, st["curB"]))
     except SystemExit: raise
