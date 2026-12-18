@@ -4,7 +4,7 @@ RUN=$1; STOP=${2:-8000}; R=$HOME/kamal/phonics-model; S=$R/round2/speaker_r10; c
 export TORCH_HOME=$R/round1/torch-home; source $R/.venv-piper/bin/activate
 while true; do
   for c in $(ls runs/$RUN/ckpts/step*.ckpt 2>/dev/null | sort -V); do
-    n=$(basename $c .ckpt | sed s/step//); [ $((n % 1000)) -ne 0 ] && continue
+    n=$(basename $c .ckpt | sed s/step//); [ $((n % ${SNAP_EVERY:-250})) -ne 0 ] && continue
     [ -f exports/${RUN}_$n.done ] && continue
     ( cd $R/ext/piper1-gpl && nice -n 10 python3 -m piper_tts.train.export_onnx --checkpoint $S/$c --output-file $S/exports/${RUN}_$n.onnx > $S/logs/exp_${RUN}_$n.log 2>&1 )
     cp runs/$RUN/en_GB-r10$RUN.onnx.json exports/${RUN}_$n.onnx.json

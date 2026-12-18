@@ -115,11 +115,14 @@ Scores: machine only (v6 verifier recal 0.380 count of 47 etc.), see OVERNIGHT_S
 
 # ---- 12-17 overnight auto-gate / auto-switch / auto-bake (speaker_auto.py holds the pure rules). Demo 12-18 11:00 PKT: no new run starts after 08:30; no new bake starts after 08:00 (a bake takes ~1 h; last bake must end by 09:15).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speaker_auto as SA
-PKT = dt.timezone(dt.timedelta(hours=5)); STOP_NEW = dt.datetime(2026, 12, 18, 8, 30, tzinfo=PKT).timestamp(); BAKE_LAST = dt.datetime(2026, 12, 18, 8, 0, tzinfo=PKT).timestamp()
+PKT = dt.timezone(dt.timedelta(hours=5)); STOP_NEW = float("inf"); BAKE_LAST = float("inf")  # 12-18 10:40: Kamal removed the 08:30 freeze: run until he says stop, GPU never idle
 DRY = "--dry" in sys.argv
 st.setdefault("cur", "Y"); st.setdefault("used", ["Y"]); st.setdefault("var", {}); st.setdefault("best", None); st.setdefault("bakefail", {})
 for _n, (_c, _l, _b) in st["var"].items(): VARS[_n] = (_c, 60000, _l, ""); BASES[_n] = f"{S}/{_b}"
 VARS["Y3"] = ("metadata_Y3.csv", 60000, "1e-5", ""); VARS["Y4"] = ("metadata_Y3.csv", 60000, "5e-6", ""); VARS["Y5"] = ("metadata_Y5.csv", 60000, "1e-5", "")
+# 12-18 round 2: Y6 = sentences cut to 25% (lr 1e-5 from Y_1000); Y7 = Y_1000 on metadata_Y3 lr 1e-5, ckpt+export every 250, ends at 1500
+VARS["Y6"] = ("metadata_Y6.csv", 60000, "1e-5", ""); BASES["Y6"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
+VARS["Y7"] = ("metadata_Y3.csv", 1500, "1e-5", "--trainer.callbacks.every_n_train_steps=250"); BASES["Y7"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
 def best_ckpt(tag):
     r, n = tag.rsplit("_", 1); p = f"runs/{r}/ckpts/step{n}.ckpt"; return p if os.path.exists(p) else None
 def bake_busy(): return bool(sh("ps -eo cmd | grep -E '[b]ake_best.sh|[b]akeY1000.sh|[b]akeX2.sh|[b]ake10.py|[p]honrec10.py res/bake'").strip())
@@ -143,7 +146,7 @@ def auto_tick(run):
     bake_tick(best)
     stopped = time.time() >= STOP_NEW
     if not stopped and best:
-        sw = SA.should_switch(x3d, best, cur) or (cur not in run and done(cur, 60000))
+        sw = SA.should_switch(x3d, best, cur) or (cur not in run and done(cur, VARS.get(cur, ("", 60000))[1]))
         if sw:
             bc = best_ckpt(best)
             if not bc: log("switch blocked: best ckpt missing", best)

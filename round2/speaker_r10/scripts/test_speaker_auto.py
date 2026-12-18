@@ -8,14 +8,14 @@ r["Y4000"] = 0.58; assert SA.pick_best(x, r) == "Y_4000"
 assert SA.pick_best({"A_1000": (25, 99), "B_1000": (25, 95)}, {"A1000": .57, "B1000": .57}) == "B_1000", "tie on m/n/sh/l/y -> fewer vowels"
 assert SA.pick_best({"Q_1000": (1, 1)}, {}) is None, "no ruler -> not eligible"
 del x["Y_4000"]; r.pop("Y4000")
-assert SA.should_switch(x, "Y_1000", "Y"), "Y_2000 and Y_3000 both worse"
-x["Y_4000"] = (20, 90); assert not SA.should_switch(x, "Y_4000", "Y") and not SA.should_switch(x, "Y_1000", "Y"), "last result better -> keep"
+assert SA.should_switch(x, "Y_1000", "Y", k=2), "Y_2000 and Y_3000 both worse"
+x["Y_4000"] = (20, 90); assert not SA.should_switch(x, "Y_4000", "Y") and not SA.should_switch(x, "Y_1000", "Y", k=2), "last result better -> keep"
 del x["Y_4000"]
-assert not SA.should_switch({"Y_1000": (25, 99), "Y_2000": (35, 110)}, "Y_1000", "Y"), "needs 2 results"
+assert not SA.should_switch({"Y_1000": (25, 99), "Y_2000": (35, 110)}, "Y_1000", "Y", k=2), "needs 2 results"
 used = ["Y"]; seq = []
 for _ in range(5):
     n, c, l = SA.next_variant(used, "Y_1000", V); used.append(n); seq.append((n, c, l))
 print(seq)
-assert [s[0] for s in seq] == ["Y3", "Y4", "Y5", "Yr1", "Yr2"] and seq[3][2] == "2e-5" and seq[1][2] == "5e-6" and seq[2][1] == "metadata_Y5.csv"
+assert [s[0] for s in seq] == ["Y6", "Y7", "Y3", "Y4", "Y5"] and seq[3][2] == "5e-6" and seq[0][1] == "metadata_Y6.csv" and seq[4][1] == "metadata_Y5.csv"
 used.append("Y3r1"); assert SA.next_variant(used, "Y3_2000", {**V, "Y3": ("metadata_Y3.csv", 60000, "1e-5", "")})[0] == "Y3r2"
 print("ALL OK")
