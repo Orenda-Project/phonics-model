@@ -18,4 +18,21 @@ for _ in range(7):
 print(seq)
 assert [s[0] for s in seq] == ["Y6", "Y7", "Y8", "Y9", "Y3", "Y4", "Y5"] and seq[5][2] == "5e-6" and seq[0][1] == "metadata_Y6.csv" and seq[6][1] == "metadata_Y5.csv"
 used.append("Y3r1"); assert SA.next_variant(used, "Y3_2000", {**V, "Y3": ("metadata_Y3.csv", 60000, "1e-5", "")})[0] == "Y3r2"
+
+# ---- 12-18: two concurrent runs (lane A + lane B), gate over both, memory rules
+run = {"Y9r1": 111, "Y10": 222, "Y3": 5}
+assert SA.lane_a_runs(run) == {"Y9r1": 111, "Y3": 5} and SA.lane_b_runs(run) == {"Y10": 222}, "lane split"
+assert SA.b_next([]) == "Y10" and SA.b_next(["Y10"]) == "Y11" and SA.b_next(["Y10", "Y11"]) is None, "lane B chain order"
+assert not set(SA.B_CHAIN) & {c[0] for c in SA.CHAIN}, "lane B names never collide with the lane A chain"
+assert SA.b_can_start(54, 0.3, 14, 4) and not SA.b_can_start(53.9, 0.3, 14, 4), "needs 40 GB to stay free after the peak"
+assert not SA.b_can_start(90, 12.3, 14, 4), "foreign GPU load high -> no second run"
+assert SA.b_must_stop(39.9) and not SA.b_must_stop(40.0)
+x2 = {"Y_1000": (25, 99), "Y9r1_250": (30, 100), "Y9r1_500": (31, 101), "Y9r1_750": (32, 102), "Y9r1_1000": (33, 103), "Y10_250": (22, 85), "Y10_500": (21, 84)}
+r2 = {"Y1000": .570, "Y9r1250": .57, "Y9r1500": .57, "Y9r1750": .57, "Y9r11000": .57, "Y10250": .58, "Y10500": .56}
+assert SA.pick_best(x2, r2) == "Y10_500", "best from lane B wins on m/n/sh/l/y"
+assert SA.should_switch(x2, "Y10_500", "Y9r1"), "lane A run all worse than the lane B best -> switch (restarts from the lane B ckpt)"
+assert not SA.should_switch(x2, "Y10_500", "Y10"), "lane B own results are not all worse"
+assert all(SA.run_of(t) == "Y9r1" for _, t in SA.run_results(x2, "Y9r1")) and len(SA.run_results(x2, "Y9r1")) == 4, "run results are per run"
+assert SA.pick_best(x2, {**r2, "Y10500": .50}) == "Y10_250", "a lane B export under the ruler floor is rejected"
+print("2-LANE OK")
 print("ALL OK")

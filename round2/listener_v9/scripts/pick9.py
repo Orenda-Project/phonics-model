@@ -8,7 +8,7 @@ names = ["F", "X1"] + sorted(os.path.basename(p) for p in glob.glob(V9 + "/expor
 rows = []
 for n in names:
     d = EXP.get(n) or f"{V9}/export/{n}"
-    for sz in ("3mb", "5mb"):
+    for sz in ("3mb", "5mb", "10mb", "20mb"):
         c = f"{V7}/preds/calib_{n}_{sz}.json"; f = f"{d}/listener_v7_tiny_{sz}.onnx"
         if not (os.path.exists(c) and os.path.exists(f)): continue
         j = json.load(open(c)); m = j["methods"]["M3"]; t = m["T1c_clean"]

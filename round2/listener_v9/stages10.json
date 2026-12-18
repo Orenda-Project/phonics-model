@@ -58,5 +58,17 @@
   "lr": "4e-4",
   "poswt": 1.0,
   "seed": 56
+ },
+ {
+  "name": "v11big",
+  "script": "train_tiny9.py",
+  "list": "all",
+  "init": "",
+  "steps": 8000,
+  "lr": "1e-3",
+  "poswt": 1.0,
+  "seed": 61,
+  "lane": "B",
+  "sizes": "10mb,20mb"
  }
 ]

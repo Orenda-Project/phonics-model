@@ -3,7 +3,7 @@ import torch, torch.nn as nn, torch.nn.functional as F
 from tiny import *   # SR, logmel_np, fit_window_np, LogMelTorch
 def dw(cin, cout, stride):
     return nn.Sequential(nn.Conv2d(cin, cin, 3, stride, 1, groups=cin, bias=False), nn.BatchNorm2d(cin), nn.ReLU(), nn.Conv2d(cin, cout, 1, bias=False), nn.BatchNorm2d(cout), nn.ReLU())
-CFG = {"1mb": dict(k=1.0, hid=256), "3mb": dict(k=1.6, hid=384), "5mb": dict(k=2.0, hid=512)}
+CFG = {"1mb": dict(k=1.0, hid=256), "3mb": dict(k=1.6, hid=384), "5mb": dict(k=2.0, hid=512), "10mb": dict(k=3.0, hid=768), "20mb": dict(k=4.0, hid=1024)}  # 12-18: 10mb (10.4 MB fp32) and 20mb (18.1 MB) students for the capacity test
 class Tiny5(nn.Module):
     def __init__(self, k=1.0, hid=256, vh=128):
         super().__init__(); c = [int(round(x * k / 8) * 8) for x in (32, 64, 96, 128, 160, 192)]

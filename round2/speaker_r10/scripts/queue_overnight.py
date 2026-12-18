@@ -5,6 +5,11 @@ import os, re, sys, json, time, glob, signal, shutil, subprocess, datetime as dt
 R = os.path.expanduser("~/kamal/phonics-model"); S = f"{R}/round2/speaker_r10"; os.chdir(S)
 DEADLINE = dt.datetime(2027, 1, 31, 11, 0, tzinfo=dt.timezone(dt.timedelta(hours=5))).timestamp()
 T0 = time.time(); STATE = "queue_state.json"
+import fcntl
+if "--dry" not in sys.argv:  # 12-18: one queue process only (two would race on BEST_SPEAKER.txt / the state file); the lock dies with the process, so the cron watchdog restart is never blocked
+    _LK = open("queue.lock", "w")
+    try: fcntl.flock(_LK, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: print("another queue_overnight.py holds queue.lock, exiting"); sys.exit(0)
 try: st = json.load(open(STATE))
 except Exception: st = {"built": False, "pre": False, "stage": 0, "failed": [], "stopped_by_dog": []}  # missing/corrupt state (reboot) = start from nothing; runs resume from checkpoints
 st.setdefault("pre", False)
@@ -118,9 +123,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speaker_a
 PKT = dt.timezone(dt.timedelta(hours=5)); STOP_NEW = float("inf"); BAKE_LAST = float("inf")  # 12-18 10:40: Kamal removed the 08:30 freeze: run until he says stop, GPU never idle
 DRY = "--dry" in sys.argv
 st.setdefault("cur", "Y"); st.setdefault("used", ["Y"]); st.setdefault("var", {}); st.setdefault("best", None); st.setdefault("bakefail", {})
-PRESET = ("Y8", "Y9")  # 12-18 12:40: variants with their own base/steps/extra; never overridden by st["var"] or the switch (the old override dropped the 250-step checkpoint flag)
+PRESET = ("Y8", "Y9", "Y10", "Y11")  # 12-18 12:40: variants with their own base/steps/extra; never overridden by st["var"] or the switch (the old override dropped the 250-step checkpoint flag)
 for _n, (_c, _l, _b) in st["var"].items():
-    if _n not in PRESET: VARS[_n] = (_c, 60000, _l, ""); BASES[_n] = f"{S}/{_b}"
+    if _n not in PRESET: VARS[_n] = (_c, 60000, _l, "--trainer.callbacks.every_n_train_steps=250"); BASES[_n] = f"{S}/{_b}"
 VARS["Y3"] = ("metadata_Y3.csv", 60000, "1e-5", ""); VARS["Y4"] = ("metadata_Y3.csv", 60000, "5e-6", ""); VARS["Y5"] = ("metadata_Y5.csv", 60000, "1e-5", "")
 # 12-18 round 2: Y6 = sentences cut to 25% (lr 1e-5 from Y_1000); Y7 = Y_1000 on metadata_Y3 lr 1e-5, ckpt+export every 250, ends at 1500
 VARS["Y6"] = ("metadata_Y6.csv", 60000, "1e-5", ""); BASES["Y6"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
@@ -128,6 +133,15 @@ VARS["Y7"] = ("metadata_Y3.csv", 1500, "1e-5", "--trainer.callbacks.every_n_trai
 # 12-18 round 3: Y8 = Y6 step500 on metadata_Y8 (10% sentences) lr 5e-6; Y9 = Y_1000 on metadata_Y6 (25%) lr 1e-5. Both: ckpt+export every 250, end at 1500
 VARS["Y8"] = ("metadata_Y8.csv", 1500, "5e-6", "--trainer.callbacks.every_n_train_steps=250"); BASES["Y8"] = f"{S}/runs/Y6/ckpts/step500.ckpt"
 VARS["Y9"] = ("metadata_Y6.csv", 1500, "1e-5", "--trainer.callbacks.every_n_train_steps=250"); BASES["Y9"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
+# 12-18 round 4, LANE B (second concurrent run, Kamal: use spare box capacity). Own chain, preset base/steps/extra, ckpt+export every 250, ends at 1500.
+#  Y10 = metadata_Y6 (25% sentences) warm-started from X2_8000 (a different base from every Y run) at lr 5e-6.
+#  Y11 = metadata_Y11 (25% sentences + 3 copies of the phone-checked alone clips = Y6 rows + Y3's d1_/d2_ copies) from Y_1000, lr 1e-5: alone-clip share up with fewer sentences, not the all-sentence mix that Y3/Y7 showed is worse.
+E250 = "--trainer.callbacks.every_n_train_steps=250"
+VARS["Y10"] = ("metadata_Y6.csv", 1500, "5e-6", E250); BASES["Y10"] = f"{S}/runs/X2/ckpts/step8000.ckpt"
+VARS["Y11"] = ("metadata_Y11.csv", 1500, "1e-5", E250); BASES["Y11"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
+B_CHAIN = SA.B_CHAIN; st.setdefault("curB", None); st.setdefault("usedB", [])
+B_PEAK_GB = 14.0   # measured: Y9r1 start dropped MemAvailable by 14 GB in its first tick (steady state ~5-8 GB); the margin a new speaker run must leave
+B_MAX_FG = 8.0     # start lane B only when other users GPU memory is <= 8 GB (same threshold the old allowed-runs rule used for 2 runs)
 def best_ckpt(tag):
     r, n = tag.rsplit("_", 1); p = f"runs/{r}/ckpts/step{n}.ckpt"; return p if os.path.exists(p) else None
 def bake_busy(): return bool(sh("ps -eo cmd | grep -E '[b]ake_best.sh|[b]akeY1000.sh|[b]akeX2.sh|[b]ake10.py|[p]honrec10.py res/bake'").strip())
@@ -147,7 +161,7 @@ def auto_tick(run):
     x3d, rul = SA.x3(), SA.rulers(); best = SA.pick_best(x3d, rul); cur = st["cur"]
     if best and best != st["best"]:
         log("BEST_SPEAKER", best, x3d[best], "ruler", SA.ruler_of(best, rul), "(dry)" if DRY else "")
-        if not DRY: st["best"] = best; open("res/BEST_SPEAKER.txt", "w").write(best + "\n"); save()
+        if not DRY: st["best"] = best; open("res/BEST_SPEAKER.txt.tmp", "w").write(best + "\n"); os.replace("res/BEST_SPEAKER.txt.tmp", "res/BEST_SPEAKER.txt"); save()
     bake_tick(best)
     stopped = time.time() >= STOP_NEW
     if not stopped and best:
@@ -160,7 +174,7 @@ def auto_tick(run):
                 log("SWITCH", cur, "->", name, csv, lr, "from", bc, "best", best, x3d[best], "last2", [(t, x3d[t]) for _, t in SA.run_results(x3d, cur)[-2:]], "(dry)" if DRY else "")
                 if not DRY:
                     st["used"].append(name); st["cur"] = name
-                    if name not in PRESET: st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, ""); BASES[name] = f"{S}/{bc}"
+                    if name not in PRESET: st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, "--trainer.callbacks.every_n_train_steps=250"); BASES[name] = f"{S}/{bc}"
                     save()
                     if cur in run: kill_run(cur, run[cur])
                     cur = name
@@ -169,15 +183,44 @@ def auto_tick(run):
             if r != cur: log("old run still alive, stopping again", r); kill_run(r, run[r])
     return [] if stopped else [cur]
 
+
+def claim_start(cool=420):
+    """Shared by the speaker queue and the listener queue: only ONE lane-B job may start per `cool` seconds, so two queues can never both start on the same free-memory reading (a new job spikes memory in its first minutes)."""
+    import fcntl
+    with open(os.path.expanduser("~/kamal/phonics-model/round2/laneb_start.lock"), "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if time.time() - os.fstat(f.fileno()).st_mtime < cool: return False
+        os.utime(f.fileno(), None); return True
+
+def lane_b_tick(run, m, m_eff, fg):
+    """Lane B = second concurrent speaker run. Returns the new MemAvailable estimate. Pure rules in speaker_auto (b_next, b_can_start, b_must_stop)."""
+    runB = SA.lane_b_runs(run, B_CHAIN)
+    if st["curB"] and st["curB"] not in runB and done(st["curB"], VARS[st["curB"]][1]): log("LANE B done", st["curB"]); st["curB"] = None; save()
+    if SA.b_must_stop(m_eff) and runB:
+        r, p = sorted(runB.items(), key=lambda kv: -kv[1])[0]; log("LANE B yield: memory", round(m_eff), "GB < 40, stopping", r, "by pid (resumes from its checkpoint later)"); kill_run(r, p); runB.pop(r); return m
+    if runB: return m
+    if not st["curB"]:
+        nb = SA.b_next(st["usedB"], B_CHAIN)
+        if not nb: return m
+        st["curB"] = nb; st["usedB"].append(nb); save(); log("LANE B next", nb)
+    w = st["curB"]
+    if time.time() - LAST[0] < 360: return m
+    if not SA.b_can_start(m, fg, B_PEAK_GB, B_MAX_FG): log("lane B waits: avail %.0f GB (needs %.0f + 40), foreign GPU %.1f GB (max %.0f)" % (m, B_PEAK_GB, fg, B_MAX_FG)); return m
+    csv, steps, lr, extra = VARS[w]
+    if not os.path.exists(f"data/mix/{csv}"): log("lane B: missing", csv); return m
+    if not claim_start(): log("lane B waits: another lane-B job started < 7 min ago"); return m
+    try: launch(w, csv, BASES[w], steps, lr, extra); LAST[0] = time.time(); return m - B_PEAK_GB
+    except Exception as e: st["failed"].append(w); st["curB"] = None; save(); log("lane B launch fail", w, e); return m
+
 if DRY:
-    log("DRY RUN (no side effects): cur", st["cur"], "running", running()); print("want", auto_tick(running())); sys.exit(0)
+    log("DRY RUN (no side effects): cur", st["cur"], "running", running()); print("want", auto_tick(SA.lane_a_runs(running(), B_CHAIN))); sys.exit(0)
 PREV = [99.0]; LAST = [0.0]
 log("QUEUE START pid", os.getpid(), "deadline", DEADLINE)
 while True:
     try:
         if time.time() >= DEADLINE: finalize()
         if not st["pre"] or (not st["built"] and os.path.exists(f"{R}/round2/vctk_cuts/metadata_cuts_approved.csv")): build()  # no-cuts data at once; rebuild with cuts when the csv lands
-        m, fg = mem(), foreign_gb(); run = running(); m_eff = max(m, PREV[0]); PREV[0] = m  # one low reading (a run starting up) does not kill anything
+        m, fg = mem(), foreign_gb(); runAll = running(); run = SA.lane_a_runs(runAll, B_CHAIN); m_eff = max(m, PREV[0]); PREV[0] = m  # one low reading (a run starting up) does not kill anything
         allowed = 1 if (fg > 8 or m_eff < 40) else 2 if (fg > 1.5 or m_eff < 44) else 3 if m_eff < 50 else 4
         # J: let it continue to 3000 (flat by rule afterwards) then stop
         if "J" in run and last_step("J") >= 3000 and os.path.exists("exports/J_3000.done"): kill_run("J", run["J"]); run.pop("J")
@@ -231,7 +274,8 @@ while True:
                 if os.path.basename(r) in running(): continue
                 for c in ckpts(os.path.basename(r)):
                     if c not in keep and int(re.search(r"step(\d+)", c).group(1)) % 2000: os.remove(c); log("pruned", c)
-        log("tick mem %.0f foreign %.1f allowed %d running %s steps %s" % (m, fg, allowed, sorted(running()), {r: last_step(r) for r in running()}))
+        m = lane_b_tick(runAll, m, m_eff, fg)
+        log("tick mem %.0f foreign %.1f allowed %d running %s steps %s laneB %s" % (m, fg, allowed, sorted(running()), {r: last_step(r) for r in running()}, st["curB"]))
     except SystemExit: raise
     except Exception as e: log("tick error", repr(e))
     time.sleep(120)

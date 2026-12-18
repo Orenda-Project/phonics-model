@@ -5,34 +5,70 @@ V9 = os.path.expanduser("~/kamal/phonics-model/round2/listener_v9"); V7 = V9.rep
 PY = os.path.expanduser("~/kamal/sound-garden-listen/venv/bin/python"); ENV = dict(os.environ, HF_HUB_OFFLINE="1", PCREP="8"); LOG = V9 + "/logs/queue10.log"
 now = lambda: time.strftime("%Y-%m-%d %H:%M:%S")
 def log(ev, **kv): open(LOG, "a").write(f"{now()} {ev} " + " ".join(f"{k}={v}" for k, v in kv.items()) + "\n")
-def avail(): return int(subprocess.check_output("free -g | awk '/^Mem/{print $7}'", shell=True).decode().strip())
+def avail(): return int(int([l for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0].split()[1]) / 1e6)   # GB; /proc read (the old free|awk call crashed once)
 START_GB = 44; MIN_GB = 40
+# 12-18 LANE B: a second concurrent stage (bigger students, stage field "lane": "B"). Rules: start only when MemAvailable >= 40 + peak, other users GPU memory <= 8 GB; it is the FIRST to yield (kills itself below 42 GB, lane A keeps the old 40 GB rule), so the box never goes under 40 GB free.
+B_PEAK_GB = 12; B_START_GB = MIN_GB + B_PEAK_GB; B_MIN_GB = 42; B_MAX_FG = 8.0
+def foreign_gb():
+    t = 0.0
+    try: out = subprocess.check_output("nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits", shell=True, timeout=30).decode()
+    except Exception: return 0.0
+    for l in out.splitlines():
+        try:
+            pid, m = [x.strip() for x in l.split(",")]; cmd = open(f"/proc/{pid}/cmdline").read().replace("\0", " ")
+            if "/kamal/" not in cmd and "sound-garden" not in cmd and "r10" not in cmd: t += float(m) / 1024
+        except Exception: pass
+    return t
+
+def claim_start(cool=420):
+    """Shared by the speaker queue and the listener queue: only ONE lane-B job may start per `cool` seconds, so two queues can never both start on the same free-memory reading (a new job spikes memory in its first minutes)."""
+    import fcntl
+    with open(os.path.expanduser("~/kamal/phonics-model/round2/laneb_start.lock"), "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if time.time() - os.fstat(f.fileno()).st_mtime < cool: return False
+        os.utime(f.fileno(), None); return True
+SIZES = ("3mb", "5mb", "10mb", "20mb")
+def alive(name):   # a train process of this stage already running (queue restarted while it trained): adopt it, never start a duplicate
+    return [l.split(None, 1)[0] for l in subprocess.run(["ps", "-eo", "pid,cmd"], capture_output=True, text=True).stdout.splitlines() if "train_tiny" in l and f"--name {name} " in l and "python" in l]
+def sizes_of(S): return S.get("sizes", "3mb,5mb").split(",")
 BASE = ["--teacher", "../listener_v6/runs/c5_chk/final.pt", "--verifier", "../listener_v6/runs/c5_chk/verifier.pt", "--bs", "96", "--workers", "4", "--ckpt-every", "500", "--sizes", "3mb,5mb", "--narrow", "0.35"]
 DATA = "hil,r2,r3,chk,pcoll,ln7"; PACKS = "work/nnces,work/l2arctic,work/elit"
 def step_of(n): p = f"runs/{n}/step.txt"; return int(open(p).read()) if os.path.exists(p) else 0
 def stages(): return json.load(open(V9 + "/stages10.json"))
 def run_once(S):
-    name = S["name"]; s0 = step_of(name); st = S["steps"]
-    cmd = ["nice", "-n", "10", PY, "-I", f"{V9}/scripts/{S["script"]}"] + BASE + ["--list", S["list"], "--data", DATA, "--packs", PACKS, "--steps", str(st), "--name", name, "--lr", S["lr"], "--seed", str(S["seed"])]
+    name = S["name"]; s0 = step_of(name); st = S["steps"]; laneB = S.get("lane", "A") == "B"; floor = B_MIN_GB if laneB else MIN_GB
+    pids = alive(name)
+    if pids:
+        log("adopt_running", stage=name, pid=pids[0])
+        while alive(name): time.sleep(30)
+        log("end_adopted", stage=name, step=step_of(name)); return
+    base = list(BASE); base[base.index("--sizes") + 1] = ",".join(sizes_of(S))
+    cmd = ["nice", "-n", "10", PY, "-I", f"{V9}/scripts/{S["script"]}"] + base + ["--list", S["list"], "--data", DATA, "--packs", PACKS, "--steps", str(st), "--name", name, "--lr", S["lr"], "--seed", str(S["seed"])]
     if S.get("poswt", 1.0) != 1.0 or S["script"] == "train_tiny10.py": cmd += ["--poswt", str(S.get("poswt", 1.0))]
     i = name if s0 > 0 else S["init"]
     if i: cmd += ["--init", i]
     if s0 > 0: cmd += ["--start", str(s0)]
-    while avail() < START_GB: log("wait_mem", avail_gb=avail(), stage=name); time.sleep(300)
+    while True:
+        if laneB:
+            if avail() >= B_START_GB and foreign_gb() <= B_MAX_FG and claim_start(): break
+            log("laneB_wait", avail_gb=avail(), need=B_START_GB, foreign_gpu_gb=round(foreign_gb(), 1), max_foreign=B_MAX_FG, stage=name); time.sleep(300)
+        else:
+            if avail() >= START_GB: break
+            log("wait_mem", avail_gb=avail(), stage=name); time.sleep(300)
     out = open(f"logs/train_{name}.log", "a"); pr = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, env=ENV, cwd=V7); log("start", stage=name, pid=pr.pid, from_step=s0, to=st, avail_gb=avail(), lr=S["lr"], init=i)
     t0 = time.time(); hist = []; killed = False
     while pr.poll() is None:
         time.sleep(60); hist = (hist + [avail()])[-3:]
-        if time.time() - t0 > 300 and len(hist) == 3 and max(hist) < MIN_GB: log("kill_low_mem", pid=pr.pid, avail_gb=hist); pr.send_signal(signal.SIGTERM); killed = True; time.sleep(20); break
+        if time.time() - t0 > 300 and len(hist) == 3 and max(hist) < floor: log("kill_low_mem", pid=pr.pid, avail_gb=hist); pr.send_signal(signal.SIGTERM); killed = True; time.sleep(20); break
     log("end", stage=name, rc=pr.poll(), step=step_of(name), killed=killed)
 def evaluate(name):
     sh = lambda c, o: subprocess.call(c, shell=True, stdout=open(o, "a"), stderr=subprocess.STDOUT, env=dict(ENV, CUDA_VISIBLE_DEVICES=""), cwd=V9)
-    os.makedirs(f"export/{name}", exist_ok=True)
+    os.makedirs(f"export/{name}", exist_ok=True); SZ = [z for z in SIZES if os.path.exists(f"runs/{name}/{z}.pt")] or ["3mb", "5mb"]
     sh(f"nice -n 10 {PY} -I {V7}/scripts/export_tiny7.py runs/{name} export/{name}", f"logs/export_{name}.log")
-    for sz in ("3mb", "5mb"):
+    for sz in SZ:
         f = f"{V9}/export/{name}/listener_v7_tiny_{sz}.onnx"
         if os.path.exists(f): sh(f"nice -n 10 bash {V7}/scripts/eval_model7.sh {name}_{sz} {f}", f"logs/eval_{name}_{sz}.log")
-    need = [f"{V9}/export/{name}/listener_v7_tiny_{z}.onnx" for z in ("3mb", "5mb")] + [f"{V7}/preds/calib_{name}_{z}.json" for z in ("3mb", "5mb")]
+    need = [f"{V9}/export/{name}/listener_v7_tiny_{z}.onnx" for z in SZ] + [f"{V7}/preds/calib_{name}_{z}.json" for z in SZ]
     miss = [os.path.basename(p) for p in need if not os.path.exists(p)]
     log("eval_FAILED_missing" if miss else "eval_done", stage=name, missing=",".join(miss))
     if not miss:
@@ -41,15 +77,18 @@ log("queue10_start", pid=os.getpid()); EV = set()
 def ev(n):
     if n in EV: return
     EV.add(n); threading.Thread(target=evaluate, args=(n,), daemon=True).start()
-while True:
-    todo = [S for S in stages() if step_of(S['name']) < S['steps'] and not os.path.exists('logs/fail_' + S['name'])]
-    for S in stages():   # finished but never evaluated
-        if step_of(S['name']) >= S['steps'] and not os.path.exists('logs/eval_' + S['name'] + '_3mb.log'): ev(S['name'])
-    if not todo: time.sleep(120); continue
-    S = todo[0]
-    for att in range(5):
-        run_once(S)
-        if step_of(S["name"]) >= S["steps"]: break
-    if step_of(S["name"]) < S["steps"]: open(f"logs/fail_{S["name"]}", "w").write("incomplete after 5 attempts\n"); log("stage_failed", stage=S["name"]); continue
-    log("stage_done", stage=S["name"]); log("gpu_next")
-    ev(S["name"])
+def lane_loop(lane):
+  while True:
+      todo = [S for S in stages() if S.get("lane", "A") == lane and step_of(S['name']) < S['steps'] and not os.path.exists('logs/fail_' + S['name'])]
+      for S in stages():   # finished but never evaluated (any lane; ev() dedups)
+          if step_of(S['name']) >= S['steps'] and not os.path.exists('logs/eval_' + S['name'] + '_' + sizes_of(S)[0] + '.log'): ev(S['name'])
+      if not todo: time.sleep(120); continue
+      S = todo[0]
+      for att in range(5):
+          run_once(S)
+          if step_of(S["name"]) >= S["steps"]: break
+      if step_of(S["name"]) < S["steps"]: open(f"logs/fail_{S["name"]}", "w").write("incomplete after 5 attempts\n"); log("stage_failed", stage=S["name"]); continue
+      log("stage_done", stage=S["name"]); log("gpu_next")
+      ev(S["name"])
+threading.Thread(target=lane_loop, args=("B",), daemon=True).start()   # lane B: bigger students, runs beside lane A when memory and the box allow
+lane_loop("A")

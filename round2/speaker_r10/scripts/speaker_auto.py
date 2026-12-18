@@ -34,3 +34,15 @@ def next_variant(used, best, vars_):
     root = re.sub(r"r\d+$", "", run_of(best)); k = 1
     while f"{root}r{k}" in used: k += 1
     c, _, l, _ = vars_[root]; return f"{root}r{k}", c, l
+
+# ---- 12-18 lane B (second concurrent run). Pure helpers; the queue holds the state (st["curB"], st["usedB"]).
+B_CHAIN = ["Y10", "Y11"]                   # lane-B variants (preset base/steps in queue_overnight.py); the lane A chain (CHAIN above) never uses these names
+MIN_FREE_GB = 40.0                         # Kamal's floor: at least 40 GB of memory stays free at all times
+def lane_b_runs(run, b_chain=B_CHAIN): return {r: p for r, p in run.items() if r in b_chain}
+def lane_a_runs(run, b_chain=B_CHAIN): return {r: p for r, p in run.items() if r not in b_chain}
+def b_next(used_b, b_chain=B_CHAIN):
+    for n in b_chain:
+        if n not in used_b: return n
+    return None
+def b_can_start(avail_gb, foreign_gpu_gb, peak_gb, max_foreign_gb): return foreign_gpu_gb <= max_foreign_gb and avail_gb - peak_gb >= MIN_FREE_GB
+def b_must_stop(avail_gb_eff): return avail_gb_eff < MIN_FREE_GB
