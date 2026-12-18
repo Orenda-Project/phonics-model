@@ -6,7 +6,7 @@ PY = os.path.expanduser("~/kamal/sound-garden-listen/venv/bin/python"); ENV = di
 now = lambda: time.strftime("%Y-%m-%d %H:%M:%S")
 def log(ev, **kv): open(LOG, "a").write(f"{now()} {ev} " + " ".join(f"{k}={v}" for k, v in kv.items()) + "\n")
 def avail(): return int(subprocess.check_output("free -g | awk '/^Mem/{print $7}'", shell=True).decode().strip())
-START_GB = 44
+START_GB = 44; MIN_GB = 40
 import datetime
 CUTOFF = datetime.datetime(2026, 12, 18, 8, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=5))).timestamp()   # no new job starts after 08:30 PKT 12-18
 FINAL_END = CUTOFF + 1800   # a job must be estimated (1.5 s/step) to end by 09:00 PKT so eval + BEST_LISTENER.txt are final by 09:15; MIN_GB = 40

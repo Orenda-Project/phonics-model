@@ -1,0 +1,13 @@
+/home/taleemabad/kamal/phonics-model/round2/listener_v7/work/expX1
+# written 2026-12-18 10:32:16 by pick9.py
+# winner: X1 3mb  file /home/taleemabad/kamal/phonics-model/round2/listener_v7/work/expX1/listener_v7_tiny_3mb.onnx  (3.01 MB)
+# winner scores accept/wrong %: T1c 57/9  phone-sim 47  children 49/10  Chaski 49/18  ear-correct accepted 67 (ear-wrong accepted 11)
+# all candidates (T1c accept/wrong, children, ear-correct):
+#   X1         3mb  T1c 57/9  kids 49  ear 67
+#   v9all      5mb  T1c 54/7  kids 46  ear 52
+#   F          5mb  T1c 53/6  kids 40  ear 56
+#   X1         5mb  T1c 50/6  kids 40  ear 52
+#   F          3mb  T1c 49/7  kids 40  ear 52
+#   v9all      3mb  T1c 47/6  kids 38  ear 59
+#   v9clean    3mb  T1c 28/5  kids 41  ear 22
+#   v9clean    5mb  T1c 24/3  kids 37  ear 15
