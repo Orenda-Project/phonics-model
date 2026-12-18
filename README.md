@@ -19,6 +19,53 @@
 >
 > Per-round detail on which data each model saw is in [RUNLOG.md](RUNLOG.md) and `round2/*/DATA.md`. Parts of the text below are from the early planning stage and are out of date; RUNLOG.md is current.
 
+## What it is
+
+A tiny model that says the pure English phonics sounds ("mmm", not "em") and a tiny listener that checks them. Both run in a browser, offline. The models are on Hugging Face; this repo holds the plans, scripts and logs used to train them. We couldn't find an open model that says or judges isolated phonics sounds.
+
+- **Live demo:** https://orenda-project.github.io/tinkering-rnd/phonics-lab/
+- **Models (Hugging Face):** https://huggingface.co/oyekamal/phonics-models (best ones in `latest/`)
+- **Write-up:** https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/
+
+## Quickstart
+
+Speaker (says a sound) then listener (checks it). Needs Python with `onnxruntime numpy soundfile huggingface_hub`.
+
+```bash
+pip install onnxruntime numpy soundfile huggingface_hub
+python -c "from huggingface_hub import hf_hub_download as g; [g('oyekamal/phonics-models','latest/speaker/'+f,local_dir='.') for f in ['say.py','speaker.onnx','sounds.json','takes.json']]"
+python -c "from huggingface_hub import hf_hub_download as g; [g('oyekamal/phonics-models','latest/listener/'+f,local_dir='.') for f in ['check.py','scorer.py','listener_v4_features.py','listener_X1_tiny_3mb.onnx','thresholds.json','sids.json']]"
+python latest/speaker/say.py m m.wav       # writes "mmm"
+python latest/listener/check.py m.wav m    # prints correct, not sure or wrong
+```
+
+## Results (machine scores only; nobody has approved the sounds by ear)
+
+| Model | Score | Notes |
+|---|---|---|
+| Speaker Y9_250 (Piper-medium VITS, voice vctk_p228, 77 MB) | extra vowel heard in 87 of 153 test takes (lower is better); m/n/sh/l/y wrong in 23 of 45; ruler 0.560 | weak sounds: l, y, ng, r, w, qu, zh, quiet th |
+| Listener X1 (3 MB) | 57% of correct sounds accepted, 9% of wrong ones accepted (clean test set) | phone-sim 47/9, children 49/10, Chaski 49/18; the 80/10 target was not met |
+
+Never use the listener alone to tell a child "wrong".
+
+## How to retrain
+
+- Speaker: `round2/speaker_r10/` (data in `DATA.md`, results in `RESULTS.md`). Key scripts in `round2/speaker_r10/scripts/`: `build_iso10.py` (isolated-sound data), `bake10.py` and `bake_best.sh` (pick the best take per sound), `fixnoise10.py` (the fixed-noise export), `speaker_auto.py` and `queue_overnight.py` (the training chain).
+- Listener: `round2/listener_v9/` (`scripts/build9.py`, `train_tiny9.py`, `train_tiny10.py`, `pick9.py` picks the winner). The tiny model is distilled from the big listener in `round2/listener_v7/`.
+- Critics (the machine judges that gate every round): `critic/` (`train_critic.py`, `score.py`, `REPORT.md`).
+- Log of every round: [RUNLOG.md](RUNLOG.md).
+
+## Related
+
+- Live demo: https://orenda-project.github.io/tinkering-rnd/phonics-lab/
+- Models page: https://orenda-project.github.io/tinkering-rnd/phonics-models/
+- Write-up: https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/
+- Earlier TTS comparison (13 models): https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/
+- GitHub: [phonics-model](https://github.com/Orenda-Project/phonics-model), [phonics-lab](https://github.com/Orenda-Project/phonics-lab) (the browser demo), [phonics-studio](https://github.com/Orenda-Project/phonics-studio) (the earlier tool that compared 13 TTS models)
+- Hugging Face: [oyekamal/phonics-models](https://huggingface.co/oyekamal/phonics-models)
+
+## Original plan (early stage, partly out of date)
+
 A plan to train a small model of our own that says English phonics sounds the way a phonics teacher does: the pure sound, never the letter name. It must be tiny enough to run offline in the browser and on low-end Android. English comes first, then Urdu.
 
 **Status: research and plan only. Nothing is recorded or trained yet, and nobody has listened to any model output.**
@@ -39,7 +86,7 @@ No existing TTS we tried gave correct isolated phonics sounds. In three teacher 
 3. **For the 44 fixed sounds in a recorded voice, clips win** (research 02: one voice; two voices is our extension of that). The model is for four jobs clips cannot do: new voices and accents, blending (c-a-t into cat), sounds of any length, and Urdu. Plan 0 (ship teacher clips) is the baseline every model must beat.
 4. **The teacher's rulings define "correct".** Stops 0.4-0.5 s with a short breathy release. Continuants 0.65-0.8 s, not 1-1.5 s. v and z are a pure buzz. h is breath only. Never the letter name, no lead-in.
 5. **Open CC BY and CC0 speech (VCTK, LibriTTS-R, Hi-Fi TTS, Common Phone, Common Voice Urdu) is for pretraining and blending only.** A phone cut from joined speech is not a teacher's sound.
-6. **ReadingCraft and most phonetics archives are off-limits for training.** ReadingCraft is treated as copyrighted (Kamal's instruction; its terms were not read). It is used only for private comparison listening by reviewers. It is never played to the people who record, and never used for training.
+6. **ReadingCraft and most phonetics archives are off-limits for training.** ReadingCraft is treated as copyrighted (the owner's instruction; its terms were not read). It is used only for private comparison listening by reviewers. It is never played to the people who record, and never used for training.
 7. **Two model routes plus a side route.** Plan A: our own small model where we give the length of each sound. Plan B: a Piper fine-tune on phoneme ids (fastest; code is GPL-3.0). Side route: voice conversion of teacher clips. We think under 30 MB is possible (our judgement, not a source): tiny-voca is 4.5 M params and 21.4 MB at FP32, and our own Plan A design is about 3.6 M params, about 7 MB at FP16.
 8. **Machines can reject a sound but cannot approve one.** Our best machine judge reached 58% top-1 on child phone audio, and Whisper only catches letter names and real words. The real gate is a blind review by the teacher with at least two listeners.
 
@@ -57,4 +104,4 @@ Read [RUNLOG.md](RUNLOG.md) first, then [CHECKLIST.md](CHECKLIST.md).
 
 ## Next step
 
-M0 in PLAN.md: set up the repo and spark, check the licences, and calibrate the automatic gates on human clips. Then M1: record the teacher and ship Plan 0.
+M0 in PLAN.md: set up the repo and the training server, check the licences, and calibrate the automatic gates on human clips. Then M1: record the teacher and ship Plan 0.
