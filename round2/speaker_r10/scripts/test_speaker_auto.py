@@ -13,9 +13,9 @@ x["Y_4000"] = (20, 90); assert not SA.should_switch(x, "Y_4000", "Y") and not SA
 del x["Y_4000"]
 assert not SA.should_switch({"Y_1000": (25, 99), "Y_2000": (35, 110)}, "Y_1000", "Y", k=2), "needs 2 results"
 used = ["Y"]; seq = []
-for _ in range(5):
+for _ in range(7):
     n, c, l = SA.next_variant(used, "Y_1000", V); used.append(n); seq.append((n, c, l))
 print(seq)
-assert [s[0] for s in seq] == ["Y6", "Y7", "Y3", "Y4", "Y5"] and seq[3][2] == "5e-6" and seq[0][1] == "metadata_Y6.csv" and seq[4][1] == "metadata_Y5.csv"
+assert [s[0] for s in seq] == ["Y6", "Y7", "Y8", "Y9", "Y3", "Y4", "Y5"] and seq[5][2] == "5e-6" and seq[0][1] == "metadata_Y6.csv" and seq[6][1] == "metadata_Y5.csv"
 used.append("Y3r1"); assert SA.next_variant(used, "Y3_2000", {**V, "Y3": ("metadata_Y3.csv", 60000, "1e-5", "")})[0] == "Y3r2"
 print("ALL OK")

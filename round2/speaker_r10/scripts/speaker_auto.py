@@ -1,7 +1,7 @@
 """Pure helpers for the overnight auto-gate / auto-switch of the speaker queue (imported by queue_overnight.py; no side effects, no daemon).
 Inputs are the existing logs: logs/vowtest.txt ("<tag>x3: vowel heard A/B | m/n/sh/l/y C/D | ...") and logs/ruler.txt ("<tag without _>: mean_v6 0.570 ...")."""
 import re, os
-BASE_RULER = 0.570; MARGIN = 0.03          # X2_8000's ruler; reject a candidate more than 0.03 below it
+BASE_RULER = 0.573; MARGIN = 0.03          # X2_8000's ruler; reject a candidate more than 0.03 below it
 def x3(path="logs/vowtest.txt"):           # tag -> (m/n/sh/l/y heard, vowel heard); later lines win
     d = {}
     for l in open(path, errors="replace"):
@@ -26,7 +26,7 @@ def should_switch(x3d, best, cur, k=4):
     """The current run's last k three-draw results (exports every 500 steps since 12-18, so k=4 = 2000 steps) are all worse than the best."""
     rr = run_results(x3d, cur)
     return len(rr) >= k and all(x3d[t] > x3d[best] for _, t in rr[-k:])
-CHAIN = [("Y6", "metadata_Y6.csv", "1e-5"), ("Y7", "metadata_Y3.csv", "1e-5"), ("Y3", "metadata_Y3.csv", "1e-5"), ("Y4", "metadata_Y3.csv", "5e-6"), ("Y5", "metadata_Y5.csv", "1e-5")]
+CHAIN = [("Y6", "metadata_Y6.csv", "1e-5"), ("Y7", "metadata_Y3.csv", "1e-5"), ("Y8", "metadata_Y8.csv", "5e-6"), ("Y9", "metadata_Y6.csv", "1e-5"), ("Y3", "metadata_Y3.csv", "1e-5"), ("Y4", "metadata_Y3.csv", "5e-6"), ("Y5", "metadata_Y5.csv", "1e-5")]
 def next_variant(used, best, vars_):
     """Y3 -> Y4 -> Y5; when the list is out, restart the best-scoring variant (root run of the best tag) under a new name <root>rN. used = names already started."""
     for n, c, l in CHAIN:

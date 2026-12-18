@@ -118,11 +118,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speaker_a
 PKT = dt.timezone(dt.timedelta(hours=5)); STOP_NEW = float("inf"); BAKE_LAST = float("inf")  # 12-18 10:40: Kamal removed the 08:30 freeze: run until he says stop, GPU never idle
 DRY = "--dry" in sys.argv
 st.setdefault("cur", "Y"); st.setdefault("used", ["Y"]); st.setdefault("var", {}); st.setdefault("best", None); st.setdefault("bakefail", {})
-for _n, (_c, _l, _b) in st["var"].items(): VARS[_n] = (_c, 60000, _l, ""); BASES[_n] = f"{S}/{_b}"
+PRESET = ("Y8", "Y9")  # 12-18 12:40: variants with their own base/steps/extra; never overridden by st["var"] or the switch (the old override dropped the 250-step checkpoint flag)
+for _n, (_c, _l, _b) in st["var"].items():
+    if _n not in PRESET: VARS[_n] = (_c, 60000, _l, ""); BASES[_n] = f"{S}/{_b}"
 VARS["Y3"] = ("metadata_Y3.csv", 60000, "1e-5", ""); VARS["Y4"] = ("metadata_Y3.csv", 60000, "5e-6", ""); VARS["Y5"] = ("metadata_Y5.csv", 60000, "1e-5", "")
 # 12-18 round 2: Y6 = sentences cut to 25% (lr 1e-5 from Y_1000); Y7 = Y_1000 on metadata_Y3 lr 1e-5, ckpt+export every 250, ends at 1500
 VARS["Y6"] = ("metadata_Y6.csv", 60000, "1e-5", ""); BASES["Y6"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
 VARS["Y7"] = ("metadata_Y3.csv", 1500, "1e-5", "--trainer.callbacks.every_n_train_steps=250"); BASES["Y7"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
+# 12-18 round 3: Y8 = Y6 step500 on metadata_Y8 (10% sentences) lr 5e-6; Y9 = Y_1000 on metadata_Y6 (25%) lr 1e-5. Both: ckpt+export every 250, end at 1500
+VARS["Y8"] = ("metadata_Y8.csv", 1500, "5e-6", "--trainer.callbacks.every_n_train_steps=250"); BASES["Y8"] = f"{S}/runs/Y6/ckpts/step500.ckpt"
+VARS["Y9"] = ("metadata_Y6.csv", 1500, "1e-5", "--trainer.callbacks.every_n_train_steps=250"); BASES["Y9"] = f"{S}/runs/Y/ckpts/step1000.ckpt"
 def best_ckpt(tag):
     r, n = tag.rsplit("_", 1); p = f"runs/{r}/ckpts/step{n}.ckpt"; return p if os.path.exists(p) else None
 def bake_busy(): return bool(sh("ps -eo cmd | grep -E '[b]ake_best.sh|[b]akeY1000.sh|[b]akeX2.sh|[b]ake10.py|[p]honrec10.py res/bake'").strip())
@@ -154,7 +159,9 @@ def auto_tick(run):
                 name, csv, lr = SA.next_variant(st["used"], best, VARS)
                 log("SWITCH", cur, "->", name, csv, lr, "from", bc, "best", best, x3d[best], "last2", [(t, x3d[t]) for _, t in SA.run_results(x3d, cur)[-2:]], "(dry)" if DRY else "")
                 if not DRY:
-                    st["used"].append(name); st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, ""); BASES[name] = f"{S}/{bc}"; st["cur"] = name; save()
+                    st["used"].append(name); st["cur"] = name
+                    if name not in PRESET: st["var"][name] = [csv, lr, bc]; VARS[name] = (csv, 60000, lr, ""); BASES[name] = f"{S}/{bc}"
+                    save()
                     if cur in run: kill_run(cur, run[cur])
                     cur = name
     if not stopped and not DRY:
