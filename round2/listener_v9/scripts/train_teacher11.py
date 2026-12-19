@@ -35,7 +35,7 @@ if not done_train:
     enc_p = [p for n, p in model.named_parameters() if n.startswith("enc.") and p.requires_grad]; hd_p = [p for n, p in model.named_parameters() if not n.startswith("enc.")]
     opt = torch.optim.AdamW([{"params": enc_p, "lr": a.lr_enc}, {"params": hd_p, "lr": a.lr_head}], weight_decay=0.01)
     ck = os.path.join(OUT, "ckpt.pt")
-    if os.path.exists(ck): c = torch.load(ck, map_location="cpu"); model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); start = c["step"]; P_("RESUME from step", start)
+    if os.path.exists(ck): c = torch.load(ck, map_location="cpu", weights_only=False); model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); start = c["step"]; P_("RESUME from step", start)
     warm = max(1, int(.06 * a.steps)); sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / warm) * (0.02 + 0.98 * 0.5 * (1 + np.cos(np.pi * min(1, (s + start) / a.steps)))))
     ds = ds11.build(a.data, "", P_, [p for p in a.packs.split(",") if p], a.list, a.newmix)
     ld = torch.utils.data.DataLoader(ds, batch_size=a.bs, sampler=ds.sampler((a.steps - start) * a.bs, 7 + start + a.seed), num_workers=a.workers, collate_fn=collate, prefetch_factor=4, worker_init_fn=lambda i: torch.set_num_threads(1), drop_last=True)

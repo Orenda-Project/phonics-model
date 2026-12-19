@@ -92,7 +92,7 @@ def mk_tf(stages):
 def mk_td(stages, T):
     hist = [s for s in stages if s.get("fam") == "td" and s.get("teacher_name") == T["name"]]; n = len(hist); b = pick9_winner("3mb") or "X1"; k = sum(1 for s in stages if s.get("fam") == "td")
     return dict(name=f"td{k + 1}", script="train_tiny11.py", list="all", init=b, steps=3000, lr=TD_LRS[n % len(TD_LRS)], poswt=1.0, seed=SEED_TD + k, sizes="3mb", gen="A", fam="td", teacher_name=T["name"],
-                teacher=f"../listener_v9/runs/{T['name']}/final.pt", verifier=f"../listener_v9/runs/{T['name']}/verifier.pt", env=dict(PLMIX="0.10", CHILDMIX="0.06", MUHMIX="0.10", AVMIX="0.05"))
+                teacher=f"../listener_v9/runs/{T['name']}/final.pt", verifier=f"../listener_v9/runs/{T['name']}/verifier.pt", env=dict(PLMIX="0.10", CHILDMIX="0.06", MUHMIX="0.10", AVMIX="0.05", AVCMIX=str(T.get("td_avcmix", "0"))))
 def mk_se(stages):
     n = sum(1 for s in stages if s.get("fam") == "se"); mu, av, lr = SE_GRID[n % len(SE_GRID)]; b = pick9_winner("3mb") or "X1"
     return dict(name=f"se{n + 1}", script="train_tiny11.py", list="all", init=b, steps=3000, lr=lr, poswt=1.0, seed=SEED_SE + n, sizes="3mb", gen="A", fam="se", args=["--hardneg"], env=dict(SE_SHARE, MUHMIX=mu, AVMIX=av))
@@ -105,7 +105,7 @@ def gen_avg(stages):
 def next_stage(lane, stages):
     if lane == "A":
         hist = [s for s in stages if s.get("gen") == "A"]
-        for T in [s for s in stages if s.get("fam") == "tf" and teacher_ready(s)]:   # a fixed teacher is ready: distil from it first
+        for T in [s for s in stages if s.get("fam") == "tf" and teacher_ready(s) and not s.get("skip_td")]:   # skip_td: teacher known not to fix AV/SCHWA (12-19 diagnosis), do not distil from it   # a fixed teacher is ready: distil from it first
             if sum(1 for s in stages if s.get("fam") == "td" and s.get("teacher_name") == T["name"]) < TD_PER_TEACHER: return mk_td(stages, T)
         if hist and len(hist) % 5 == 4:
             c = gen_avg(stages)

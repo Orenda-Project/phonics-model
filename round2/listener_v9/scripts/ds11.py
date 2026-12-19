@@ -12,7 +12,7 @@ from math import gcd
 import scipy.signal as ss
 R2 = os.path.dirname(V6)
 CUT3 = os.path.join(R2, "vctk_cuts", "work", "cut3"); WAVS = CUT3 + "/cand_wavs"
-PLMIX, MUHMIX, CHILDMIX, AVMIX = (float(os.environ.get(k, d)) for k, d in (("PLMIX", "0.12"), ("MUHMIX", "0.05"), ("CHILDMIX", "0.08"), ("AVMIX", "0")))   # AVMIX (12-19): cross-voice added vowel share; 0 = off (pd1/pd2 unchanged)
+PLMIX, MUHMIX, CHILDMIX, AVMIX, AVCMIX = (float(os.environ.get(k, d)) for k, d in (("PLMIX", "0.12"), ("MUHMIX", "0.05"), ("CHILDMIX", "0.08"), ("AVMIX", "0"), ("AVCMIX", "0")))   # AVMIX (12-19): cross-voice added vowel share; 0 = off (pd1/pd2 unchanged)
 VOW = ("schwa", "short-u")
 
 def unused_cuts(log=print):
@@ -67,10 +67,27 @@ class AVn(Muh):
         c, w = prep(load16(it["path"])), load16(v["path"]); x = added_vowel(c, w[:int(.4 * SR)], rng); x = x / (np.abs(x).max() + 1e-9) * 0.9
         ww, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(ww), lo, hi, 2000 + S2I[it["sid"]]
 
+class AVc(PL):
+    """12-19 ROOT-CAUSE FIX: in-domain added vowel. T2's AV/SCHWA failures are ~all in the chk stratum (real crowd-phone Chaski clips + a clean Hillenbrand 'uh/ah/er/ih/eh' tail; the teacher accepts ~70%),
+    while the VCTK splices of Muh/AVn were already rejected 95% by v6 (tf1 hit 100% on them and nothing transferred to chk).
+    consonant = a REAL TRAIN clip (registry arm chk weighted x4, plus the other non-hillenbrand train consonant clips), tail = a Hillenbrand TRAIN vowel tail, recipe of build_t2 / build_pairs7 (prep, added_vowel, no extra degrade),
+    asked as the consonant -> NEG (y = 2000 + consonant). The same clip is a positive in the base mixture (arm chk), so the net must find the tail, not the clip."""
+    def __init__(self, log=print):
+        reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]
+        cons = [r for r in reg if r["split"] == "train" and r["src"] != "hillenbrand" and r["arm"] in ("chk", "base", "r2", "r3") and r["sid"] in CONSONANT and r["sid"] in S2I]
+        self.tails = [r["path"] for r in reg if r["src"] == "hillenbrand" and r["split"] == "train" and r["id"].endswith(tuple(VOWEL_TAIL_KEYS))]
+        items = [dict(path=r["path"], sid=r["sid"], arm=r["arm"]) for r in cons]
+        PL.__init__(self, items, "avc"); w = np.array([4.0 if i["arm"] == "chk" else 1.0 for i in items]) * self.weights; self.weights = w / w.sum()
+        log("v11 AVc consonant clips", len(items), "(chk", sum(i["arm"] == "chk" for i in items), ") hillenbrand train tails", len(self.tails))
+    def __getitem__(self, k):
+        it = self.items[k]; rng = np.random.default_rng((k * 7919 + int(torch.randint(0, 2**31 - 1, (1,)))) % (2**63)); c = prep(load16(it["path"])); w = load16(self.tails[int(rng.integers(len(self.tails)))])
+        x = added_vowel(c, w, rng); x = x / (np.abs(x).max() + 1e-9) * 0.9; ww, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(ww), lo, hi, 2000 + S2I[it["sid"]]
+
 def build(data, mix_s="", log=print, extra_packs=(), lst="all", newmix=0.15):
     mx = ds9.build(data, mix_s, log, extra_packs, lst, newmix); it = unused_cuts(log)
     pl, ch, mu = PL(it, "pl"), PL(it, "child"), Muh(it); parts, shares = [pl, ch, mu], [PLMIX, CHILDMIX, MUHMIX]
     if AVMIX > 0: parts.append(AVn(it)); shares.append(AVMIX)
-    log("v11 parts: PL", len(pl), "CHILD", len(ch), "MUH", len(mu), "AV", len(parts[3]) if AVMIX > 0 else 0, "shares PL/CHILD/MUH/AV", PLMIX, CHILDMIX, MUHMIX, AVMIX)
+    if AVCMIX > 0: parts.append(AVc(log)); shares.append(AVCMIX)
+    log("v11 parts: PL", len(pl), "CHILD", len(ch), "MUH", len(mu), "AV", len(parts[3]) if AVMIX > 0 else 0, "shares PL/CHILD/MUH/AV/AVC", PLMIX, CHILDMIX, MUHMIX, AVMIX, AVCMIX)
     from data import Mixed
     ex = sum(shares); return Mixed(list(mx.parts) + parts, list(mx.mix * (1 - ex)) + shares)

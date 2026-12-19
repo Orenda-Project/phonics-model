@@ -13,7 +13,7 @@ from data import SegData, Pack, finish, collate, fit_window
 from model import Listener
 import pickle
 from evalsets import NEAR_KEYS
-ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--data", default="hil"); ap.add_argument("--epochs", type=int, default=12); ap.add_argument("--reps", type=int, default=40); ap.add_argument("--seeds", type=int, default=3); ap.add_argument("--muh", type=int, default=12000, help="same-voice muh + cross-voice added-vowel clips (ds11) used as extra BAD rows, asked as their consonant")
+ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--data", default="hil"); ap.add_argument("--epochs", type=int, default=12); ap.add_argument("--reps", type=int, default=40); ap.add_argument("--seeds", type=int, default=3); ap.add_argument("--avc", type=int, default=int(os.environ.get("VERIFY_AVC", "0")), help="in-domain (chk-train phone clip + hillenbrand tail) added-vowel BAD rows (ds11.AVc)"); ap.add_argument("--muh", type=int, default=12000, help="same-voice muh + cross-voice added-vowel clips (ds11) used as extra BAD rows, asked as their consonant")
 a = ap.parse_args(); dev = "cuda"; D = set(a.data.split(","))
 reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]; neg = [json.loads(l) for l in open(os.path.join(V6, "neg6.jsonl"))]
 tr = [r for r in reg if r["split"] == "train" and ((r["arm"] == "base" and (r["src"] != "hillenbrand" or "hil" in D)) or r["arm"] in D)]
@@ -65,6 +65,14 @@ if a.muh > 0:
                 with torch.autocast("cuda", dtype=torch.bfloat16): lg, f = model(x.to(dev), lo.to(dev), hi.to(dev), return_feat=True)
                 Fm.append(f.float().cpu()); Lm.append(lg.float().cpu()); Ym.append(y - 2000)
         Ym = torch.cat(Ym).numpy(); rows.append((torch.cat(Fm), torch.cat(Lm), Ym, Ym, "bad")); print("muh/av bad rows", len(Ym), flush=True)
+if a.avc > 0:
+    avc = ds11.AVc(print); ix = np.random.default_rng(11).choice(len(avc), a.avc, p=avc.weights)
+    ldx = torch.utils.data.DataLoader(torch.utils.data.Subset(avc, ix.tolist()), batch_size=96, num_workers=6, collate_fn=collate, worker_init_fn=lambda i: torch.set_num_threads(1)); Fm, Lm, Ym = [], [], []
+    with torch.no_grad():
+        for x, lo, hi, y in ldx:
+            with torch.autocast("cuda", dtype=torch.bfloat16): lg, f = model(x.to(dev), lo.to(dev), hi.to(dev), return_feat=True)
+            Fm.append(f.float().cpu()); Lm.append(lg.float().cpu()); Ym.append(y - 2000)
+    Ym = torch.cat(Ym).numpy(); rows.append((torch.cat(Fm), torch.cat(Lm), Ym, Ym, "bad")); print("avc bad rows", len(Ym), flush=True)
 TF = torch.cat([r[0] for r in rows]).to(dev); TL = torch.cat([r[1] for r in rows]).to(dev); TY = np.concatenate([r[2] for r in rows]); TK = np.concatenate([[r[4]] * len(r[2]) for r in rows]); TA = np.concatenate([r[3] for r in rows])
 mu, sd = TF.mean(0, keepdim=True), TF.std(0, keepdim=True) + 1e-4; print("rows", len(TY), {k: int((TK == k).sum()) for k in set(TK)}, flush=True)
 NEARI = [[S2I[x] for x in NEAR_KEYS[s]] for s in SIDS]; near_arr = np.full((47, 5), -1)
