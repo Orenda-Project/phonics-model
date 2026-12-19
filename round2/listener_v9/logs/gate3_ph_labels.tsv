@@ -1,0 +1,168 @@
+ph_t2_03648	ph_t1c	src	cons-m		NOTARGET_NOVOWEL
+ph_t2_03648	ph_t1c	ph	cons-m	øː	NOTARGET_VOWEL
+ph_t2_03664	ph_t1c	src	cons-n		NOTARGET_NOVOWEL
+ph_t2_03664	ph_t1c	ph	cons-n	i	NOTARGET_VOWEL
+ph_t2_03680	ph_t1c	src	digraph-ng		NOTARGET_NOVOWEL
+ph_t2_03680	ph_t1c	ph	digraph-ng	v i	NOTARGET_VOWEL
+ph_t2_03696	ph_t1c	src	stop-b		NOTARGET_NOVOWEL
+ph_t2_03696	ph_t1c	ph	stop-b	p ə	VOWEL
+ph_t2_03712	ph_t1c	src	stop-d		NOTARGET_NOVOWEL
+ph_t2_03712	ph_t1c	ph	stop-d	t ɛ	VOWEL
+ph_t2_03728	ph_t1c	src	stop-g		NOTARGET_NOVOWEL
+ph_t2_03728	ph_t1c	ph	stop-g	d i	NOTARGET_VOWEL
+ph_t2_03744	ph_t1c	src	cons-f		NOTARGET_NOVOWEL
+ph_t2_03744	ph_t1c	ph	cons-f	p ɛ	NOTARGET_VOWEL
+ph_t2_03760	ph_t1c	src	cons-v		NOTARGET_NOVOWEL
+ph_t2_03760	ph_t1c	ph	cons-v	v øː r	VOWEL
+ph_t2_03776	ph_t1c	src	digraph-th-quiet		NOTARGET_NOVOWEL
+ph_t2_03776	ph_t1c	ph	digraph-th-quiet	a	NOTARGET_VOWEL
+ph_t2_03792	ph_t1c	src	digraph-th-voiced	a i	NOTARGET_VOWEL
+ph_t2_03792	ph_t1c	ph	digraph-th-voiced	t e v øː	NOTARGET_VOWEL
+ph_t2_03808	ph_t1c	src	cons-s	s	CLEAN
+ph_t2_03808	ph_t1c	ph	cons-s	ɛ ɹ	NOTARGET_VOWEL
+ph_t2_03824	ph_t1c	src	cons-z	z	CLEAN
+ph_t2_03824	ph_t1c	ph	cons-z	eː	NOTARGET_VOWEL
+ph_t2_03840	ph_t1c	src	digraph-sh	ʃ	CLEAN
+ph_t2_03840	ph_t1c	ph	digraph-sh		NOTARGET_NOVOWEL
+ph_t2_03856	ph_t1c	src	digraph-zh	ʒ i ʒ	VOWEL
+ph_t2_03856	ph_t1c	ph	digraph-zh	i	NOTARGET_VOWEL
+ph_t2_03872	ph_t1c	src	cons-r	i	NOTARGET_VOWEL
+ph_t2_03872	ph_t1c	ph	cons-r	eː	NOTARGET_VOWEL
+ph_t2_03888	ph_t1c	src	cons-y	i	NOTARGET_VOWEL
+ph_t2_03888	ph_t1c	ph	cons-y	i	NOTARGET_VOWEL
+ph_t2_03904	ph_t1c	src	cons-l	uː	NOTARGET_VOWEL
+ph_t2_03904	ph_t1c	ph	cons-l	øː	NOTARGET_VOWEL
+ph_t2_03962	ph_t1c	src	stop-b	b a	VOWEL
+ph_t2_03962	ph_t1c	ph	stop-b	p a	VOWEL
+ph_t2_03978	ph_t1c	src	digraph-ch	t	NOTARGET_NOVOWEL
+ph_t2_03978	ph_t1c	ph	digraph-ch	k e	NOTARGET_VOWEL
+ph_t2_03994	ph_t1c	src	stop-d	d	CLEAN
+ph_t2_03994	ph_t1c	ph	stop-d	d e ʁ	VOWEL
+ph_t2_04038	ph_t1c	src	cons-f		NOTARGET_NOVOWEL
+ph_t2_04038	ph_t1c	ph	cons-f	f a	VOWEL
+ph_t2_04054	ph_t1c	src	stop-g	ɡ	CLEAN
+ph_t2_04054	ph_t1c	ph	stop-g	i ɡ ə	VOWEL
+ph_t2_04070	ph_t1c	src	cons-h	ħ	CLEAN
+ph_t2_04070	ph_t1c	ph	cons-h	a	NOTARGET_VOWEL
+ph_t2_04086	ph_t1c	src	stop-j	dʒ ø	VOWEL
+ph_t2_04086	ph_t1c	ph	stop-j	t i f	NOTARGET_VOWEL
+ph_t2_04102	ph_t1c	src	digraph-ng	n a	VOWEL
+ph_t2_04102	ph_t1c	ph	digraph-ng	p uː n a	VOWEL
+ph_t2_04188	ph_t1c	src	stop-p	p	CLEAN
+ph_t2_04188	ph_t1c	ph	stop-p	f a	NOTARGET_VOWEL
+ph_t2_04218	ph_t1c	src	digraph-sh	ʃ	CLEAN
+ph_t2_04218	ph_t1c	ph	digraph-sh		NOTARGET_NOVOWEL
+ph_t2_04234	ph_t1c	src	stop-t	t	CLEAN
+ph_t2_04234	ph_t1c	ph	stop-t	t a	VOWEL
+ph_t2_04250	ph_t1c	src	digraph-th-voiced	v aː	NOTARGET_VOWEL
+ph_t2_04250	ph_t1c	ph	digraph-th-voiced	v ʉ	NOTARGET_VOWEL
+ph_t2_04266	ph_t1c	src	digraph-th-quiet		NOTARGET_NOVOWEL
+ph_t2_04266	ph_t1c	ph	digraph-th-quiet	t a	NOTARGET_VOWEL
+ph_t2_04296	ph_t1c	src	extra-x	k s	CLEAN
+ph_t2_04296	ph_t1c	ph	extra-x	k ɛ	VOWEL
+ph_t2_04396	ph_t1c	src	stop-ck	k	CLEAN
+ph_t2_04396	ph_t1c	ph	stop-ck	ɛ f	NOTARGET_VOWEL
+ph_t2_04412	ph_t1c	src	extra-qu	k uː	VOWEL
+ph_t2_04412	ph_t1c	ph	extra-qu	kh i5	VOWEL
+ph_t2_04428	ph_t1c	src	cons-l	uː	NOTARGET_VOWEL
+ph_t2_04428	ph_t1c	ph	cons-l	oɪ	NOTARGET_VOWEL
+ph_t2_04444	ph_t1c	src	cons-m		NOTARGET_NOVOWEL
+ph_t2_04444	ph_t1c	ph	cons-m	ʉ	NOTARGET_VOWEL
+ph_t2_04460	ph_t1c	src	cons-n	n	CLEAN
+ph_t2_04460	ph_t1c	ph	cons-n	f i	NOTARGET_VOWEL
+ph_t2_04518	ph_t1c	src	cons-r		NOTARGET_NOVOWEL
+ph_t2_04518	ph_t1c	ph	cons-r	ʉ	NOTARGET_VOWEL
+ph_t2_04534	ph_t1c	src	cons-s	s	CLEAN
+ph_t2_04534	ph_t1c	ph	cons-s	f a	NOTARGET_VOWEL
+ph_t2_04564	ph_t1c	src	cons-v	v	CLEAN
+ph_t2_04564	ph_t1c	ph	cons-v		NOTARGET_NOVOWEL
+ph_t2_04580	ph_t1c	src	cons-w	u	NOTARGET_VOWEL
+ph_t2_04580	ph_t1c	ph	cons-w	u l u	NOTARGET_VOWEL
+ph_t2_04596	ph_t1c	src	cons-y	j i	VOWEL
+ph_t2_04596	ph_t1c	ph	cons-y	i i	NOTARGET_VOWEL
+ph_t2_04612	ph_t1c	src	cons-z	z z	CLEAN
+ph_t2_04612	ph_t1c	ph	cons-z	t eː l	NOTARGET_VOWEL
+ph_t2_06239	ph_chk_vc	src	stop-b	b a	VOWEL
+ph_t2_06239	ph_chk_vc	ph	stop-b	f ɑ	NOTARGET_VOWEL
+ph_t2_06246	ph_chk_vc	src	stop-b	b a	VOWEL
+ph_t2_06246	ph_chk_vc	ph	stop-b	f a	NOTARGET_VOWEL
+ph_t2_06253	ph_chk_vc	src	stop-d	d a	VOWEL
+ph_t2_06253	ph_chk_vc	ph	stop-d	t a	VOWEL
+ph_t2_06260	ph_chk_vc	src	stop-d	d aː	VOWEL
+ph_t2_06260	ph_chk_vc	ph	stop-d	d ɑ	VOWEL
+ph_t2_06267	ph_chk_vc	src	stop-d	d a	VOWEL
+ph_t2_06267	ph_chk_vc	ph	stop-d	t ɑ	VOWEL
+ph_t2_06274	ph_chk_vc	src	stop-t		NOTARGET_NOVOWEL
+ph_t2_06274	ph_chk_vc	ph	stop-t		NOTARGET_NOVOWEL
+ph_t2_06281	ph_chk_vc	src	stop-t		NOTARGET_NOVOWEL
+ph_t2_06281	ph_chk_vc	ph	stop-t		NOTARGET_NOVOWEL
+ph_t2_06288	ph_chk_vc	src	cons-l	l a	VOWEL
+ph_t2_06288	ph_chk_vc	ph	cons-l	l a	VOWEL
+ph_t2_06295	ph_chk_vc	src	cons-m	m	CLEAN
+ph_t2_06295	ph_chk_vc	ph	cons-m	l	NOTARGET_NOVOWEL
+ph_t2_06302	ph_chk_vc	src	cons-m	m	CLEAN
+ph_t2_06302	ph_chk_vc	ph	cons-m	l	NOTARGET_NOVOWEL
+ph_t2_06309	ph_chk_vc	src	cons-n	n a	VOWEL
+ph_t2_06309	ph_chk_vc	ph	cons-n	l a	NOTARGET_VOWEL
+ph_t2_06316	ph_chk_vc	src	cons-n	n	CLEAN
+ph_t2_06316	ph_chk_vc	ph	cons-n	l a	NOTARGET_VOWEL
+ph_t2_06323	ph_chk_vc	src	cons-n	n	CLEAN
+ph_t2_06323	ph_chk_vc	ph	cons-n	i l a	NOTARGET_VOWEL
+ph_t2_06330	ph_chk_vc	src	cons-s	s ɑ	VOWEL
+ph_t2_06330	ph_chk_vc	ph	cons-s	t ɑ	NOTARGET_VOWEL
+ph_t2_06337	ph_chk_vc	src	cons-s	s ɑ	VOWEL
+ph_t2_06337	ph_chk_vc	ph	cons-s	p ɑ	NOTARGET_VOWEL
+ph_t2_06344	ph_chk_vc	src	cons-s	s aː	VOWEL
+ph_t2_06344	ph_chk_vc	ph	cons-s	t aː	NOTARGET_VOWEL
+ph_t2_06351	ph_chk_vc	src	cons-s	s	CLEAN
+ph_t2_06351	ph_chk_vc	ph	cons-s	t aː	NOTARGET_VOWEL
+ph_t2_06358	ph_chk_vc	src	cons-s	s	CLEAN
+ph_t2_06358	ph_chk_vc	ph	cons-s	t ɑ	NOTARGET_VOWEL
+ph_t2_06365	ph_chk_vc	src	cons-s	s ɑ	VOWEL
+ph_t2_06365	ph_chk_vc	ph	cons-s	t ɑ	NOTARGET_VOWEL
+ph_t2_06372	ph_chk_vc	src	cons-s	s t a	VOWEL
+ph_t2_06372	ph_chk_vc	ph	cons-s	t ɑ	NOTARGET_VOWEL
+ph_t2_06379	ph_chk_vc	src	cons-s	s t a	VOWEL
+ph_t2_06379	ph_chk_vc	ph	cons-s	t ɑ	NOTARGET_VOWEL
+ph_t2_06386	ph_chk_vc	src	cons-h	ħ aː	VOWEL
+ph_t2_06386	ph_chk_vc	ph	cons-h	h aː	VOWEL
+ph_t2_06393	ph_chk_vc	src	cons-h	x aː	VOWEL
+ph_t2_06393	ph_chk_vc	ph	cons-h	h ɑ	VOWEL
+ph_t2_06400	ph_chk_vc	src	cons-h	ɑ	NOTARGET_VOWEL
+ph_t2_06400	ph_chk_vc	ph	cons-h	h ɑ	VOWEL
+ph_t2_06407	ph_chk_vc	src	cons-h	ħ ɑ	VOWEL
+ph_t2_06407	ph_chk_vc	ph	cons-h	x ɑ	VOWEL
+ph_t2_06414	ph_chk_vc	src	cons-h	ħ aː	VOWEL
+ph_t2_06414	ph_chk_vc	ph	cons-h	x ɑ f	VOWEL
+ph_t2_06421	ph_chk_vc	src	cons-w	w aː	VOWEL
+ph_t2_06421	ph_chk_vc	ph	cons-w	w aː	VOWEL
+ph_t2_06428	ph_chk_vc	src	cons-w	w aː	VOWEL
+ph_t2_06428	ph_chk_vc	ph	cons-w	w aː	VOWEL
+ph_t2_06435	ph_chk_vc	src	cons-w	w aː	VOWEL
+ph_t2_06435	ph_chk_vc	ph	cons-w	w aː	VOWEL
+ph_t2_06442	ph_chk_vc	src	cons-w	w aː	VOWEL
+ph_t2_06442	ph_chk_vc	ph	cons-w	l aː	NOTARGET_VOWEL
+ph_t2_06449	ph_chk_vc	src	cons-w	b aː	NOTARGET_VOWEL
+ph_t2_06449	ph_chk_vc	ph	cons-w	aː	NOTARGET_VOWEL
+ph_t2_06456	ph_chk_vc	src	cons-w	w aː	VOWEL
+ph_t2_06456	ph_chk_vc	ph	cons-w	ɑ	NOTARGET_VOWEL
+ph_t2_06463	ph_chk_vc	src	cons-w	w ɑ5	VOWEL
+ph_t2_06463	ph_chk_vc	ph	cons-w	w ɑ5	VOWEL
+ph_t2_06470	ph_chk_vc	src	digraph-sh	ʃ	CLEAN
+ph_t2_06470	ph_chk_vc	ph	digraph-sh	ʃ o	VOWEL
+ph_t2_06477	ph_chk_vc	src	digraph-ch	tɕh ɑu5	NOTARGET_VOWEL
+ph_t2_06477	ph_chk_vc	ph	digraph-ch	j ɑu5	NOTARGET_VOWEL
+ph_t2_06484	ph_chk_vc	src	digraph-ch	tɕh ɑu5	NOTARGET_VOWEL
+ph_t2_06484	ph_chk_vc	ph	digraph-ch	kh ɑu5	NOTARGET_VOWEL
+ph_t2_06491	ph_chk_vc	src	digraph-ch	tɕh ɑu5	NOTARGET_VOWEL
+ph_t2_06491	ph_chk_vc	ph	digraph-ch	th ɑ5	NOTARGET_VOWEL
+ph_t2_06498	ph_chk_vc	src	digraph-ch	tɕh iɛ5	NOTARGET_VOWEL
+ph_t2_06498	ph_chk_vc	ph	digraph-ch	k a	NOTARGET_VOWEL
+ph_t2_06505	ph_chk_vc	src	digraph-ch	tɕh iɛ5	NOTARGET_VOWEL
+ph_t2_06505	ph_chk_vc	ph	digraph-ch	k a	NOTARGET_VOWEL
+ph_t2_06512	ph_chk_vc	src	digraph-ch	tɕh iɛ5	NOTARGET_VOWEL
+ph_t2_06512	ph_chk_vc	ph	digraph-ch	k a	NOTARGET_VOWEL
+ph_t2_06519	ph_chk_vc	src	stop-j	ts. a5	NOTARGET_VOWEL
+ph_t2_06519	ph_chk_vc	ph	stop-j	s ɑ	NOTARGET_VOWEL
+ph_t2_06526	ph_chk_vc	src	stop-j	ts. a5 ŋ	NOTARGET_VOWEL
+ph_t2_06526	ph_chk_vc	ph	stop-j	t ɑ	NOTARGET_VOWEL
