@@ -12,7 +12,7 @@ from math import gcd
 import scipy.signal as ss
 R2 = os.path.dirname(V6)
 CUT3 = os.path.join(R2, "vctk_cuts", "work", "cut3"); WAVS = CUT3 + "/cand_wavs"
-PLMIX, MUHMIX, CHILDMIX = (float(os.environ.get(k, d)) for k, d in (("PLMIX", "0.12"), ("MUHMIX", "0.05"), ("CHILDMIX", "0.08")))
+PLMIX, MUHMIX, CHILDMIX, AVMIX = (float(os.environ.get(k, d)) for k, d in (("PLMIX", "0.12"), ("MUHMIX", "0.05"), ("CHILDMIX", "0.08"), ("AVMIX", "0")))   # AVMIX (12-19): cross-voice added vowel share; 0 = off (pd1/pd2 unchanged)
 VOW = ("schwa", "short-u")
 
 def unused_cuts(log=print):
@@ -58,8 +58,19 @@ class Muh(PL):
         c, w = prep(load16(it["path"])), load16(v["path"]); x = added_vowel(c, w[:int(.4 * SR)], rng); x = x / (np.abs(x).max() + 1e-9) * 0.9
         ww, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(ww), lo, hi, 2000 + S2I[it["sid"]]
 
+class AVn(Muh):
+    """12-19 cross-voice added vowel ('buh' from two speakers): a consonant cut + a schwa / short-u cut of a RANDOM speaker, asked as the consonant -> wrong (NEG, y = 2000 + consonant). Same label path as Muh in train_tiny11 / train_teacher11."""
+    def __init__(self, items):
+        PL.__init__(self, [i for i in items if i["sid"] in CONSONANT], "av"); self.vows = [i for i in items if i["sid"] in VOW]
+    def __getitem__(self, k):
+        it = self.items[k]; rng = np.random.default_rng((k * 7919 + int(torch.randint(0, 2**31 - 1, (1,)))) % (2**63)); v = self.vows[int(rng.integers(len(self.vows)))]
+        c, w = prep(load16(it["path"])), load16(v["path"]); x = added_vowel(c, w[:int(.4 * SR)], rng); x = x / (np.abs(x).max() + 1e-9) * 0.9
+        ww, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(ww), lo, hi, 2000 + S2I[it["sid"]]
+
 def build(data, mix_s="", log=print, extra_packs=(), lst="all", newmix=0.15):
     mx = ds9.build(data, mix_s, log, extra_packs, lst, newmix); it = unused_cuts(log)
-    pl, ch, mu = PL(it, "pl"), PL(it, "child"), Muh(it); log("v11 parts: PL", len(pl), "CHILD", len(ch), "MUH", len(mu), "shares", PLMIX, CHILDMIX, MUHMIX)
+    pl, ch, mu = PL(it, "pl"), PL(it, "child"), Muh(it); parts, shares = [pl, ch, mu], [PLMIX, CHILDMIX, MUHMIX]
+    if AVMIX > 0: parts.append(AVn(it)); shares.append(AVMIX)
+    log("v11 parts: PL", len(pl), "CHILD", len(ch), "MUH", len(mu), "AV", len(parts[3]) if AVMIX > 0 else 0, "shares PL/CHILD/MUH/AV", PLMIX, CHILDMIX, MUHMIX, AVMIX)
     from data import Mixed
-    ex = PLMIX + CHILDMIX + MUHMIX; return Mixed(list(mx.parts) + [pl, ch, mu], list(mx.mix * (1 - ex)) + [PLMIX, CHILDMIX, MUHMIX])
+    ex = sum(shares); return Mixed(list(mx.parts) + parts, list(mx.mix * (1 - ex)) + shares)

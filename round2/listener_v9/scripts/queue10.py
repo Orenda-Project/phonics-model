@@ -30,7 +30,7 @@ def claim_start(cool=420):
         os.utime(f.fileno(), None); return True
 SIZES = ("3mb", "5mb", "10mb", "20mb")
 def alive(name):   # a train process of this stage already running (queue restarted while it trained): adopt it, never start a duplicate
-    return [l.split(None, 1)[0] for l in subprocess.run(["ps", "-eo", "pid,cmd"], capture_output=True, text=True).stdout.splitlines() if "train_tiny" in l and f"--name {name} " in l and "python" in l]
+    return [l.split(None, 1)[0] for l in subprocess.run(["ps", "-eo", "pid,cmd"], capture_output=True, text=True).stdout.splitlines() if ("train_tiny" in l or "train_teacher" in l) and f"--name {name} " in l and "python" in l]
 def sizes_of(S): return S.get("sizes", "3mb,5mb").split(",")
 BASE = ["--teacher", "../listener_v6/runs/c5_chk/final.pt", "--verifier", "../listener_v6/runs/c5_chk/verifier.pt", "--bs", "96", "--workers", "4", "--ckpt-every", "500", "--sizes", "3mb,5mb", "--narrow", "0.35"]
 DATA = "hil,r2,r3,chk,pcoll,ln7"; PACKS = "work/nnces,work/l2arctic,work/elit"
@@ -44,6 +44,22 @@ def append_stage(lane):
         st = stages(); c = gen10.next_stage(lane, st); st.append(c)
         if not os.path.exists(V9 + "/stages10.json.bak_gen"): open(V9 + "/stages10.json.bak_gen", "w").write(open(V9 + "/stages10.json").read())
         open(V9 + "/stages10.json.tmp", "w").write(json.dumps(st, indent=1)); os.replace(V9 + "/stages10.json.tmp", V9 + "/stages10.json"); return c
+def build_cmd(S, s0=0):
+    """the training command of a stage + its environment (pure; also used by the smoke tests). Student stages: BASE flags (teacher / verifier overridable per stage), per-stage env shares and extra args. Teacher stage (train_teacher11.py): its own flags, no student flags."""
+    name = S["name"]; env_s = dict(ENV, **{k: str(v) for k, v in S.get("env", {}).items()})
+    if S["script"].startswith("train_teacher"):
+        cmd = ["nice", "-n", "10", PY, "-I", f"{V9}/scripts/{S['script']}", "--name", name, "--steps", str(S["steps"]), "--seed", str(S["seed"]), "--init", S["init"]] + [str(x) for x in S.get("args", [])]
+        return cmd, env_s
+    base = list(BASE); base[base.index("--sizes") + 1] = ",".join(sizes_of(S))
+    if S.get("teacher"): base[base.index("--teacher") + 1] = S["teacher"]
+    if S.get("verifier"): base[base.index("--verifier") + 1] = S["verifier"]
+    cmd = ["nice", "-n", "10", PY, "-I", f"{V9}/scripts/{S['script']}"] + base + ["--list", S["list"], "--data", DATA, "--packs", PACKS, "--steps", str(S["steps"]), "--name", name, "--lr", S["lr"], "--seed", str(S["seed"])]
+    if S.get("poswt", 1.0) != 1.0 or S["script"] == "train_tiny10.py": cmd += ["--poswt", str(S.get("poswt", 1.0))]
+    cmd += [str(x) for x in S.get("args", [])]
+    i = name if s0 > 0 else S["init"]
+    if i: cmd += ["--init", i]
+    if s0 > 0: cmd += ["--start", str(s0)]
+    return cmd, env_s
 def run_once(S):
     name = S["name"]
     if S.get("avg"):   # averaged-checkpoint stage: CPU only, no training
@@ -54,20 +70,17 @@ def run_once(S):
         log("adopt_running", stage=name, pid=pids[0])
         while alive(name): time.sleep(30)
         log("end_adopted", stage=name, step=step_of(name)); return
-    base = list(BASE); base[base.index("--sizes") + 1] = ",".join(sizes_of(S))
-    cmd = ["nice", "-n", "10", PY, "-I", f"{V9}/scripts/{S["script"]}"] + base + ["--list", S["list"], "--data", DATA, "--packs", PACKS, "--steps", str(st), "--name", name, "--lr", S["lr"], "--seed", str(S["seed"])]
-    if S.get("poswt", 1.0) != 1.0 or S["script"] == "train_tiny10.py": cmd += ["--poswt", str(S.get("poswt", 1.0))]
-    i = name if s0 > 0 else S["init"]
-    if i: cmd += ["--init", i]
-    if s0 > 0: cmd += ["--start", str(s0)]
+    cmd, env_s = build_cmd(S, s0)
+    i = cmd[cmd.index("--init") + 1] if "--init" in cmd else ""
     while True:
         if laneB:
-            if avail() >= B_START_GB and foreign_gb() <= B_MAX_FG and claim_start(): break
-            log("laneB_wait", avail_gb=avail(), need=B_START_GB, foreign_gpu_gb=round(foreign_gb(), 1), max_foreign=B_MAX_FG, stage=name); time.sleep(300)
+            need = MIN_GB + S.get("peak_gb", B_PEAK_GB)   # the teacher stage declares a bigger peak
+            if avail() >= need and foreign_gb() <= B_MAX_FG and claim_start(): break
+            log("laneB_wait", avail_gb=avail(), need=need, foreign_gpu_gb=round(foreign_gb(), 1), max_foreign=B_MAX_FG, stage=name); time.sleep(300)
         else:
             if avail() >= START_GB: break
             log("wait_mem", avail_gb=avail(), stage=name); time.sleep(300)
-    out = open(f"logs/train_{name}.log", "a"); pr = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, env=ENV, cwd=V7); log("start", stage=name, pid=pr.pid, from_step=s0, to=st, avail_gb=avail(), lr=S["lr"], init=i)
+    out = open(f"logs/train_{name}.log", "a"); pr = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, env=env_s, cwd=V7); log("start", stage=name, pid=pr.pid, from_step=s0, to=st, avail_gb=avail(), lr=S["lr"], init=i)
     t0 = time.time(); hist = []; killed = False
     while pr.poll() is None:
         time.sleep(60); hist = (hist + [avail()])[-3:]
@@ -85,7 +98,7 @@ def evaluate(name):
     log("eval_FAILED_missing" if miss else "eval_done", stage=name, missing=",".join(miss)); EVDONE.add(name)
     if not miss:
         subprocess.call(f"{PY} -I {V9}/scripts/pick9.py > logs/pick10.out 2>&1", shell=True); log("pick_done", best=open(V9 + "/BEST_LISTENER.txt").readline().strip())
-log("queue10_start", pid=os.getpid()); EV = set()
+EV = set()
 def ev(n):
     if n in EV: return
     EV.add(n); threading.Thread(target=evaluate, args=(n,), daemon=True).start()
@@ -93,8 +106,8 @@ T_IDLE = {}; T_GEN = {}
 def lane_loop(lane):
   while True:
       todo = [S for S in stages() if S.get("lane", "A") == lane and step_of(S['name']) < S['steps'] and not os.path.exists('logs/fail_' + S['name'])]
-      for S in stages():   # finished but never evaluated (any lane; ev() dedups)
-          if step_of(S['name']) >= S['steps'] and not os.path.exists('logs/eval_' + S['name'] + '_' + sizes_of(S)[0] + '.log'): ev(S['name'])
+      for S in stages():   # finished but never evaluated (any lane; ev() dedups); teacher stages (no_eval) have no student to export
+          if step_of(S['name']) >= S['steps'] and not S.get("no_eval") and not os.path.exists('logs/eval_' + S['name'] + '_' + sizes_of(S)[0] + '.log'): ev(S['name'])
       if os.path.exists(STOPFILE): time.sleep(120); continue   # STOP_NEW: nothing new starts, nothing is generated
       if not todo:
           if lane == "B" and any(n in EV and n not in EVDONE for n in [S["name"] for S in stages() if S.get("lane") == "B"]) and time.time() - T_IDLE.setdefault(lane, time.time()) < 1200: time.sleep(60); continue   # let the newest bigger run finish its eval first (up to 20 min) so the next stage continues from the best bigger one
@@ -109,6 +122,8 @@ def lane_loop(lane):
           if step_of(S["name"]) >= S["steps"]: break
       if step_of(S["name"]) < S["steps"]: open(f"logs/fail_{S["name"]}", "w").write("incomplete after 5 attempts\n"); log("stage_failed", stage=S["name"]); continue
       log("stage_done", stage=S["name"]); log("gpu_next")
-      ev(S["name"])
-threading.Thread(target=lane_loop, args=("B",), daemon=True).start()   # lane B: bigger students, runs beside lane A when memory and the box allow
-lane_loop("A")
+      if not S.get("no_eval"): ev(S["name"])
+if __name__ == "__main__":
+    log("queue10_start", pid=os.getpid())
+    threading.Thread(target=lane_loop, args=("B",), daemon=True).start()   # lane B: bigger students / the teacher fix, runs beside lane A when memory and the box allow
+    lane_loop("A")

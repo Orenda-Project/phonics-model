@@ -149,8 +149,10 @@ def gen_register(c):   # make a generated cfg known to VARS / BASES / lane lists
 for _c in st["gen"].values(): gen_register(_c)
 def new_gen(lane, bc):
     """Append a new generated variant for `lane` (history in st["gen"] + logs/gen_variants.tsv). bc = best ckpt path."""
-    c = SA.gen_variant(st["gen"], bc, lane); st["gen"][c["name"]] = c; gen_register(c); st["used" if lane == "A" else "usedB"].append(c["name"]); save()
-    open("logs/gen_variants.tsv", "a").write("\t".join(str(x) for x in (dt.datetime.now().strftime("%m-%d %H:%M"), lane, c["name"], c["base"], c["csv"], c["lr"], c["seed"], c["steps"])) + "\n"); return c
+    c = SA.gen_variant(st["gen"], bc, lane)   # 12-19: rotation Ys (strict-clean) -> Yw (weak-sound focus) -> Yf (fresh base), see speaker_auto.FAMILY
+    if not os.path.exists(f"data/mix/{c['csv']}"): log("GEN: data", c["csv"], "missing for", c["family"], "-> falling back to the plain Yg variant"); c = SA.gen_variant(st["gen"], bc, lane, family="g")
+    st["gen"][c["name"]] = c; gen_register(c); st["used" if lane == "A" else "usedB"].append(c["name"]); save()
+    open("logs/gen_variants.tsv", "a").write("\t".join(str(x) for x in (dt.datetime.now().strftime("%m-%d %H:%M"), lane, c["name"], c["base"], c["csv"], c["lr"], c["seed"], c["steps"], c.get("family", "Yg"))) + "\n"); return c
 B_PEAK_GB = 14.0   # measured: Y9r1 start dropped MemAvailable by 14 GB in its first tick (steady state ~5-8 GB); the margin a new speaker run must leave
 B_MAX_FG = 8.0     # start lane B only when other users GPU memory is <= 8 GB (same threshold the old allowed-runs rule used for 2 runs)
 def best_ckpt(tag):

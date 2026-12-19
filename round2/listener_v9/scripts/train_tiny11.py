@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--teacher", required=True); ap.add_argument("--enc", default="xlsr"); ap.add_argument("--verifier", default=""); ap.add_argument("--name", default="t6"); ap.add_argument("--data", default="hil")
 ap.add_argument("--steps", type=int, default=8000); ap.add_argument("--bs", type=int, default=96); ap.add_argument("--lr", type=float, default=2e-3); ap.add_argument("--workers", type=int, default=10)
 ap.add_argument("--mix", default=""); ap.add_argument("--T", type=float, default=2.0); ap.add_argument("--sizes", default="1mb,3mb,5mb"); ap.add_argument("--no-eval", action="store_true"); ap.add_argument("--packs", default=""); ap.add_argument("--init", default=""); ap.add_argument("--start", type=int, default=0); ap.add_argument("--ckpt-every", type=int, default=500); ap.add_argument("--degrade", type=float, default=0.6); ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--poswt", type=float, default=1.0); ap.add_argument("--list", default="all"); ap.add_argument("--newmix", type=float, default=0.15)
+ap.add_argument("--poswt", type=float, default=1.0); ap.add_argument("--hardneg", action="store_true"); ap.add_argument("--list", default="all"); ap.add_argument("--newmix", type=float, default=0.15)
 ap.add_argument("--narrow", type=float, default=0.0)   # v8: prob. of an extra strong low-pass (1-3 kHz) on the STUDENT input only (teacher sees the clean clip)
 a = ap.parse_args()
 OUT = os.path.join(V9R, "runs", a.name); os.makedirs(OUT, exist_ok=True); log = open(os.path.join(OUT, "train.log"), "a")
@@ -118,6 +118,8 @@ for s, (x, lo, hi, y) in enumerate(ld):
     hard = torch.tensor(np.concatenate([((~isneg) & ~unsure).astype(np.float32), np.zeros(B, np.float32)]), device=dev)
     wtp = torch.tensor(np.concatenate([np.where(unsure, 1.0, np.where(muh, 0.2, 0.7)), np.full(B, 0.7)]), dtype=torch.float32, device=dev); whd = torch.tensor(np.concatenate([np.where(unsure | muh, 0.0, 0.3), np.full(B, 0.3)]), dtype=torch.float32, device=dev)
     tgt = wtp * tp + whd * hard
+    if a.hardneg:   # 12-19 family se: EVERY negative clip (muh, added vowel, letter name, artefact) is wrong by hard label only: no distillation toward the teacher (it accepts 29-34% of them), both asks target 0
+        negB = np.concatenate([isneg, isneg]); tgt = tgt * torch.tensor(~negB, dtype=torch.float32, device=dev); muh = muh | isneg
     kdw = torch.tensor(1.0 - muh.astype(np.float32), device=dev); cew = torch.tensor(1.0 - unsure.astype(np.float32), device=dev)
     soft = F.softmax(tl / a.T, -1); yd = torch.tensor(np.where(muh, 47, yn), device=dev)
     for n, st in stus.items():

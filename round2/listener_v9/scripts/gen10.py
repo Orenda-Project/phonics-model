@@ -73,7 +73,46 @@ def gen_B(stages):
         c = dict(name=uniq_name(stages, "lgB"), script="train_tiny9.py", list="all", init=init, steps=steps, lr=lr, poswt=1.0, seed=seed, lane="B", sizes=sizes, gen="B")
         if key_train(c) not in seen: return c
         seed += 1
-def next_stage(lane, stages): return (gen_A if lane == "A" else gen_B)(stages)
+# ---- 12-19 broadened families (Kamal: genuinely different ideas, not only lr / seed). Every stage goes through queue10.evaluate() (ONNX + calibrated T1c + pick9) and t2_watch.py (T2) by its name prefix.
+#  se  students with STRONGER hard negatives: bigger MUHMIX (same-voice 'muh') and AVMIX (cross-voice added vowel) shares, --hardneg = every negative clip is wrong by hard label only (no distillation toward a teacher that accepts 29-34% of them). Lane A, from the pick9 winner.
+#  tf  FIX THE TEACHER: fine-tune the big v6 teacher with muh / added-vowel / letter-name negatives as class 47 (+ new verifier). ONE stage, lane B, big GPU/RAM peak (TEACHER_PEAK_GB), no student eval.
+#  td  distil a 3 MB student from a FIXED teacher (tfN final.pt + verifier.pt), init = pick9 winner. Lane A, generated as soon as a tf stage has finished (TD_PER_TEACHER per teacher).
+SE_SHARE = dict(PLMIX="0.08", CHILDMIX="0.05")
+SE_GRID = [("0.15", "0.10", "2e-4"), ("0.20", "0.15", "2e-4"), ("0.25", "0.15", "1.5e-4"), ("0.25", "0.20", "1.5e-4"), ("0.20", "0.10", "3e-4")]          # (MUHMIX, AVMIX, lr)
+TF_GRID = [dict(lr_enc="1.5e-5", muh="0.20", av="0.10", negw="1.5", kl="0.5"), dict(lr_enc="3e-5", muh="0.25", av="0.15", negw="2.0", kl="0.3"), dict(lr_enc="1e-5", muh="0.15", av="0.10", negw="1.5", kl="1.0"),
+           dict(lr_enc="2e-5", muh="0.20", av="0.20", negw="2.5", kl="0.5")]
+TD_LRS = ["2e-4", "3e-4", "1.5e-4"]; TD_PER_TEACHER = 3; TF_MAX = 4; TF_STEPS = 1500; TEACHER_PEAK_GB = 16; SEED_SE = 301; SEED_TD = 401; SEED_TF = 501
+def teacher_ready(S):   # a tf stage that has finished training + verifier + package (queue10 never sees step.txt == steps before that)
+    p = f"{V9}/runs/{S['name']}/step.txt"
+    return os.path.exists(p) and int(open(p).read() or 0) >= S["steps"] and os.path.exists(f"{V9}/runs/{S['name']}/verifier.pt") and os.path.exists(f"{V9}/runs/{S['name']}/final.pt")
+def mk_tf(stages):
+    hist = [s for s in stages if s.get("fam") == "tf"]; n = len(hist); g = TF_GRID[n % len(TF_GRID)]
+    return dict(name=f"tf{n + 1}", script="train_teacher11.py", list="all", init="c5_chk", steps=TF_STEPS, lr="0", poswt=1.0, seed=SEED_TF + n, lane="B", sizes="teacher", gen="B", fam="tf", no_eval=True, peak_gb=TEACHER_PEAK_GB,
+                env=dict(SE_SHARE, MUHMIX=g["muh"], AVMIX=g["av"]), args=["--lr-enc", g["lr_enc"], "--negw", g["negw"], "--kl", g["kl"], "--bs", "32"])
+def mk_td(stages, T):
+    hist = [s for s in stages if s.get("fam") == "td" and s.get("teacher_name") == T["name"]]; n = len(hist); b = pick9_winner("3mb") or "X1"; k = sum(1 for s in stages if s.get("fam") == "td")
+    return dict(name=f"td{k + 1}", script="train_tiny11.py", list="all", init=b, steps=3000, lr=TD_LRS[n % len(TD_LRS)], poswt=1.0, seed=SEED_TD + k, sizes="3mb", gen="A", fam="td", teacher_name=T["name"],
+                teacher=f"../listener_v9/runs/{T['name']}/final.pt", verifier=f"../listener_v9/runs/{T['name']}/verifier.pt", env=dict(PLMIX="0.10", CHILDMIX="0.06", MUHMIX="0.10", AVMIX="0.05"))
+def mk_se(stages):
+    n = sum(1 for s in stages if s.get("fam") == "se"); mu, av, lr = SE_GRID[n % len(SE_GRID)]; b = pick9_winner("3mb") or "X1"
+    return dict(name=f"se{n + 1}", script="train_tiny11.py", list="all", init=b, steps=3000, lr=lr, poswt=1.0, seed=SEED_SE + n, sizes="3mb", gen="A", fam="se", args=["--hardneg"], env=dict(SE_SHARE, MUHMIX=mu, AVMIX=av))
+def gen_avg(stages):
+    """averaged-checkpoint stage (CPU only): mean of the top-3 3 MB runs of the X1 lineage; None when fewer than 2 qualify or the same set was already averaged."""
+    hist = [s for s in stages if s.get("gen") == "A"]; seen_avg = {tuple(s["avg"]) for s in hist if s.get("avg")}; names = all_runs(stages); L = lineage(stages); isavg = {s["name"] for s in stages if s.get("avg")}
+    top = sorted((r for r in scored(["3mb"], names) if r[2] in L and r[2] not in isavg and r[1] <= 0.10), key=lambda r: -r[0])[:3]; mem = tuple(sorted(r[2] for r in top))
+    if len(mem) >= 2 and mem not in seen_avg: return dict(name=uniq_name(stages, "lgavg"), script="avg10.py", list="all", init="", steps=1, lr="0", poswt=1.0, seed=0, sizes="3mb", avg=list(mem), gen="A")
+    return None
+def next_stage(lane, stages):
+    if lane == "A":
+        hist = [s for s in stages if s.get("gen") == "A"]
+        for T in [s for s in stages if s.get("fam") == "tf" and teacher_ready(s)]:   # a fixed teacher is ready: distil from it first
+            if sum(1 for s in stages if s.get("fam") == "td" and s.get("teacher_name") == T["name"]) < TD_PER_TEACHER: return mk_td(stages, T)
+        if hist and len(hist) % 5 == 4:
+            c = gen_avg(stages)
+            if c: return c                            # cheap CPU stage every 5th generated A stage (only when 2+ runs qualify)
+        return mk_se(stages)
+    if sum(1 for s in stages if s.get("fam") == "tf") < TF_MAX: return mk_tf(stages)
+    return gen_B(stages)                              # teachers exhausted: old bigger-student stages (10/20 MB)
 if __name__ == "__main__":   # dry run: python3 gen10.py  -> prints what each lane would append next (nothing written)
     st = json.load(open(V9 + "/stages10.json"))
     for lane in ("A", "B", "A", "A", "A", "B"):

@@ -35,15 +35,21 @@ assert not SA.should_switch(x2, "Y10_500", "Y10"), "lane B own results are not a
 assert all(SA.run_of(t) == "Y9r1" for _, t in SA.run_results(x2, "Y9r1")) and len(SA.run_results(x2, "Y9r1")) == 4, "run results are per run"
 assert SA.pick_best(x2, {**r2, "Y10500": .50}) == "Y10_250", "a lane B export under the ruler floor is rejected"
 print("2-LANE OK")
-# ---- 12-18 weekend generator: never empty, never a duplicate (base, csv, lr, seed), always near the best ckpt
+# ---- 12-19 broadened generator: rotation Ys -> Yw -> Yf, never empty, never a duplicate (base, csv, lr, seed), distinct prefixes and data per family
 g = {}; B1 = "runs/Y9/ckpts/step250.ckpt"
 for i in range(300):
     c = SA.gen_variant(g, B1 if i < 200 else "runs/Yg9/ckpts/step500.ckpt", "A" if i % 2 else "B")
     assert c and c["name"] not in g and SA.cfg_key(c) not in {SA.cfg_key(x) for x in g.values()}, "duplicate or empty at %d" % i
-    assert c["lr"] in ("3e-6", "5e-6", "1e-5") and c["csv"] == "metadata_Y6.csv" and c["steps"] <= 2000 and c["base"].startswith("runs/")
+    fam = ["Ys", "Yw", "Yf"][i % 3]; assert c["family"] == fam and c["name"].startswith(fam) and c["steps"] <= 1000, (i, c)
+    if fam == "Ys": assert c["csv"] == "metadata_Ys.csv" and c["lr"] in ("3e-6", "5e-6", "1e-5") and c["base"].startswith("runs/Y")
+    if fam == "Yw": assert c["csv"] == "metadata_Yw.csv" and c["lr"] in ("1e-6", "2e-6", "3e-6") and c["base"].startswith("runs/Y")   # lower lr than Ys, from the best
+    if fam == "Yf": assert c["csv"] == "metadata_Ys.csv" and c["base"] in (SA.ALBA, SA.X2_8000) and c["lr"] == ("5e-5" if c["base"] == SA.ALBA else "2e-5")
     g[c["name"]] = c
 assert len(g) == 300 and len({SA.cfg_key(x) for x in g.values()}) == 300, "300 distinct configs"
-assert [(x["lr"], x["seed"]) for x in list(g.values())[:4]] == [("3e-6", 1), ("5e-6", 1), ("1e-5", 1), ("3e-6", 2)], "grid order: lr inner, seed outer"
+assert [x["family"] for x in list(g.values())[:6]] == ["Ys", "Yw", "Yf", "Ys", "Yw", "Yf"] and [x["base"] for x in list(g.values()) if x["family"] == "Yf"][:3] == [SA.ALBA, SA.X2_8000, SA.ALBA], "fresh family alternates alba / X2_8000"
+assert sum(1 for x in g.values() if x["family"] == "Yf") == 100, "1 in 3 each"
 assert not any(n in {c[0] for c in SA.CHAIN} | set(SA.B_CHAIN) for n in g), "generated names never collide with the fixed chains"
-print("GENERATOR OK (300 distinct, never empty)")
+old = SA.gen_variant({}, B1, "A", family="g"); assert old["name"].startswith("Yg") and old["csv"] == "metadata_Y6.csv", "old plain family still available"
+assert SA.family_of("Yg34") == "Yg" and SA.family_of("Ys35") == "Ys" and SA.family_of("Y9") is None
+print("GENERATOR OK (300 distinct, never empty, 1 in 3 each)")
 print("ALL OK")
