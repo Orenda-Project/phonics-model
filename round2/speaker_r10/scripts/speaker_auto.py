@@ -59,7 +59,7 @@ def cfg_key(c): return (c["base"], c["csv"], c["lr"], int(c["seed"]))
 #  g (old): plain lr/seed variant around the best, metadata_Y6 (kept for gen_variant(..., family="g"); no longer in the rotation: 30 runs, all worse).
 ALBA = "../../ckpt/en/en_GB/alba/medium/epoch=999-step=376000.ckpt"      # relative to speaker_r10 (queue prefixes S + "/"); resolves to ~/kamal/phonics-model/ckpt/...
 X2_8000 = "runs/X2/ckpts/step8000.ckpt"
-FAMILY_ORDER = ["Ys", "Yw", "Yf"]
+FAMILY_ORDER = ["Ys", "Yw"]   # 12-19 16:05: Yf dropped — fresh base at a 1000-step cap plateaus at ~120/35 (Yf39, Yf42, Yf45), it never converges
 FAMILY = {"Ys": dict(csv="metadata_Ys.csv", lrs=["3e-6", "5e-6", "1e-5"], bases=["best"]),
           "Yw": dict(csv="metadata_Yw.csv", lrs=["1e-6", "2e-6", "3e-6"], bases=["best"]),
           "Yf": dict(csv="metadata_Ys.csv", lrs=["5e-5", "2e-5"], bases=[ALBA, X2_8000]),
