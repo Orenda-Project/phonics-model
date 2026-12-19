@@ -10,14 +10,19 @@ SIDS = json.load(open(A.V7 + "/export/sids.json")); CONS = np.array([s.startswit
 def pvs(s): return np.load(f"{A.T}/preds/AV_{det}__{s}.npz")["pv"]
 iscons = {s: CONS[A.M[s]["ask"].astype(int)] for s in ("t2", "cal", "p7")}
 pc = {s: A.score(lis, s, [0]) for s in ("t2", "cal", "p7")}; pv = {s: pvs(s) for s in ("t2", "cal", "p7")}
+FITSETS = ["p7", "cal"]
+if os.environ.get("CALPH"):   # re-fit d also on phone-ised copies of the clean CAL rows (VAL speakers; build_ph.py), never T2
+    import pickle
+    rows = pickle.load(open(A.T + "/cal_ph_rows.pkl", "rb")); A.M["calph"] = {k: np.array([r.get(k, "") for r in rows]) for k in ("set", "cond", "type", "ask", "correct", "spk", "nf", "ro", "stratum", "src")}; A.M["calph"]["n"] = len(rows)
+    pc["calph"] = np.load(f"{A.T}/preds/X1__cal_ph.npz")["pc"][:, 0]; pv["calph"] = np.load(f"{A.T}/preds/AV_{det}__cal_ph.npz")["pv"]; iscons["calph"] = CONS[A.M["calph"]["ask"].astype(int)]; FITSETS.append("calph")
 def comb(s, d): return np.where(iscons[s] & (pv[s] >= d), 0.0, pc[s])
 # ---- fit d on the calibration side
 A.NEGT = A.NEGT2   # the cal rows carry SCHWA negatives; the detector is fitted against them too (cal only)
-pool = A.Pool(["p7", "cal"], [pc["p7"], pc["cal"]])
+pool = A.Pool(FITSETS, [pc[k] for k in FITSETS])
 def cal_accept(d):
-    sc = np.concatenate([comb("p7", d), comb("cal", d)]); pool.pc = sc.astype(float); thr = pool.fit("G", 0.10)(pool.COND, pool.ASK)
+    sc = np.concatenate([comb(k, d) for k in FITSETS]); pool.pc = sc.astype(float); thr = pool.fit("G", 0.10)(pool.COND, pool.ASK)
     ok = sc >= thr; pos = pool.TY == "pos"; return float(ok[pos].mean())
-grid = [1.01] + [float(q) for q in np.quantile(np.concatenate([pv["p7"][iscons["p7"]], pv["cal"][iscons["cal"]]]), np.linspace(0.30, 0.99, 70))]
+grid = [1.01] + [float(q) for q in np.quantile(np.concatenate([pv[k][iscons[k]] for k in FITSETS]), np.linspace(0.30, 0.99, 70))]
 cal_acc = [(d, cal_accept(d)) for d in grid]; d_best = max(cal_acc, key=lambda t: t[1])[0]
 print(f"cal accept at 10% cal-WA (G): no detector {cal_acc[0][1]*100:.1f}  best d={d_best:.3f} -> {max(a for _, a in cal_acc)*100:.1f}")
 A.NEGT = ["NEAR", "RAND", "AV", "ART", "LN"]
@@ -81,4 +86,4 @@ for k, sc in systems.items():
     else: pcs = [A.score("teacher_v6", "p7", [0])]; sc2 = sc
     pl = A.Pool(["p7"], pcs); cond2 = np.where(pl.is_phone(A.T2["nf"].astype(float), A.T2["ro"].astype(float)), "phone", "clean"); ok = sc2 >= pl.fit("S", 0.10, k0=25.0)(cond2, A.ASK2); mm = A.metrics(ok); a_, w_ = A.boot(ok, 600)
     print(f"{k:12s} accept {f(mm['acc'])} [{f(a_[0])}-{f(a_[1])}] wrong-accept {f(mm['wa'])} [{f(w_[0])}-{f(w_[1])}] " + " ".join(f"{t}:{f(v)}" for t, v in mm["wa_by_type"].items()))
-json.dump(dict(d=d_best, listener=lis, detector=det, oracle={b: {k: dict(acc=float(r["acc"]), wa=[float(x) for x in r["wa"]]) for k, r in rr.items()} for b, rr in blocks.items()}, types=TYP, cal_accept_curve=cal_acc), open(f"{A.T}/AV_{det}_{lis}.json", "w"), indent=1)
+json.dump(dict(d=d_best, listener=lis, detector=det, oracle={b: {k: dict(acc=float(r["acc"]), wa=[float(x) for x in r["wa"]]) for k, r in rr.items()} for b, rr in blocks.items()}, types=TYP, cal_accept_curve=cal_acc), open(f"{A.T}/AV_{det}_{lis}{os.environ.get('CALPH', '') and '_ph'}.json", "w"), indent=1)

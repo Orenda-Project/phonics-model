@@ -52,6 +52,34 @@ def extend(c, rng):   # loop the last 80 ms 1-3 times (continuants stay continua
     for _ in range(int(rng.integers(1, 4))):
         h = L // 2; out = np.concatenate([out[:-h], out[-h:] + seg[:h], seg[h:]]) if len(out) > h else out
     return out.astype(np.float32)
+
+PHONE = float(os.environ.get("PHONE", "0")); MULTI = float(os.environ.get("MULTI", "0"))   # v3: PHONE = prob. of the phone-channel chain on a sample, MULTI = prob. of a longer multi-phone base clip
+import scipy.signal as _ss
+def phonise(x, rng, fixed=False, pad_to=None):
+    """phone channel: level, 300-3400 Hz band-limit, optional room reverb, codec (8 kHz mu-law), long leading/trailing silence (total <= ~2.5 s so prepare()'s 2 s cut keeps the sound), noise floor that also fills the silence.
+    fixed=True = the deterministic evaluation chain (300-3400, mu-law, white noise 15 dB SNR, level 0.5, padded to pad_to s with a random lead); eval clips are NEVER training clips."""
+    x = np.asarray(x, np.float32); x = x / (np.abs(x).max() + 1e-9)
+    lo, hi = (300., 3400.) if fixed else (rng.uniform(250, 400), rng.uniform(3000, 3800)); sos = _ss.butter(4, [lo, hi], "bandpass", fs=SR, output="sos"); x = _ss.sosfilt(sos, x).astype(np.float32)
+    if not fixed and rng.random() < 0.35:
+        L = int(rng.uniform(.1, .5) * SR); ir = rng.standard_normal(L) * np.exp(-np.arange(L) / SR * 6.9 / rng.uniform(.1, .5)); ir[0] = 1; w = rng.uniform(.2, .6)
+        x = (x * (1 - w) + _ss.fftconvolve(x, ir * 0.4)[:len(x)] * w).astype(np.float32)
+    if fixed or rng.random() < 0.6:   # codec: 8 kHz resample + mu-law 8 bit
+        y = _ss.resample_poly(x, 1, 2); y = y / (np.abs(y).max() + 1e-9); mu = 255.; q = np.round(np.sign(y) * np.log1p(mu * np.abs(y)) / np.log1p(mu) * 127) / 127; y = np.sign(q) * ((1 + mu) ** np.abs(q) - 1) / mu
+        x = _ss.resample_poly(y, 2, 1).astype(np.float32)[:len(x)] if len(x) >= 2 else x
+    x = x / (np.abs(x).max() + 1e-9) * (0.5 if fixed else rng.uniform(.08, .9))
+    if pad_to is not None: tot = int(pad_to * SR); lead = int(rng.uniform(0, max(1, tot - len(x)))) if tot > len(x) else 0; trail = max(0, tot - len(x) - lead)
+    else: lead = int(rng.uniform(0, 1.0) * SR); trail = int(rng.uniform(0, max(0.01, min(1.5, 2.5 - lead / SR - len(x) / SR))) * SR)
+    n = lead + len(x) + trail; act = rms(x); snr = 15.0 if fixed else rng.uniform(5, 32)
+    nz = (rng.standard_normal(n).astype(np.float32) if (fixed or rng.random() < 0.5) else pink(n, rng)) * act * 10 ** (-snr / 20) / 1.0
+    out = nz.copy(); out[lead:lead + len(x)] += x; return out.astype(np.float32)
+def multi_base(c, g, rng):
+    """longer multi-phone base with a clean (vowel-free) ending: the same consonant clip repeated 2-3 times with gaps, or two different consonant clips. returns (wave, sid-of-last-sound)"""
+    a = prep(c)[:int(.7 * SR)]
+    if rng.random() < 0.7:
+        out = a
+        for _ in range(int(rng.integers(1, 3))): out = np.concatenate([out, np.zeros(int(rng.uniform(.05, .3) * SR), np.float32), a * rng.uniform(.7, 1.1)])
+        return out.astype(np.float32), None
+    o = g.cons[int(rng.choice(len(g.cons), p=g.w))]; b = prep(wv(o["path"]))[:int(.7 * SR)]; return two_sounds(a, b, rng).astype(np.float32), S2I[o["sid"]]
 class Gen:
     def __init__(s, cons, vow, split):
         keep = (lambda sp: is_val(sp)) if split == "val" else (lambda sp: not is_val(sp))
@@ -62,7 +90,8 @@ class Gen:
         s.G = torch.Generator(); s.G.manual_seed(7)
     def sample(s, k, seed):
         rng = np.random.default_rng(seed * 1000003 + k); s.G.manual_seed(int(seed * 1000003 + k) % (2**62))
-        c = s.cons[int(rng.choice(len(s.cons), p=s.w))]; x = np.asarray(wv(c["path"]), np.float32); y = int(rng.random() < 0.5)
+        c = s.cons[int(rng.choice(len(s.cons), p=s.w))]; x = np.asarray(wv(c["path"]), np.float32); y = int(rng.random() < 0.5); sid = S2I[c["sid"]]
+        if MULTI > 0 and rng.random() < MULTI: x, last = multi_base(x, s, rng); sid = sid if last is None else last
         if y == 1:
             vs = s.vby.get(c["spk"]);
             v = vs[int(rng.integers(len(vs)))] if (vs and rng.random() < 0.5) else s.vow[int(rng.choice(len(s.vow), p=s.tw))]
@@ -71,8 +100,9 @@ class Gen:
             else: x = tail_av(x, vw, rng)
         elif rng.random() < 0.3 and c["src"] != "reg:chk": x = extend(x, rng)
         if rng.random() < (0.5 if c["src"] == "reg:chk" else 0.35): x = degr(x, s.G)
+        if PHONE > 0 and rng.random() < PHONE: x = phonise(x, rng)
         x = prep(x) if rng.random() < 0.7 else x / (np.abs(x).max() + 1e-9) * 0.9
-        w, lo, hi = finish(x, rng, True, 1.0); return logmel(np.asarray(w, np.float32)).astype(np.float16), y, S2I[c["sid"]], c["src"]
+        w, lo, hi = finish(x, rng, True, 1.0); return logmel(np.asarray(w, np.float32)).astype(np.float16), y, sid, c["src"]
 _G = None
 def work(a):
     global _G
