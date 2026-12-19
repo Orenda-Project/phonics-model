@@ -47,9 +47,9 @@ for i in range(300):
     g[c["name"]] = c
 assert len(g) == 300 and len({SA.cfg_key(x) for x in g.values()}) == 300, "300 distinct configs"
 assert [x["family"] for x in list(g.values())[:4]] == (SA.FAMILY_ORDER * 4)[:4], "rotation follows FAMILY_ORDER"   # 12-19: Yf dropped from the rotation (still generatable on request)
-assert sum(1 for x in g.values() if x["family"] == "Yf") == 100, "1 in 3 each"
+assert all(sum(1 for x in g.values() if x["family"] == f) == 300 // len(SA.FAMILY_ORDER) for f in SA.FAMILY_ORDER), "equal share per family"
 assert not any(n in {c[0] for c in SA.CHAIN} | set(SA.B_CHAIN) for n in g), "generated names never collide with the fixed chains"
 old = SA.gen_variant({}, B1, "A", family="g"); assert old["name"].startswith("Yg") and old["csv"] == "metadata_Y6.csv", "old plain family still available"
 assert SA.family_of("Yg34") == "Yg" and SA.family_of("Ys35") == "Ys" and SA.family_of("Y9") is None
-print("GENERATOR OK (300 distinct, never empty, 1 in 3 each)")
+print("GENERATOR OK (300 distinct, never empty, equal share per family)")
 print("ALL OK")
