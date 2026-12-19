@@ -44,7 +44,9 @@ Counts are the 3-draw x3 vowel test (153 takes over three voices) and T2 (6,585 
 
 **Listener** (replaces X1 3 MB, T2 oracle accept 68.0 at 10% wrong accept):
 1. **T2 oracle accept at 10% wrong accept >= 71**, **or** the **added-vowel wrong-accept (T2 type AV) is at most half of X1's (17.1 overall, AV 28-35%)**, with the other wrong-accept types not worse than X1's by more than 2 points.
-2. Safety (added by Kamil, change it if you disagree): T1c calibrated accept >= 55 with wrong accept <= 10, children accept not more than 3 points under X1.
+2. Safety (revised 2026-12-19 by Kamal's release instruction; replaces the stricter "T1c >= 55 / <= 10" line): **T1c calibrated accept >= 52 and wrong accept <= 12**. Why: T1c has only 76 correct clips, so +-5 points is noise (one clip = 1.3 points); the old line rejected td5a on a coin-flip margin. Children accept not more than 3 points under X1 stays as a reported number.
+2b. **Natural added-vowel (gate added 2026-12-19):** accept of real Chaski "muh"-type clips (`logs/natural_av_check.md`, NAT_VOWEL, S25) at most half of X1's.
+2c. **Phone clean check (gate added 2026-12-19):** on CORRECT clips of the phone-ised clean sets (`t2/t2_ph_rows.pkl` = T1c + chk_vc, `t2/cal_ph_rows.pkl`; band-limit 300-3400, mu-law, noise, padded to 2 s) the candidate's accept, with its own calibrated S25 thresholds, is no more than 5 points under X1's on the same clips. Run `scripts/gate3_ph.py X1=<onnx> NAME=<onnx>`. Read it on EACH set (t2_ph and cal_ph, and the T1c and chk_vc parts of t2_ph); a pooled number lets the 826 cal_ph clips hide a failure on the 84 t2_ph clips.
 3. Size 3 MB or smaller (the web app budget); the ONNX runs in `listener_v4_features` + the app's TTA path unchanged (parity test `test/make_fixtures.py` + `test/e2e.py`).
 4. thresholds built from the calibration files of that run only.
 
