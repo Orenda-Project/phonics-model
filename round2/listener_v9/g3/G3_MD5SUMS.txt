@@ -1,0 +1,15 @@
+442f77221693718a95ff28103f99401a  G3_LABELS_part0.tsv
+b557ed0df6195d700b3bd209f8d0432f  G3_LABELS_part1.tsv
+9e22e95bf43d63bbf7fac0da9761d985  G3_LABELS_part2.tsv
+9a2d97698506aef8ab0be9c3e486f9a1  G3_LABELS.tsv
+3322ecc525ce553fbd01dcf51912e55b  G3NN_LABELS.tsv
+2f68f1fef4a8e54820cbe1e1b1db46a9  G3NNP_LABELS.tsv
+9cf69439d21286d80d6cdb0fd669490e  G3_SCORES.tsv
+3377b1358f4326670e377daf89f9b83c  G3_SCORES_v2.tsv
+1e51053d4976f7be4adcd1abc344294d  G3_SCORES_v3.tsv
+9c8f3c67c7d2dc49b37ef4ec97b5e01f  g3nnph_rows.pkl
+40fbb06bc543b83dd42b29afa262682c  g3nn_rows.pkl
+72ebc1871a2bf340ed5741fe5734e513  g3_rows_part0.pkl
+eb15db6bd54ce3954497f977b105cd34  g3_rows_part1.pkl
+5a59536fbaa99c3a5f0de983345ece44  g3_rows_part2.pkl
+632db691df69334d001ace8b978d4ee1  g3_rows.pkl

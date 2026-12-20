@@ -34,7 +34,7 @@ Speaker (says a sound) then listener (checks it). Needs Python with `onnxruntime
 ```bash
 pip install onnxruntime numpy soundfile huggingface_hub
 python -c "from huggingface_hub import hf_hub_download as g; [g('oyekamal/phonics-models','latest/speaker/'+f,local_dir='.') for f in ['say.py','speaker.onnx','sounds.json','takes.json']]"
-python -c "from huggingface_hub import hf_hub_download as g; [g('oyekamal/phonics-models','latest/listener/'+f,local_dir='.') for f in ['check.py','scorer.py','listener_v4_features.py','listener_X1_tiny_3mb.onnx','thresholds.json','sids.json']]"
+python -c "from huggingface_hub import hf_hub_download as g; [g('oyekamal/phonics-models','latest/listener/'+f,local_dir='.') for f in ['check.py','scorer.py','listener_v4_features.py','listener_td5b_tiny_3mb.onnx','thresholds.json','sids.json']]"
 python latest/speaker/say.py m m.wav       # writes "mmm"
 python latest/listener/check.py m.wav m    # prints correct, not sure or wrong
 ```
@@ -44,7 +44,7 @@ python latest/listener/check.py m.wav m    # prints correct, not sure or wrong
 | Model | Score | Notes |
 |---|---|---|
 | Speaker Yg9_250 (Piper-medium VITS, voice vctk_p228, 77 MB) | extra vowel heard in 75 of 153 test takes (lower is better); m/n/sh/l/y wrong in 18 of 45; ruler 0.570 (higher is better; Y11_500 had 77, 20 and 0.577, so the ruler went down slightly) | weak sounds: l, y, ng, r, w, qu, zh, quiet th |
-| Listener X1 (3 MB) | 57% of correct sounds accepted, 9% of wrong ones accepted (clean test set) | phone-sim 47/9, children 49/10, Chaski 49/18; the 80/10 target was not met |
+| Listener td5b (3 MB, replaced X1 on 2026-12-20) | 53% of correct sounds accepted, 9% of wrong ones accepted (clean web test T1c; X1 was 57/9). On the larger held-out test (51 speakers) 78.1% accepted at 10% wrong accepted (X1 68.0%); real added-vowel clips accepted 0% (X1 59%) | clean phone-quality set (442 clips, 41 speakers): 58.4% vs X1 53.2%, +5.2 [+1.9, +8.3]; consonants +26, vowels -2.8. Weaknesses: about twice X1's neighbouring-sound wrong accepts on children's clips at the shipped thresholds (15-18% vs 8%); the phone test is simulated; the 80/10 target was not met |
 
 Never use the listener alone to tell a child "wrong".
 
