@@ -49,7 +49,10 @@ if __name__ == "__main__":
         name = sys.argv[2]; a = sys.argv[3:]; excl = a[a.index("--exclude-models") + 1].split(",") if "--exclude-models" in a else ()
         only = a[a.index("--only-sids") + 1].split(",") if "--only-sids" in a else None
         import collections; by = collections.defaultdict(list)
-        for r in load_pool(excl): by[r["sid"]].append(r)
+        bans = json.load(open(f"{B3}/bans.json")) if os.path.exists(f"{B3}/bans.json") else {}   # {sid: [seed]}: takes the blind judge rejected earlier (feedback by seed only)
+        for r in load_pool(excl):
+            if r["src"] == "pool" and r["seed"] in bans.get(r["sid"], []): continue
+            by[r["sid"]].append(r)
         OUT = f"{B3}/{name}"; os.makedirs(OUT, exist_ok=True); sel = {}
         if only and os.path.exists(f"{OUT}/selection.json"): sel = json.load(open(f"{OUT}/selection.json"))
         for sid, L in by.items():
