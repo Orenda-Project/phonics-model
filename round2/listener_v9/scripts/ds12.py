@@ -8,11 +8,12 @@ import os, sys, json, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ds11
 from ds11 import *
-PHPMIX, PHNMIX = float(os.environ.get("PHPMIX", "0")), float(os.environ.get("PHNMIX", "0"))
+PHPMIX, PHNMIX = float(os.environ.get("PHPMIX", "0")), float(os.environ.get("PHNMIX", "0")); PHCHILD = float(os.environ.get("PHCHILD", "0"))   # PHCHILD: share of PHP/PHN clips pitch+formant raised (child voice) BEFORE the phone chain
 import importlib.util
 _s = importlib.util.spec_from_file_location("phonise_mod", os.path.join(os.path.dirname(os.path.abspath(__file__)), "phonise_mod.py")); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m); phonise = _m.phonise
 
 def _ph(x, rng):
+    if PHCHILD > 0 and rng.random() < PHCHILD: x = ds11.child(x, rng)
     x = prep(x) if rng.random() < 0.7 else x / (np.abs(x).max() + 1e-9) * 0.9
     if rng.random() < 0.3: x = phonise(x, rng, fixed=True, pad_to=2.0)
     else: x = phonise(x, rng)
@@ -43,6 +44,7 @@ class PHN(PL):
         it = self.items[k]; rng = np.random.default_rng((k * 7919 + int(torch.randint(0, 2**31 - 1, (1,)))) % (2**63))
         v = (self.vby[it["spk"]][int(rng.integers(len(self.vby[it["spk"]])))] if (it["spk"] in self.vby and rng.random() < 0.5) else self.vows[int(rng.integers(len(self.vows)))])
         c, w = prep(load16(it["path"])), load16(v["path"]); x = added_vowel(c, w[:int(.4 * SR)], rng); x = x / (np.abs(x).max() + 1e-9) * 0.9
+        if PHCHILD > 0 and rng.random() < PHCHILD: x = ds11.child(x, rng)
         x = phonise(x, rng, fixed=True, pad_to=2.0) if rng.random() < 0.3 else phonise(x, rng); ww, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(ww), lo, hi, 2000 + S2I[it["sid"]]
 
 def build(data, mix_s="", log=print, extra_packs=(), lst="all", newmix=0.15):

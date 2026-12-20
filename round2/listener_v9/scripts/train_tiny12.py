@@ -116,7 +116,7 @@ for s, (x, lo, hi, y) in enumerate(ld):
     K = torch.tensor(np.concatenate([k1, k2]), device=dev); TF2, TL2 = torch.cat([tf, tf]), torch.cat([tl, tl])
     with torch.no_grad(): tp = torch.stack([torch.sigmoid(m(TF2, TL2, K, mu, sd)) for m in vms]).mean(0) if vms else F.softmax(TL2, -1).gather(1, K[:, None])[:, 0]
     hard = torch.tensor(np.concatenate([((~isneg) & ~unsure).astype(np.float32), np.zeros(B, np.float32)]), device=dev)
-    wtp = torch.tensor(np.concatenate([np.where(unsure, 1.0, np.where(muh, 0.2, 0.7)), np.full(B, 0.7)]), dtype=torch.float32, device=dev); whd = torch.tensor(np.concatenate([np.where(unsure | muh, 0.0, 0.3), np.full(B, 0.3)]), dtype=torch.float32, device=dev)
+    wtp = torch.tensor(np.concatenate([np.where(unsure, 1.0, np.where(muh, 0.2, 0.7)), np.full(B, float(os.environ.get("WRONGTP", "0.7")))]), dtype=torch.float32, device=dev); whd = torch.tensor(np.concatenate([np.where(unsure | muh, 0.0, 0.3), np.full(B, 0.3)]), dtype=torch.float32, device=dev)
     tgt = wtp * tp + whd * hard
     if a.hardneg:   # 12-19 family se: EVERY negative clip (muh, added vowel, letter name, artefact) is wrong by hard label only: no distillation toward the teacher (it accepts 29-34% of them), both asks target 0
         negB = np.concatenate([isneg, isneg]); tgt = tgt * torch.tensor(~negB, dtype=torch.float32, device=dev); muh = muh | isneg

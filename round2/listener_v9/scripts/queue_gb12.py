@@ -11,9 +11,14 @@ def mk(name):
     cfg = {"td6a": dict(seed=461, init="se1", teacher_name="tf5", php="0.15"),
            "td6b": dict(seed=462, init="se1", teacher_name="tf6", php="0.15"),
            "td6c": dict(seed=463, init="se1", teacher_name="tf6", php="0.25", lr="2.5e-4"),
-           "td6d": dict(seed=464, init="X1", teacher_name="tf6", php="0.15")}[name]
-    php = cfg.pop("php"); tn = cfg["teacher_name"]; base.update(name=name, **cfg); base["teacher"] = f"../listener_v9/runs/{tn}/final.pt"; base["verifier"] = f"../listener_v9/runs/{tn}/verifier.pt"
-    base["env"] = dict(base["env"], PHPMIX=php, PHNMIX="0.04"); return base
+           "td6d": dict(seed=464, init="X1", teacher_name="tf6", php="0.15"),
+           "td6e": dict(seed=465, init="se1", teacher_name="tf5", php="0.15", child="0.5", wtp="0.4"),
+           "td6f": dict(seed=466, init="se1", teacher_name="tf6", php="0.15", child="0.5", wtp="0.4")}[name]
+    php = cfg.pop("php"); child = cfg.pop("child", None); wtp = cfg.pop("wtp", None); tn = cfg["teacher_name"]; base.update(name=name, **cfg); base["teacher"] = f"../listener_v9/runs/{tn}/final.pt"; base["verifier"] = f"../listener_v9/runs/{tn}/verifier.pt"
+    base["env"] = dict(base["env"], PHPMIX=php, PHNMIX="0.04")
+    if child: base["env"]["PHCHILD"] = child
+    if wtp: base["env"]["WRONGTP"] = wtp
+    return base
 names = set(s["name"] for s in st)
 for n in sys.argv[1:]:
     if n in names: print("exists", n); continue
