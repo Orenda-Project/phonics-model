@@ -48,6 +48,21 @@ python latest/listener/check.py m.wav m    # prints correct, not sure or wrong
 
 Never use the listener alone to tell a child "wrong".
 
+## Findings from the weekend gauntlet (2026-12-19 to 12-21)
+
+Every result below was checked by a separate critic agent against a fixed bar. These are machine scores; no child has been tested.
+
+- **Listener, what worked:** the teacher model was retrained with "added vowel" wrong examples cut from real phone recordings (teacher tf5). Every 3 MB student distilled from it got much better at rejecting "muh" for "mmm": held-out test 68.0 → 76–78, real "muh" clips accepted 59% → 0%. The best student, **td5b**, is the release.
+- **Listener, what did not beat td5b:** students trained with phone-channel correct clips and phone-ised children's clips (td6 family), weight averages ("model soups") of td5b with them, and short fine-tunes of td5b (f12). They all cut children's near-miss wrong accepts (15% → 11–13%), but each lost 1.5–3 points of clean or consonant accept. It is a trade-off, not a free win.
+- **Speaker training has plateaued:** 92 training runs and about 480 scored checkpoints from Friday to Sunday found nothing better than Yg9_250.
+- **The speaker sounds robotic (a listener's ear, 2026-12-21).** The 47 stored takes were picked to avoid an added vowel using flat settings: noise_w 0, noise_scale 0.2 for 20 sounds, and durations squeezed to a target length. Nothing in the picking rewarded natural sound. A naturalness pass is in progress.
+- **Better takes exist but are not released yet:**
+  - Re-picking takes with the stronger teacher improved 6 sounds: r, s, quiet th, voiced th, long i and r-air.
+  - A short targeted fine-tune on clean human clips fixed zh, ng, voiced th, p and w by a blind judge; zh was recognised 3% → 56% of the time.
+  - Both wait for a human listening check.
+- **Still not ready:** quiet th, g, l, y, and the vowel tail on s.
+- **Biggest missing piece:** real phone recordings of the 47 sounds from adults and, with consent, children. Simulated phone audio was the limiting test for both models.
+
 ## How to retrain
 
 - Speaker: `round2/speaker_r10/` (data in `DATA.md`, results in `RESULTS.md`). Key scripts in `round2/speaker_r10/scripts/`: `build_iso10.py` (isolated-sound data), `bake10.py` and `bake_best.sh` (pick the best take per sound), `fixnoise10.py` (the fixed-noise export), `speaker_auto.py` and `queue_overnight.py` (the training chain).
