@@ -25,7 +25,7 @@ The list is enforced in code: `round2/clean_allowlist.json` plus `listener_v9/sc
 | L2-ARCTIC | CC BY-NC 4.0 (**non-commercial**) | non-native adult speakers, 15 used | 17,506 phone cuts | teacher stage 1 and replay |
 | Signal processing made by this project (noise, reverb, band-limit, mu-law codec, clipping, time-stretch, pitch shift) | project-made | none | — | augmentation of the rows above |
 
-Pretrained model: the teacher starts from `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (Apache-2.0). The 3 MB student starts from random weights and learns from the teacher.
+Pretrained models: the teacher starts from `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (Apache-2.0). The 3 MB student starts from random weights and learns from the teacher. A second pretrained model, `facebook/wav2vec2-lv-60-espeak-cv-ft` (Apache-2.0), was used earlier to time-align the VCTK sentences, so it decided where each cut-out starts and ends. It is not yet written in the allow-list file's model list.
 
 Validation data (thresholds and model choice): 10 further VCTK speakers (CC BY 4.0, adults), kept out of every training list.
 
@@ -44,7 +44,11 @@ No child speech of any kind: no early-literacy screening set, no NNCES, no speec
 
 One scorer for every model: `listener_v9/scripts/analyze_clean.py`. Thresholds are fitted on the validation speakers only and then applied to the test set T2 unchanged. "Oracle" means the threshold was picked on T2 itself; it is an upper bound, shown for comparison only.
 
-T2 holds child speech (Hillenbrand test speakers) and unclear-licence clips (Chaski). They are used here for testing only.
+The test sets hold data that the training rule forbids. They are used for testing only, never for training or thresholds:
+
+- **T2**: Hillenbrand test speakers (adults and children), Chaski phone clips (unclear licence), Hindi-speaker letter names, and T1c.
+- **T1c** (inside T2): web-collected phonics clips of 2 adult speakers; its wrong clips include Piper TTS letter names.
+- **g3**: a subset of T2's phone clips that a phone recogniser confirms as clean, plus phone-processed clips of NNCES children.
 
 | | Clean student `cls2` (this model) | td5b, thresholds from the same validation speakers | td5b, its own packaged thresholds |
 |---|---|---|---|
@@ -64,7 +68,7 @@ Teacher of this model (`tfs`), same scorer: T2 accept 47.4 / 53.7 / 55.1, wrong 
 
 - **The clean model accepts far fewer correct clips than td5b.** It is strict: it lets fewer wrong clips through and rejects real added-vowel clips, but it also rejects most correct clips on T2.
 - **Most of T2 is one corpus.** 696 of the 897 correct clips are Hillenbrand vowels (American speakers, held vowels, some children). td5b trained on other speakers of that corpus. The clean model has never heard it. Its teacher gets 0–3% of the American "hod", "hud" and "hawed" vowels right.
-- **T2 is not a blind test for this build.** One design step (a time-stretch that was then dropped) was chosen after looking at T2. The pick between candidates used the validation speakers only.
+- **T2 is not a blind test for this build.** Two decisions were made after looking at T2 scores: a time-stretch step (tried, then dropped), and the decision to give the student a second training stage (`cls` was scored on T2 first; its low score is why `cls2` was trained). The pick of `cls2` over `cls` used the validation speakers only.
 - **The validation speakers do not predict the field.** On them the model accepts about 64% of correct clips at 10% wrong accept; on T2 it accepts 27.7%. Wrong accept carries over; accept does not.
 
 Other candidates on the same scorer, for the record: `cls` (the same student before its second stage) 26.4 / 30.5 / 31.3, wrong accept 4.5, oracle 41.0 / 47.4. The pick of `cls2` over `cls` followed a rule written down before `cls2` was scored: higher accept on the validation speakers at 10% wrong accept (63.8 against 60.1).
@@ -75,7 +79,8 @@ Brackets are 95% intervals from resampling T2 speakers. At the stricter 5% setti
 
 1. **No clean recordings of real isolated sounds.** Every isolated-sound example is a cut-out from a read sentence (0.1–0.2 s). There are no clean held sounds, no American-accent short vowels in useful number, and no real phone-microphone recordings, in training or in validation. This is the largest gap. It needs new recordings from consenting adults under a clear licence.
 2. **Thresholds are calibrated on VCTK cut-outs only.** Expect them to be too strict on real clips.
-3. **Thin classes.** Some sounds have very few approved cut-outs (schwa, short-o, r-or, r-air, aw-au). Seven sounds have none among the validation speakers; their validation clips have machine-made labels only.
+3. **14 of the 47 sounds have no checked isolated example at all**, in training or in validation: w, qu, x, quiet th, short i, short o, short u, ar, or, er, ear, air, schwa, ure. For these the model learned only from phone cuts inside sentences and from machine-labelled cut-outs that its own teacher agreed with (qu, x and ure have not even those). Their validation clips are machine-labelled too, so their thresholds and the pick of `cls2` rest partly on unchecked labels. For w, an earlier ear check of 3 cut-outs found all 3 wrong. The 313 cut-outs that could fill part of this hole were left out because the old model had chosen them; if a person confirms them by ear they can come back.
+   **Result: the model fails on short vowels.** On T2's Hillenbrand vowels (62 clips each) it accepts short i 0, short u 0, short a 2, aw 2, short o 4, long oo 4 (of 64), short e 5, short oo 31, long a 39 (of 60), er 44, long o 50 (of 60), long e 52. td5b accepts 52 to 61 of each. Until this is fixed, an app should not show `correct` / `wrong` from this model for short vowels or for the 14 sounds above.
 4. **The student is still below its teacher** (oracle 44.6 against 51.2) after two stages and 15,000 steps. td5b had five student stages behind it. More stages may close part of that gap, not the gap to td5b.
 5. **Children.** No child speech was used, so nothing is known about children's voices beyond the test numbers above. The "pitch-raised" training copies are adult speech resampled; they are not child recordings.
 
@@ -83,7 +88,7 @@ Brackets are 95% intervals from resampling T2 speakers. At the stricter 5% setti
 
 - Ages: VCTK lists adult speakers. Common Voice age brackets are self-reported. The L2-ARCTIC page does not state ages; we treat its speakers as adults from the corpus description, not from per-speaker records.
 - The pretraining data of the xlsr encoder (Common Voice, BABEL, MLS) was not audited by us. Common Voice includes speakers in the "teens" bracket.
-- 313 VCTK cut-outs were once selected with the help of the old teacher. They are not used as approved examples in this build; they are ordinary candidates again and the clean teacher decides.
+- 313 VCTK cut-outs were once selected with the help of the old teacher. They are not used as approved examples in this build; they are ordinary candidates again and the clean teacher decides. The other approved cut-outs were chosen by signal checks and, for 1,674 of them, by Kamal's ear check of their sound class; 2,419 were checked by machine only.
 - Licences are as stated on the dataset pages (checked 2026-12-21 for Common Phone, L2-ARCTIC and the xlsr model; the VCTK page did not load that day). This is not legal advice.
 
 ## How it was trained
