@@ -33,7 +33,7 @@ for sid, b in best.items():
         shutil.copy(f"{T}/first/{sid}.wav", f"{P}/audio/first/{sid}.wav"); h.append(f'<div><b>First pass (the one you heard before)</b><audio controls preload="none" src="audio/first/{sid}.wav"></audio></div>')
     h.append("</div>")
     w = b["word"]; src = ("joined from the words " + " + ".join(w)) if isinstance(w, list) else f'from the word "{w}" ({b["utt"]})'
-    st = b.get("stretch"); note = f'{b.get("speaker", "p228")}, {src}, {b["target_dur"]} s' + (f', made longer {st} times' if st and st > 1.05 else (", natural length, not processed" if st else "")) + (". " + b["note"] if b.get("note") else "")
+    st = b.get("stretch"); note = f'{b.get("speaker", "p228")}, {src}, {b["target_dur"]} s' + (f', made longer {st} times' if st and st > 1.05 else (", natural length, not processed" if st else "")) + (". " + b["note"] if b.get("note") else "") + (". OTHER VOICE: p228 has no good recording of this sound, so this is VCTK speaker " + b["speaker"] + " (English woman, CC BY 4.0)" if b.get("speaker", "p228") != "p228" else "")
     h.append(f'<small>Source: {html.escape(note)}</small>')
     if v: h.append(f'<small>Blind judge: <b class="v-{v}">cut-out {v}</b>. {html.escape(j.get("reason", ""))}</small>')
     else: h.append("<small>Blind judge: not judged yet</small>")
