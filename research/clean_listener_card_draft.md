@@ -6,11 +6,11 @@ tags: [phonics, pronunciation, onnx, speech, research-preview]
 
 # Phonics listener, clean-data build (DRAFT, not published)
 
-Status: draft written 2026-12-21. Nothing in this card is published. The model is not deployed. Kamal decides.
+Status: draft written 2026-12-21. The model is not uploaded anywhere and is not deployed; Kamal decides. This draft text sits in the project's GitHub repo, which is public. No model weights are in that repo.
 
 **What it is.** A 3 MB ONNX model. You give it one short clip (16 kHz, mono) and the phonics sound that was asked for (one of 47 English sounds). It answers `correct`, `not sure` or `wrong`.
 
-**Why this build exists.** The earlier listener (td5b) was trained partly on children's speech, on clips with unclear licences and on clips with all rights reserved. This build is trained only on sources whose licence allows a public model. It is much weaker than td5b. The numbers are below.
+**Why this build exists.** The earlier listener (td5b) was trained partly on children's speech, on clips with unclear licences and on clips with all rights reserved. This build is trained only on sources whose licence allows a public model. It is much weaker than td5b. **It fails on short vowels (it accepts 0 of 62 correct short-i clips and 0 of 62 short-u clips in the test set), and 14 of the 47 sounds have no checked isolated example in its data.** The numbers are below.
 
 **Research preview. Non-commercial (CC BY-NC 4.0).** Every score below is a machine score. Nobody has checked this model by ear. It has never been tested on a real phone microphone with real learners. Do not use `wrong` to tell a child they are wrong without a person in the loop.
 
