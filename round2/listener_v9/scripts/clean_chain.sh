@@ -24,8 +24,8 @@ run() {   # run NAME DONEFILE cmd...
 for st in "$@"; do
   case $st in
     s1) run s1clean runs/s1clean/step.txt $P -I scripts/train_s1_clean.py --name s1clean --steps 1000 --workers 4 --ckpt-every 100 || exit 1;;
-    c5) SKIP_VERIFY=1 run c5clean runs/c5clean/step.txt $P -I scripts/train_teacher11.py --name c5clean --init s1clean --steps 800 --kl 0 --lr-enc 2e-5 --lr-head 5e-4 --list clean --data "" --packs "" || exit 1;;
-    tf) run $T runs/$T/step.txt $P -I scripts/train_teacher11.py --name $T --init c5clean --steps 800 --kl 0.5 --list clean --data "" --packs "" || exit 1;;
+    c5) SKIP_VERIFY=1 run ${CLEAN_C5:-c5clean} runs/${CLEAN_C5:-c5clean}/step.txt $P -I scripts/train_teacher11.py --name ${CLEAN_C5:-c5clean} --init s1clean --steps 800 --kl 0 --lr-enc 2e-5 --lr-head 5e-4 --list clean --data "" --packs "" || exit 1;;
+    tf) run $T runs/$T/step.txt $P -I scripts/train_teacher11.py --name $T --init ${CLEAN_C5:-c5clean} --steps 800 --kl 0.5 --list clean --data "" --packs "" || exit 1;;
     stu) run $S runs/$S/done.flag bash -c "$P -I scripts/train_tiny11.py --teacher runs/$T/final.pt --verifier runs/$T/verifier.pt --bs 96 --workers 4 --ckpt-every 500 --sizes 3mb --narrow 0.35 --list clean --data '' --packs '' --steps $STEPS --name $S --lr ${CLEAN_LR:-2e-3} --seed ${CLEAN_SEED:-451} \$(cat runs/$S/resume.args 2>/dev/null) && touch runs/$S/done.flag" || exit 1;;
   esac
 done

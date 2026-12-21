@@ -51,6 +51,12 @@ def packs(log=print):
     return pk
 def pitch_up(x, rng):
     f = rng.uniform(1.15, 1.45); q = int(round(f * 100)); g = gcd(100, q); return ss.resample_poly(x, 100 // g, q // g).astype(np.float32)
+HOLD = float(os.environ.get("CLEANHOLD", "0"))   # round 2 (12-21): share of vowel / continuant POSITIVES that are time-stretched 1.3-3x (label unchanged). A phonics sound said alone is HELD; the cut-outs are 0.1-0.2 s and the round-1 teacher called held short vowels 'air' / 'ear' / 'ar'.
+from data import CONT
+def hold(x, sid, rng):
+    if HOLD <= 0 or sid not in CONT or len(x) < 800 or rng.random() >= HOLD: return x
+    import librosa
+    return librosa.effects.time_stretch(np.asarray(x, np.float32), rate=1.0 / rng.uniform(1.3, 3.0), n_fft=512, hop_length=128).astype(np.float32)[: int(0.9 * SR)]
 def _rng(k): return np.random.default_rng((k * 7919 + int(torch.randint(0, 2**31 - 1, (1,)))) % (2**63))
 def _norm(x): return x / (np.abs(x).max() + 1e-9) * 0.9
 def _out(x, rng, y): w, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(w), lo, hi, y
@@ -61,7 +67,7 @@ class Base(torch.utils.data.Dataset):
     def __len__(self): return len(self.items)
 class Iso(Base):
     def __init__(self, rows): self.items = rows; self.weights = _sqrtw(rows, "sid")
-    def __getitem__(self, k): it = self.items[k]; rng = _rng(k); return _out(_pre(it["wave"], rng), rng, S2I[it["sid"]])
+    def __getitem__(self, k): it = self.items[k]; rng = _rng(k); return _out(_pre(hold(it["wave"], it["sid"], rng), rng), rng, S2I[it["sid"]])
 class Dyn(Base):
     def __init__(self, rows, tails, ask=False): self.items = rows; self.tails = tails; self.ask = ask; self.weights = np.full(len(rows), 1.0 / len(rows))   # ask=True (verifier rows): y = 2000 + the clip's own sound instead of 47
     def __getitem__(self, k):
@@ -75,7 +81,7 @@ class PL(Base):
     def __getitem__(self, k):
         it = self.items[k]; rng = _rng(k); x = load16(it["path"])
         if self.pitch: x = pitch_up(x, rng)
-        return _out(_pre(x, rng), rng, 1000 + S2I[it["sid"]])
+        return _out(_pre(hold(x, it["sid"], rng), rng), rng, 1000 + S2I[it["sid"]])
 class AV(Base):
     """added vowel from cuts. mode muh = same-speaker schwa/short-u; avn = random-speaker schwa/short-u; avc = approved cut-out consonant + lengthened vowel tail, PHONE_NEG of all through the phone chain."""
     def __init__(self, cons, vows, mode, phone=0.0):
@@ -114,9 +120,10 @@ class LN(Base):
 class PHP(Base):
     def __init__(self, iso, pl):
         self.items = [dict(r, plain=True) for r in iso] + [dict(r, plain=False) for r in pl]; w = _sqrtw(self.items, "sid") * np.array([1.0 if i["sid"] in CONSONANT else 0.5 for i in self.items]); isr = np.array([1.0 if i["plain"] else 0.0 for i in self.items])
-        w = 0.5 * isr * w / (isr * w).sum() + 0.5 * (1 - isr) * w / ((1 - isr) * w).sum(); self.weights = w / w.sum()
+        if isr.all() or not isr.any(): self.weights = w / w.sum()   # only one kind given (verifier rows: approved cut-outs only)
+        else: w = 0.5 * isr * w / (isr * w).sum() + 0.5 * (1 - isr) * w / ((1 - isr) * w).sum(); self.weights = w / w.sum()
     def __getitem__(self, k):
-        it = self.items[k]; rng = _rng(k); x = _pre(it["wave"] if "wave" in it else load16(it["path"]), rng); x = phonise(x, rng, fixed=True, pad_to=2.0) if rng.random() < 0.3 else phonise(x, rng)
+        it = self.items[k]; rng = _rng(k); x = _pre(hold(it["wave"] if "wave" in it else load16(it["path"]), it["sid"], rng), rng); x = phonise(x, rng, fixed=True, pad_to=2.0) if rng.random() < 0.3 else phonise(x, rng)
         return _out(x, rng, S2I[it["sid"]] + (0 if it["plain"] else 1000))
 def build(data="", mix_s="", log=print, extra_packs=(), lst="clean", newmix=0.15):
     """signature of ds9.build / ds11.build. data, extra_packs, newmix are IGNORED on purpose: a clean build has one fixed, allow-listed source list (a caller cannot add an arm or a pack)."""
@@ -130,5 +137,5 @@ def build(data="", mix_s="", log=print, extra_packs=(), lst="clean", newmix=0.15
     mix = [float(m) for m in (os.environ.get("CLEANMIX") or MIX_DEFAULT).split(",")]; assert len(mix) == len(parts)
     counts = collections.Counter(AL.check(r) for r in everything); counts.update(collections.Counter(pk[i[0]].clean_source for i in parts[2].items))
     spk = {AL.vspk(r["spk"]) for r in everything}; assert not (spk & AL.DEV), "dev speaker in training"
-    log("CLEAN mixture", dict(zip(NAMES, mix)), "| rows by source", dict(counts), "| VCTK train speakers", len(spk), "| sizes", {n: len(p) for n, p in zip(NAMES, parts)}, "| allow-list", AL.A["version"], AL.ALLOW_MD5)
-    keep = [i for i, m in enumerate(mix) if m > 0]; mx = Mixed([parts[i] for i in keep], [mix[i] for i in keep]); mx.clean_counts = dict(counts); mx.clean_mix = dict(zip(NAMES, mix)); mx.clean_speakers = len(spk); return mx
+    log("CLEAN mixture", dict(zip(NAMES, mix)), "HOLD", HOLD, "| rows by source", dict(counts), "| VCTK train speakers", len(spk), "| sizes", {n: len(p) for n, p in zip(NAMES, parts)}, "| allow-list", AL.A["version"], AL.ALLOW_MD5)
+    keep = [i for i, m in enumerate(mix) if m > 0]; mx = Mixed([parts[i] for i in keep], [mix[i] for i in keep]); mx.clean_counts = dict(counts); mx.clean_mix = dict(zip(NAMES, mix), HOLD=HOLD); mx.clean_speakers = len(spk); return mx
