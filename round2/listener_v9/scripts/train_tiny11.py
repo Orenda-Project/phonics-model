@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--teacher", required=True); ap.add_argument("--enc", default="xlsr"); ap.add_argument("--verifier", default=""); ap.add_argument("--name", default="t6"); ap.add_argument("--data", default="hil")
 ap.add_argument("--steps", type=int, default=8000); ap.add_argument("--bs", type=int, default=96); ap.add_argument("--lr", type=float, default=2e-3); ap.add_argument("--workers", type=int, default=10)
 ap.add_argument("--mix", default=""); ap.add_argument("--T", type=float, default=2.0); ap.add_argument("--sizes", default="1mb,3mb,5mb"); ap.add_argument("--no-eval", action="store_true"); ap.add_argument("--packs", default=""); ap.add_argument("--init", default=""); ap.add_argument("--start", type=int, default=0); ap.add_argument("--ckpt-every", type=int, default=500); ap.add_argument("--degrade", type=float, default=0.6); ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--poswt", type=float, default=1.0); ap.add_argument("--hardneg", action="store_true"); ap.add_argument("--list", default="all"); ap.add_argument("--newmix", type=float, default=0.15)
+ap.add_argument("--poswt", type=float, default=1.0); ap.add_argument("--hardneg", action="store_true"); ap.add_argument("--list", default="clean"); ap.add_argument("--newmix", type=float, default=0.15)
 ap.add_argument("--narrow", type=float, default=0.0)   # v8: prob. of an extra strong low-pass (1-3 kHz) on the STUDENT input only (teacher sees the clean clip)
 a = ap.parse_args()
 OUT = os.path.join(V9R, "runs", a.name); os.makedirs(OUT, exist_ok=True); log = open(os.path.join(OUT, "train.log"), "a")
@@ -93,9 +93,12 @@ warm = 200; scheds = {n: torch.optim.lr_scheduler.LambdaLR(o, lambda s: min(1, (
 ds = ds6.build(a.data, a.mix, P_, [p for p in a.packs.split(",") if p], a.list, a.newmix)
 if a.list == "clean":   # 12-21: teacher (and init, if any) must be clean runs; manifest = proof for the package builder
     import allowlist as AL
-    par = [os.path.dirname(os.path.abspath(a.teacher))] + ([os.path.join(V9R, "runs", a.init)] if a.init else [])
+    par = [os.path.dirname(os.path.abspath(a.teacher))] + ([os.path.join(V9R, "runs", a.init)] if a.init and a.init != a.name else [])   # init == name is a resume of the same clean run
     if a.verifier and os.path.dirname(os.path.abspath(a.verifier)) != par[0]: par.append(os.path.dirname(os.path.abspath(a.verifier)))
     for p_ in par: AL.require_clean_run(p_)
+    if a.init and a.init == a.name:   # resume: the run being continued must already be a clean run with the same parents (critic objection 2: no dirty weights behind a fresh manifest)
+        m0 = AL.require_clean_run(OUT)
+        if m0.get("kind") != "student" or m0.get("parents") != par: raise AL.CleanViolation(f"resume of {a.name}: existing manifest does not match (kind / parents)")
     AL.write_manifest(OUT, ds.clean_counts, {"kind": "student", "mix": ds.clean_mix, "parents": par, "args": vars(a)})
 ld = torch.utils.data.DataLoader(ds, batch_size=a.bs, sampler=ds.sampler((a.steps - a.start) * a.bs, 5 + a.start), num_workers=a.workers, collate_fn=collate, prefetch_factor=4, worker_init_fn=lambda i: torch.set_num_threads(1), drop_last=True)
 rng = np.random.default_rng(0); t0 = time.time(); run = {n: [] for n in stus}
@@ -149,4 +152,5 @@ for s, (x, lo, hi, y) in enumerate(ld):
         for n, st in stus.items(): torch.save(st.state_dict(), os.path.join(OUT, f"{n}.pt"))
         open(os.path.join(OUT, "step.txt"), "w").write(str(s + 1 + a.start))
 for n, st in stus.items(): torch.save(st.state_dict(), os.path.join(OUT, f"{n}.pt"))
+if a.list == "clean": AL.seal(OUT, [f"{n}.pt" for n in stus])
 P_("training done")

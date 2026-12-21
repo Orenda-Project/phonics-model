@@ -55,6 +55,16 @@ assert pk[0].excluded.get("train", 0) > 20000, "Common Phone teens were not excl
 tr = DC.approved("train") + DC.cuts("train"); dv = DC.approved("dev") + DC.cuts("dev")
 assert len(tr) > 20000 and len(dv) > 500
 assert all(AL.check(r) == "vctk" for r in tr + dv) and not ({AL.vspk(r["spk"]) for r in tr} & AL.DEV) and {AL.vspk(r["spk"]) for r in dv} <= AL.DEV
+# 4b. no cut-out chosen by the old v6 teacher is an approved positive (train or dev); they are ordinary pseudo-label candidates
+gated = DC.model_gated(); assert 200 < len(gated) < 2000, len(gated)
+assert not ({os.path.basename(r["path"]) for r in DC.approved("train") + DC.approved("dev")} & gated)
+# 4c. fail-closed defaults: the trainers default to --list clean; a manifest is tied to its weights
+for f in ("train_teacher11.py", "train_tiny11.py"): assert 'add_argument("--list", default="clean")' in open(os.path.join(HERE, f)).read(), f
+import tempfile, shutil
+d = tempfile.mkdtemp(); open(d + "/w.pt", "wb").write(b"abc"); AL.write_manifest(d, {"vctk": 1}, {"kind": "x", "parents": []}); AL.seal(d, ["w.pt"]); AL.require_clean_run(d, sealed=True); open(d + "/w.pt", "wb").write(b"abd"); n += 1
+try: AL.require_clean_run(d); raise AssertionError("swapped weights passed")
+except AL.CleanViolation: pass
+shutil.rmtree(d)
 # 5. poisoning: a child / ReadingCraft row slipped into a clean list must raise in the guard the builders call
 for bad in (dict(tr[0], grp="child"), dict(tr[0], src="readingcraft"), dict(tr[0], spk="vctk_p241"), dict(tr[0], path="/tmp/chaski_001.wav")):
     n += 1

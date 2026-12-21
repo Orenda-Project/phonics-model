@@ -13,6 +13,7 @@ assert set(MD["src"]) == {"vctk_dev"} and not (set(MD["spk"]) & set(M2["spk"])),
 TY2, ST2, ASK2, SP2 = M2["type"], M2["stratum"], M2["ask"].astype(int), M2["spk"]; N2 = len(TY2)
 G = np.array([""] * N2, dtype=object)
 for l in open(T + "/natural_av_set.tsv"): p = l.rstrip("\n").split("\t"); G[int(p[0])] = p[6]
+NOVC = ST2 != "chk_vc"   # critic objection 3 (12-21): T2's chk_vc stratum (42 positives, 294 rows) is Chaski clips voice-converted INTO VCTK voices, six of them clean TRAIN speakers: not speaker-disjoint for the clean model. Reported apart.
 MUH = (G == "NAT_VOWEL"); NATC = np.isin(G, ["NAT_CLEAN", "NAT_CLEAN_strict"]); POS = TY2 == "pos"; POS897 = POS & ~MUH; assert MUH.sum() == 140 and POS.sum() == 1037
 def wthr(sc, w, x):
     o = np.argsort(-sc); s = sc[o]; cw = np.cumsum(w[o]) / w.sum(); k = np.searchsorted(cw, x, side="right"); return float(s[k]) if k < len(s) else float(s.min()) - 1e-6
@@ -86,10 +87,12 @@ for arg in sys.argv[1:]:
         res["dev"] = {"nominal_x": sh["x"]["0.1"]["nominal_x"], "cv_wa_acc_at_nominal": sh["cv"]["0.1"][str(sh["x"]["0.1"]["nominal_x"])], "detector_acc": dev.det_acc}
     for tg in ("0.1", "0.05"):
         ok = apply(sh, sc, tg); m = metrics(ok); m["acc_all_ci"] = boot(ok, POS); m["acc_897_ci"] = boot(ok, POS897); m["real_muh_accept"] = float(ok[MUH].mean()); m["real_muh_ci"] = boot(ok, MUH); m["natural_clean_accept"] = float(ok[NATC].mean())
+        m["acc_855_noVC"] = float(ok[POS897 & NOVC].mean()); m["acc_855_noVC_ci"] = boot(ok, POS897 & NOVC); m["wa_noVC"] = metrics(ok, NOVC)["wa"]; m["acc_t1c_real_isolated"] = float(ok[POS & (ST2 == "t1c")].mean()); m["wa_t1c"] = metrics(ok, ST2 == "t1c")["wa"]
         m["consonant_pos_897"] = float(ok[POS897 & np.array([SIDS[a].startswith(("stop", "cons", "digraph", "extra")) for a in ASK2])].mean()); m["subsets"] = {k: metrics(ok, v) for k, v in SUB.items()}; res["x" + tg] = m
     res["oracle_acc_all_at_T2_wa10"] = oracle(sc, POS); res["oracle_acc_897_at_T2_wa10"] = oracle(sc, POS897); OUT[name + ("|ship" if mode == "ship" else "|cdev")] = res
     m = res["x0.1"]; print(f"\n== {tag}" + (f" | dev nominal x {res['dev']['nominal_x']} (dev CV wrong-accept, accept: {res['dev']['cv_wa_acc_at_nominal']}), detector {res['dev']['detector_acc']:.2f}" if "dev" in res else ""))
     print(f"  T2 accept all 1037: {f(m['acc_all'])} [{f(m['acc_all_ci'][0])}-{f(m['acc_all_ci'][1])}] | on 897 (no real-muh): {f(m['acc_897'])} [{f(m['acc_897_ci'][0])}-{f(m['acc_897_ci'][1])}] | consonants (897 part) {f(m['consonant_pos_897'])}")
+    print(f"  without the voice-converted chk_vc stratum: accept on 855: {f(m['acc_855_noVC'])} [{f(m['acc_855_noVC_ci'][0])}-{f(m['acc_855_noVC_ci'][1])}] wrong accept {f(m['wa_noVC'])} | T1c real isolated clips (2 speakers, n=152): accept {f(m['acc_t1c_real_isolated'])} wrong accept {f(m['wa_t1c'])}")
     print(f"  wrong accept macro {f(m['wa'])} | " + " ".join(f"{t}:{f(v)}" for t, v in m["wa_by_type"].items()))
     print(f"  real-muh accept (140 Chaski clips, lower is better): {f(m['real_muh_accept'])} [{f(m['real_muh_ci'][0])}-{f(m['real_muh_ci'][1])}] | natural clean accept (n=30): {f(m['natural_clean_accept'])}")
     print(f"  ORACLE (threshold picked on T2, upper bound): all {f(res['oracle_acc_all_at_T2_wa10'])} | 897: {f(res['oracle_acc_897_at_T2_wa10'])}")

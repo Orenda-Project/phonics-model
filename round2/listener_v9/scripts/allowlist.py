@@ -76,10 +76,22 @@ def write_manifest(run_dir, counts, extra=None):
     """CLEAN_MANIFEST.json = proof that a run was built by the clean loaders: allow-list version + md5, per-source row counts, parents (teacher / init) that must be clean too."""
     m = {"clean": True, "allowlist_version": A["version"], "allowlist_md5": ALLOW_MD5, "sources": counts, "release_licence": A["release_licence"]}; m.update(extra or {})
     json.dump(m, open(os.path.join(run_dir, "CLEAN_MANIFEST.json"), "w"), indent=1); return m
-def require_clean_run(run_dir):
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+def seal(run_dir, files):
+    """after training: write the sha256 of the weight files into the manifest, so a manifest cannot be carried over to other weights (critic objection 2)."""
+    p = os.path.join(run_dir, "CLEAN_MANIFEST.json"); m = json.load(open(p)); m["weights_sha256"] = {f: sha256(os.path.join(run_dir, f)) for f in files if os.path.exists(os.path.join(run_dir, f))}; json.dump(m, open(p, "w"), indent=1); return m
+def require_clean_run(run_dir, sealed=False):
     p = os.path.join(run_dir, "CLEAN_MANIFEST.json")
     if not os.path.exists(p): raise CleanViolation(f"{run_dir} has no CLEAN_MANIFEST.json: it was not trained by the clean loaders")
     m = json.load(open(p))
     if not m.get("clean"): raise CleanViolation(f"{run_dir}: manifest not clean")
-    for par in m.get("parents", []): require_clean_run(par)
+    for f, h in m.get("weights_sha256", {}).items():
+        if sha256(os.path.join(run_dir, f)) != h: raise CleanViolation(f"{run_dir}/{f}: weights do not match the hash in the clean manifest")
+    if sealed and not m.get("weights_sha256"): raise CleanViolation(f"{run_dir}: manifest is not sealed with weight hashes")
+    if m.get("mix", {}).get("v6_gated_cutouts_used") and sealed: raise CleanViolation(f"{run_dir}: trained with cut-outs selected by the old v6 teacher (rounds 1-2); not releasable")
+    for par in m.get("parents", []): require_clean_run(par, sealed)
     return m

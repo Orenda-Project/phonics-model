@@ -14,7 +14,7 @@ from model import Listener
 import ds11
 ap = argparse.ArgumentParser()
 ap.add_argument("--name", required=True); ap.add_argument("--init", default="c5_chk"); ap.add_argument("--steps", type=int, default=1500); ap.add_argument("--bs", type=int, default=32); ap.add_argument("--lr-enc", type=float, default=1.5e-5); ap.add_argument("--lr-head", type=float, default=1e-4)
-ap.add_argument("--workers", type=int, default=6); ap.add_argument("--data", default="hil,r2,r3,chk,pcoll,ln7"); ap.add_argument("--packs", default="work/nnces,work/l2arctic,work/elit"); ap.add_argument("--list", default="all"); ap.add_argument("--newmix", type=float, default=0.15)
+ap.add_argument("--workers", type=int, default=6); ap.add_argument("--data", default="hil,r2,r3,chk,pcoll,ln7"); ap.add_argument("--packs", default="work/nnces,work/l2arctic,work/elit"); ap.add_argument("--list", default="clean"); ap.add_argument("--newmix", type=float, default=0.15)
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--kl", type=float, default=0.5); ap.add_argument("--negw", type=float, default=1.5); ap.add_argument("--smooth", type=float, default=0.1); ap.add_argument("--ckpt-every", type=int, default=250)
 ap.add_argument("--verify-data", default="hil,r2,r3,chk"); ap.add_argument("--verify-args", default=""); ap.add_argument("--start", type=int, default=0); ap.add_argument("--sizes", default=""); ap.add_argument("--lr", default=""); ap.add_argument("--teacher", default=""); ap.add_argument("--verifier", default="")   # the last 5 are accepted and ignored (queue10 passes its common flags)
 ap.add_argument("--poswt", default=""); ap.add_argument("--bsq", default=""); ap.add_argument("--narrow", default=""); ap.add_argument("--ckpt_every", default="")
@@ -59,6 +59,9 @@ if not done_train:
         if (s + 1 + start) % a.ckpt_every == 0 and s + 1 + start < a.steps: torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "step": s + 1 + start}, ck + ".tmp"); os.replace(ck + ".tmp", ck)
     torch.save(model.state_dict(), os.path.join(OUT, "final.pt")); open(os.path.join(OUT, "trained.flag"), "w").write("1"); P_("teacher trained"); del model, ref, opt, ld, ds; torch.cuda.empty_cache()
     if os.path.exists(os.path.join(OUT, "ckpt.pt")): os.remove(os.path.join(OUT, "ckpt.pt"))
+if os.environ.get("SKIP_VERIFY") == "1" and a.list == "clean":
+    import allowlist as AL
+    AL.seal(OUT, ["final.pt"])
 if os.environ.get("SKIP_VERIFY") == "1": open(os.path.join(OUT, "step.txt"), "w").write(str(a.steps)); P_("training done (SKIP_VERIFY: intermediate stage, no verifier / package)"); sys.exit(0)   # 12-21 clean chain: c5clean is only an init
 # ---- verifier on the NEW teacher + scorer package
 env = dict(os.environ, HF_HUB_OFFLINE="1"); py = sys.executable
@@ -72,4 +75,7 @@ if not os.path.exists(os.path.join(OUT, f"teacher_{a.name}.pt")):
     cfg = AutoConfig.from_pretrained(snapshot("xlsr")).to_dict(); sd = torch.load(os.path.join(OUT, "final.pt"), map_location="cpu"); vk = torch.load(os.path.join(OUT, "verifier.pt"), map_location="cpu")
     pk = {"enc": "xlsr", "hf_config": cfg, "state": {k: v.half() for k, v in sd.items()}, "sids": SIDS, "t_honest": {}, "t_verifier": {}, "verifier": {"states": vk["states"], "mu": vk["mu"], "sd": vk["sd"]}, "version": "v11", "run": a.name}
     torch.save(pk, os.path.join(OUT, f"teacher_{a.name}.pt")); P_("package", f"teacher_{a.name}.pt")
+if a.list == "clean":
+    import allowlist as AL
+    AL.seal(OUT, ["final.pt", "verifier.pt", f"teacher_{a.name}.pt"])
 open(os.path.join(OUT, "step.txt"), "w").write(str(a.steps)); P_("training done (teacher + verifier + package)")

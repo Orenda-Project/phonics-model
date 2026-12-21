@@ -7,14 +7,14 @@ import allowlist as AL
 name = sys.argv[1]; V9 = os.path.dirname(HERE); V7 = os.path.join(os.path.dirname(V9), "listener_v7"); run = os.path.join(V9, "runs", name); out = os.path.join(V9, "pkg_clean_" + name); os.makedirs(out, exist_ok=True)
 chain = []
 def walk(d):
-    m = AL.require_clean_run(d)
+    m = AL.require_clean_run(d, sealed=True)
     if m["allowlist_md5"] != AL.ALLOW_MD5: raise AL.CleanViolation(f"{d}: trained under another allow-list ({m['allowlist_md5']} != {AL.ALLOW_MD5})")
-    chain.append({"run": os.path.basename(d), "kind": m.get("kind"), "sources": m["sources"], "mix": m.get("mix"), "pretrained": m.get("pretrained")})
+    chain.append({"run": os.path.basename(d), "kind": m.get("kind"), "sources": m["sources"], "mix": m.get("mix"), "pretrained": m.get("pretrained"), "weights_sha256": m["weights_sha256"]})
     for p in m.get("parents", []): walk(p)
 walk(run); assert {c["kind"] for c in chain} >= {"student", "teacher", "stage1"}, chain
 for c in chain: assert set(c["sources"]) <= set(AL.SRC), c
 cal = json.load(open(os.path.join(V7, "preds", f"calib_{name}_cd_3mb.json")))["shipped_thresholds"]; assert "clean dev pool" in cal["fitted_on"]
-onnx = os.path.join(V9, "export", name, "listener_v7_tiny_3mb.onnx"); shutil.copy(onnx, out); info = json.load(open(os.path.join(V9, "export", name, "tiny_info.json"))); json.dump({"3mb": info["3mb"]}, open(os.path.join(out, "tiny_info.json"), "w"), indent=1)
+onnx = os.path.join(V9, "export", name, "listener_v7_tiny_3mb.onnx"); assert os.path.getmtime(onnx) >= os.path.getmtime(os.path.join(run, "3mb.pt")), "export is older than the sealed student weights: re-run cand_clean.sh"; shutil.copy(onnx, out); info = json.load(open(os.path.join(V9, "export", name, "tiny_info.json"))); json.dump({"3mb": info["3mb"]}, open(os.path.join(out, "tiny_info.json"), "w"), indent=1)
 cal["source_scores"] = f"t2/preds/{name}__cdev.npz"; json.dump({"tiny_3mb": cal}, open(os.path.join(out, "thresholds.json"), "w"), indent=1)
 for f in ("sids.json", "listener_v4_features.py", "scorer.py", "example.py"): shutil.copy(os.path.join(V9, "pkg_td5b", f), out)
 md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()

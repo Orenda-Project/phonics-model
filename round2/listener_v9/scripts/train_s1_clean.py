@@ -33,4 +33,4 @@ for s, (x, lo, hi, y) in enumerate(ld):
     if (s + 1 + start) % a.ckpt_every == 0 and s + 1 + start < a.steps: torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "step": s + 1 + start}, ck + ".tmp"); os.replace(ck + ".tmp", ck)
 torch.save(model.state_dict(), os.path.join(OUT, "final.pt"))
 if os.path.exists(ck): os.remove(ck)
-open(os.path.join(OUT, "step.txt"), "w").write(str(a.steps)); P_("stage 1 done")
+AL.seal(OUT, ["final.pt"]); open(os.path.join(OUT, "step.txt"), "w").write(str(a.steps)); P_("stage 1 done")
