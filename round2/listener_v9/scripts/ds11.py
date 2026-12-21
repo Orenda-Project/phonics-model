@@ -72,7 +72,8 @@ class AVc(PL):
     while the VCTK splices of Muh/AVn were already rejected 95% by v6 (tf1 hit 100% on them and nothing transferred to chk).
     consonant = a REAL TRAIN clip (registry arm chk weighted x4, plus the other non-hillenbrand train consonant clips), tail = a Hillenbrand TRAIN vowel tail, recipe of build_t2 / build_pairs7 (prep, added_vowel, no extra degrade),
     asked as the consonant -> NEG (y = 2000 + consonant). The same clip is a positive in the base mixture (arm chk), so the net must find the tail, not the clip."""
-    def __init__(self, log=print):
+    def __init__(self, log=print, lst="all"):
+        if lst != "all": raise ValueError("ds11.AVc reads Chaski / web / Hillenbrand clips: INTERNAL only. A clean build uses ds_clean.AV(mode='avc').")   # 12-21
         reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]
         cons = [r for r in reg if r["split"] == "train" and r["src"] != "hillenbrand" and r["arm"] in ("chk", "base", "r2", "r3") and r["sid"] in CONSONANT and r["sid"] in S2I]
         self.tails = [r["path"] for r in reg if r["src"] == "hillenbrand" and r["split"] == "train" and r["id"].endswith(tuple(VOWEL_TAIL_KEYS))]
@@ -84,6 +85,8 @@ class AVc(PL):
         x = added_vowel(c, w, rng); x = x / (np.abs(x).max() + 1e-9) * 0.9; ww, lo, hi = finish(x, rng, True, 1.0); return torch.from_numpy(ww), lo, hi, 2000 + S2I[it["sid"]]
 
 def build(data, mix_s="", log=print, extra_packs=(), lst="all", newmix=0.15):
+    if lst == "clean":   # 12-21: clean builds never touch the v11 parts below (AVc = Chaski + Hillenbrand, cuts of all 60 speakers incl. the dev speakers)
+        import ds_clean; return ds_clean.build(data, mix_s, log, extra_packs, lst, newmix)
     mx = ds9.build(data, mix_s, log, extra_packs, lst, newmix); it = unused_cuts(log)
     pl, ch, mu = PL(it, "pl"), PL(it, "child"), Muh(it); parts, shares = [pl, ch, mu], [PLMIX, CHILDMIX, MUHMIX]
     if AVMIX > 0: parts.append(AVn(it)); shares.append(AVMIX)

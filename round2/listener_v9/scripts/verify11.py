@@ -14,7 +14,9 @@ from model import Listener
 import pickle
 from evalsets import NEAR_KEYS
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--data", default="hil"); ap.add_argument("--epochs", type=int, default=12); ap.add_argument("--reps", type=int, default=40); ap.add_argument("--seeds", type=int, default=3); ap.add_argument("--avc", type=int, default=int(os.environ.get("VERIFY_AVC", "0")), help="in-domain (chk-train phone clip + hillenbrand tail) added-vowel BAD rows (ds11.AVc)"); ap.add_argument("--muh", type=int, default=12000, help="same-voice muh + cross-voice added-vowel clips (ds11) used as extra BAD rows, asked as their consonant")
+ap.add_argument("--list", default="all")
 a = ap.parse_args(); dev = "cuda"; D = set(a.data.split(","))
+if a.list != "all": raise SystemExit("verify11.py reads Chaski / web / Hillenbrand / speechocean762 rows: INTERNAL only (--list all). A clean build runs verify_clean.py (train_teacher11 --list clean does that).")   # 12-21
 reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]; neg = [json.loads(l) for l in open(os.path.join(V6, "neg6.jsonl"))]
 tr = [r for r in reg if r["split"] == "train" and ((r["arm"] == "base" and (r["src"] != "hillenbrand" or "hil" in D)) or r["arm"] in D)]
 for r in tr: r["wave"] = load16(r["path"])

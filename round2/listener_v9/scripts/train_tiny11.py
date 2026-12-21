@@ -91,6 +91,12 @@ if a.init:
 opts = {n: torch.optim.AdamW(s.parameters(), lr=a.lr, weight_decay=0.02) for n, s in stus.items()}
 warm = 200; scheds = {n: torch.optim.lr_scheduler.LambdaLR(o, lambda s: min(1, (s + 1) / warm) * (0.02 + 0.98 * 0.5 * (1 + np.cos(np.pi * min(1, (s + a.start) / a.steps))))) for n, o in opts.items()}
 ds = ds6.build(a.data, a.mix, P_, [p for p in a.packs.split(",") if p], a.list, a.newmix)
+if a.list == "clean":   # 12-21: teacher (and init, if any) must be clean runs; manifest = proof for the package builder
+    import allowlist as AL
+    par = [os.path.dirname(os.path.abspath(a.teacher))] + ([os.path.join(V9R, "runs", a.init)] if a.init else [])
+    if a.verifier and os.path.dirname(os.path.abspath(a.verifier)) != par[0]: par.append(os.path.dirname(os.path.abspath(a.verifier)))
+    for p_ in par: AL.require_clean_run(p_)
+    AL.write_manifest(OUT, ds.clean_counts, {"kind": "student", "mix": ds.clean_mix, "parents": par, "args": vars(a)})
 ld = torch.utils.data.DataLoader(ds, batch_size=a.bs, sampler=ds.sampler((a.steps - a.start) * a.bs, 5 + a.start), num_workers=a.workers, collate_fn=collate, prefetch_factor=4, worker_init_fn=lambda i: torch.set_num_threads(1), drop_last=True)
 rng = np.random.default_rng(0); t0 = time.time(); run = {n: [] for n in stus}
 TT = collections.defaultdict(float) if os.environ.get("PROFILE") else None; _t = time.time()

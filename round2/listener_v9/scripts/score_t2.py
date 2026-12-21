@@ -11,6 +11,7 @@ name, kind, path = sys.argv[1:4]; sets = sys.argv[4:]; os.makedirs(V9 + "/t2/pre
 def load(sname):
     if sname == "t2": return pickle.load(open(V9 + "/t2/t2_rows.pkl", "rb"))
     if sname == "cal": return pickle.load(open(V9 + "/t2/cal_rows.pkl", "rb"))
+    if sname == "cdev": return pickle.load(open(V9 + "/clean/cdev_rows.pkl", "rb"))   # 12-21 clean dev pool (allow-listed VCTK dev speakers only; build_cdev.py)
     if sname == "p7": return [r for r in pickle.load(open(V7 + "/work/pairs7.pkl", "rb")) if r["set"] in ("val", "nnval")]
 if kind == "onnx":
     import onnxruntime as ort

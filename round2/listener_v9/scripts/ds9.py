@@ -8,8 +8,12 @@ from data import SegData, Pack, finish, collate, Mixed, fit_window
 LONGP = float(os.environ.get("LONGP", "0"))
 V9 = os.path.join(os.path.dirname(V6), "listener_v9"); RESTRICTED_SRC = {"readingcraft", "human_teacher"}
 def build(data, mix_s="", log=print, extra_packs=(), lst="all", newmix=0.15):
+    if lst == "clean":   # 12-21 CLEAN RETRAIN: the old 'clean' filter left ln7 negatives, pcoll, Hillenbrand, Chaski, speechocean762 children and NNCES in. A clean build now has ONE path: ds_clean (allow-list enforced, raises on anything else)
+        import ds_clean; return ds_clean.build(data, mix_s, log, extra_packs, lst, newmix)
+    if lst != "all": raise ValueError("--list must be 'all' (INTERNAL research only, never release) or 'clean'")
+    log("WARNING: --list all = INTERNAL ONLY mixture (child speech, unclear-licence and rights-reserved clips). Never publish a model trained from it.")
     D = set(data.split(","))
-    clean = (lst == "clean")
+    clean = False
     reg = [json.loads(l) for l in open(os.path.join(V6, "registry6.jsonl"))]; neg = [json.loads(l) for l in open(os.path.join(V6, "neg6.jsonl"))]
     if "pcoll" in D: reg += [json.loads(l) for l in open(os.path.join(V7, "work", "registry7_extra.jsonl"))] * int(os.environ.get("PCREP", "4"))   # owner-approved single-voice positives, repeated x4, augmented in finish()
     if "ln7" in D: neg += [json.loads(l) for l in open(os.path.join(V7, "work", "neg7_extra.jsonl"))]   # Hindi-speaker letter names; train speakers only are used below

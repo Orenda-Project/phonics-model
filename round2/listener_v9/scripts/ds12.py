@@ -49,7 +49,7 @@ class PHN(PL):
 
 def build(data, mix_s="", log=print, extra_packs=(), lst="all", newmix=0.15):
     mx = ds11.build(data, mix_s, log, extra_packs, lst, newmix)
-    if PHPMIX <= 0 and PHNMIX <= 0: return mx
+    if lst == "clean" or (PHPMIX <= 0 and PHNMIX <= 0): return mx   # 12-21: clean mixture already has its own phone-channel parts
     cuts = unused_cuts(log); parts, shares = [], []
     if PHPMIX > 0: parts.append(PHP(cuts, log)); shares.append(PHPMIX)
     if PHNMIX > 0: parts.append(PHN(cuts)); shares.append(PHNMIX)

@@ -38,6 +38,9 @@ if not done_train:
     if os.path.exists(ck): c = torch.load(ck, map_location="cpu", weights_only=False); model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); start = c["step"]; P_("RESUME from step", start)
     warm = max(1, int(.06 * a.steps)); sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / warm) * (0.02 + 0.98 * 0.5 * (1 + np.cos(np.pi * min(1, (s + start) / a.steps)))))
     ds = ds11.build(a.data, "", P_, [p for p in a.packs.split(",") if p], a.list, a.newmix)
+    if a.list == "clean":   # 12-21: the init must be a clean run too; the manifest is the proof the package builder asks for
+        import allowlist as AL
+        AL.require_clean_run(os.path.dirname(init_path(a.init))); AL.write_manifest(OUT, ds.clean_counts, {"kind": "teacher", "mix": ds.clean_mix, "parents": [os.path.dirname(init_path(a.init))], "args": vars(a)})
     ld = torch.utils.data.DataLoader(ds, batch_size=a.bs, sampler=ds.sampler((a.steps - start) * a.bs, 7 + start + a.seed), num_workers=a.workers, collate_fn=collate, prefetch_factor=4, worker_init_fn=lambda i: torch.set_num_threads(1), drop_last=True)
     model.train(); t0 = time.time(); run = []; acc = []; negacc = []
     for s, (x, lo, hi, y) in enumerate(ld):
@@ -56,10 +59,12 @@ if not done_train:
         if (s + 1 + start) % a.ckpt_every == 0 and s + 1 + start < a.steps: torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "step": s + 1 + start}, ck + ".tmp"); os.replace(ck + ".tmp", ck)
     torch.save(model.state_dict(), os.path.join(OUT, "final.pt")); open(os.path.join(OUT, "trained.flag"), "w").write("1"); P_("teacher trained"); del model, ref, opt, ld, ds; torch.cuda.empty_cache()
     if os.path.exists(os.path.join(OUT, "ckpt.pt")): os.remove(os.path.join(OUT, "ckpt.pt"))
+if os.environ.get("SKIP_VERIFY") == "1": open(os.path.join(OUT, "step.txt"), "w").write(str(a.steps)); P_("training done (SKIP_VERIFY: intermediate stage, no verifier / package)"); sys.exit(0)   # 12-21 clean chain: c5clean is only an init
 # ---- verifier on the NEW teacher + scorer package
 env = dict(os.environ, HF_HUB_OFFLINE="1"); py = sys.executable
 if not os.path.exists(os.path.join(OUT, "verifier.pt")):
-    P_("verify11 ..."); rc = subprocess.call([py, "-I", os.path.join(HERE9, "verify11.py"), a.name, "--data", a.verify_data] + a.verify_args.split(), env=env, stdout=LOG, stderr=subprocess.STDOUT)
+    vs = "verify_clean.py" if a.list == "clean" else "verify11.py"   # 12-21: clean builds use the allow-list verifier rows
+    P_(vs, "..."); rc = subprocess.call([py, "-I", os.path.join(HERE9, vs), a.name, "--data", a.verify_data, "--list", a.list] + a.verify_args.split(), env=env, stdout=LOG, stderr=subprocess.STDOUT)
     if rc != 0 or not os.path.exists(os.path.join(OUT, "verifier.pt")): raise SystemExit("verify11 failed rc=%s" % rc)
 if not os.path.exists(os.path.join(OUT, f"teacher_{a.name}.pt")):
     from model import snapshot
