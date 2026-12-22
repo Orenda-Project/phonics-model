@@ -1,5 +1,6 @@
 % References for the phonics technical report.
-% Entries were written from the papers themselves; please re-check page numbers before submission.
+% Checked on 2026-12-22 against publisher, ISCA archive, arXiv, PMLR, Crossref and ACL Anthology pages.
+% Not confirmed at source: the credit line and year of the Piper software entry (neither repository gives citation guidance).
 
 @article{witt2000gop,
   author  = {Witt, Silke M. and Young, Steve J.},
@@ -23,6 +24,7 @@
   author    = {Conneau, Alexis and Baevski, Alexei and Collobert, Ronan and Mohamed, Abdelrahman and Auli, Michael},
   title     = {Unsupervised cross-lingual representation learning for speech recognition},
   booktitle = {Proc. Interspeech},
+  pages     = {2426--2430},
   year      = {2021}
 }
 
@@ -30,6 +32,7 @@
   author    = {Xu, Qiantong and Baevski, Alexei and Auli, Michael},
   title     = {Simple and effective zero-shot cross-lingual phoneme recognition},
   booktitle = {Proc. Interspeech},
+  pages     = {2113--2117},
   year      = {2022},
   note      = {arXiv:2109.11680}
 }
@@ -38,6 +41,7 @@
   author    = {Xu, Xiaoshuo and Kang, Yueteng and Cao, Songjun and Lin, Binghuai and Ma, Long},
   title     = {Explore wav2vec 2.0 for mispronunciation detection},
   booktitle = {Proc. Interspeech},
+  pages     = {4428--4432},
   year      = {2021}
 }
 
@@ -52,27 +56,24 @@
   author    = {Zhao, Guanlong and Sonsaat, Sinem and Silpachai, Alif and Lucic, Ivana and Chukharev-Hudilainen, Evgeny and Levis, John and Gutierrez-Osuna, Ricardo},
   title     = {{L2-ARCTIC}: A non-native {E}nglish speech corpus},
   booktitle = {Proc. Interspeech},
+  pages     = {2783--2787},
   year      = {2018}
-}
-
-@inproceedings{gong2022gopt,
-  author    = {Gong, Yuan and Chen, Ziyi and Chu, Iek-Heng and Chang, Peng and Glass, James},
-  title     = {Transformer-based multi-aspect multi-granularity non-native {E}nglish speaker pronunciation assessment},
-  booktitle = {Proc. IEEE ICASSP},
-  year      = {2022}
 }
 
 @inproceedings{kim2021vits,
   author    = {Kim, Jaehyeon and Kong, Jungil and Son, Juhee},
   title     = {Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech},
   booktitle = {Proc. International Conference on Machine Learning},
+  series    = {PMLR},
+  volume    = {139},
+  pages     = {5530--5540},
   year      = {2021}
 }
 
 @misc{piper,
-  author       = {Hansen, Michael and {Piper contributors}},
-  title        = {Piper: A fast, local neural text to speech system},
-  howpublished = {Software, \url{https://github.com/OHF-Voice/piper1-gpl}},
+  author       = {{Piper contributors}},
+  title        = {Piper: Fast and local neural text-to-speech engine},
+  howpublished = {Software, \url{https://github.com/OHF-Voice/piper1-gpl} (formerly \url{https://github.com/rhasspy/piper})},
   year         = {2025}
 }
 
@@ -80,6 +81,7 @@
   author    = {Baas, Matthew and van Niekerk, Benjamin and Kamper, Herman},
   title     = {Voice conversion with just nearest neighbors},
   booktitle = {Proc. Interspeech},
+  pages     = {2053--2057},
   year      = {2023}
 }
 
@@ -97,6 +99,8 @@
   author    = {Hunt, Andrew J. and Black, Alan W.},
   title     = {Unit selection in a concatenative speech synthesis system using a large speech database},
   booktitle = {Proc. IEEE ICASSP},
+  volume    = {1},
+  pages     = {373--376},
   year      = {1996}
 }
 
@@ -119,6 +123,8 @@
   title     = {Problems of monetary management: The {U.K.} experience},
   booktitle = {Monetary Theory and Practice},
   publisher = {Macmillan},
+  address   = {London},
+  pages     = {91--121},
   year      = {1984}
 }
 
@@ -133,6 +139,7 @@
   author    = {Saeki, Takaaki and Xin, Detai and Nakata, Wataru and Koriyama, Tomoki and Takamichi, Shinnosuke and Saruwatari, Hiroshi},
   title     = {{UTMOS}: {UT}okyo-{S}aru{L}ab system for {V}oice{MOS} {C}hallenge 2022},
   booktitle = {Proc. Interspeech},
+  pages     = {4521--4525},
   year      = {2022}
 }
 
@@ -168,6 +175,14 @@
 @misc{lettersandsounds2007,
   author       = {{Department for Education and Skills}},
   title        = {Letters and Sounds: Principles and Practice of High Quality Phonics},
-  howpublished = {DfES Publications, United Kingdom},
+  howpublished = {Ref. DFES-00281-2007, United Kingdom (withdrawn; archived on gov.uk)},
   year         = {2007}
+}
+
+@inproceedings{klumpp2022commonphone,
+  author    = {Klumpp, Philipp and Arias-Vergara, Tom{\'a}s and P{\'e}rez-Toro, Paula Andrea and N{\"o}th, Elmar and Orozco-Arroyave, Juan Rafael},
+  title     = {Common Phone: A multilingual dataset for robust acoustic modelling},
+  booktitle = {Proc. Language Resources and Evaluation Conference (LREC)},
+  pages     = {763--768},
+  year      = {2022}
 }

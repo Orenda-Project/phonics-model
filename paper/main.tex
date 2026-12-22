@@ -8,6 +8,9 @@
 %   R08     = research/08-wav2vec2-phoneme.md
 %   BA      = research/2026-12-21-better-approaches.md (its source number in brackets)
 %   POST13  = public write-up of the 13-model comparison linked from README
+%   LIN     = research/2026-12-21-td5b-data-lineage.md
+%   CARD    = research/clean_listener_card_draft.md
+%   (HF-S / HF-L / HF-M were read on 2026-12-21; those repositories are private since 2026-12-21/22)
 \documentclass[10pt,twocolumn]{article}
 \usepackage[a4paper,hmargin=0.68in,vmargin=0.7in,columnsep=0.26in]{geometry}
 \usepackage[T1]{fontenc}
@@ -35,19 +38,20 @@
 \title{Saying and Judging Isolated Phonics Sounds with Small Models:\\
 A Technical Report with Negative Results}
 \author{Muhammad Kamal \\ Taleemabad, Independent Researcher}
-\date{Draft of 21 December 2026}
+\date{Draft of 22 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Phonics teaches a child the pure sound of a letter (``mmm''), not its name (``em'') and not the sound with an added vowel (``muh'').
-We could not find an open model that says these isolated sounds, or one that judges them.
-We report two small models for 47 English phonics sounds: a speaker (VITS, 77\,MB) and a listener (a 3\,MB convolutional network distilled from a larger teacher).
-After the teacher was retrained with added-vowel negatives built from real phone recordings, its students reached an oracle accept of 78.1\% at 10\% wrong accept (threshold selected on the test set), against 68.0\% before; acceptance of 140 recogniser-selected real added-vowel clips fell from 59\% to 0\%.
-At shipped thresholds the gain is smaller (58.4\% against 53.2\% on a simulated phone-quality set), and the new listener accepts about twice as many near-miss sounds from children.
-The speaker plateaued after 92 training runs and one listener judged it robotic; selecting takes against a machine checker may have made this worse, a possible case of Goodhart's law.
-All scores are machine scores: no phonics teacher approved the sounds and no real phone recordings of children were tested.
+We found no open model that says or judges these sounds.
+We report a speaker (VITS) and a 3\,MB listener, distilled from a teacher, for 47 English phonics sounds.
+After the teacher was retrained with added-vowel negatives built from real phone recordings, its best student reached an oracle accept of 78.1\% at 10\% wrong accept (threshold selected on the test set), against 68.0\%.
+That research listener was trained in part on about 106,000 rows of children's speech and on clips we cannot license, so it is no longer offered.
+A listener retrained only on licence-checked, adult-labelled speech accepts 27.7\% of correct test clips at validation thresholds, against 73.6\% for the research model, and fails on short vowels: much of the accuracy came from data we cannot release.
+The speaker plateaued after 92 training runs and one listener judged it robotic; cut-outs of real speech scored better on an automatic judge for 31 of 47 sounds, on weak evidence.
+All scores are machine scores; no teacher approved the sounds and no child was tested.
 \end{abstract}
 
 \section{Introduction}
@@ -64,42 +68,38 @@ They often said the letter name or added a vowel.
 On the British-accent set, where 11 of the 13 were judged, one listener who could see the model names approved at least one take for 33 of 46 sounds, but only by mixing takes from several systems; the system with the most approved sounds had 19. % src: POST13 "33 of 46"; "Chatterbox 19"; "not blind"; "StyleTTS2 and VibeVoice-Realtime were not judged" (README "Why" gives 34 of 46 for the same review)
 Only the two best machine-ranked takes per system were heard, so these counts do not rank the systems. % src: POST13 "only the 2 best machine-ranked takes per model were in play"
 
-This report describes what we built next, between 11 and 21 December 2026, and what we learned. % src: RUNLOG "Goal" section (2026-12-11) to RUNLOG 2026-12-21 10:40
+This report describes what we built next, between 11 and 22 December 2026, and what we learned. % src: RUNLOG "Goal" section (2026-12-11) to RUNLOG 2026-12-22 10:10
 Our contributions are:
 \begin{itemize}
-\item The task, a 47-sound inventory, and two released research-preview models with a full run log.
+\item The task, a 47-sound inventory, and two research models with a full public run log. The models are no longer offered as a release, although copies remain reachable (Section~\ref{sec:licence}).
 \item A data result for the listener: after the teacher was given negatives that match the real error (an added vowel, on real phone recordings), the held-out oracle score of its students rose by ten points, with a smaller gain at shipped thresholds and a cost on children's near-miss sounds; about thirty later candidates did not beat it on every axis (Section~\ref{sec:listener}).
-\item A set of negative results for isolated-sound synthesis with a sentence-trained TTS model, including the cause of the added vowel in our model: it was in the training clips (Section~\ref{sec:speaker}).
+\item A clean-data retrain of the listener on licence-checked, adult-labelled speech only. It accepts about 46 points fewer correct clips on the main test and 14 to 30 points fewer on the other tests, which suggests that much of the research model's accuracy came from data that cannot be released (Section~\ref{sec:clean}).
+\item A set of negative results for isolated-sound synthesis with a sentence-trained TTS model, including the cause of the added vowel in our model: it was in the training clips. We then chose cut-outs of real speech to replace the synthesised sounds (Section~\ref{sec:speaker}).
 \item Evidence that machine critics for isolated sounds fail in specific ways, including a possible case of Goodhart's law \citep{goodhart1984} in take selection (Section~\ref{sec:goodhart}).
-\item An account of faults in our own test sets and of release rules that we changed during the work (Section~\ref{sec:testfaults}).
+\item An account of faults in our own test sets, including 140 probably mislabelled rows in the main test, and of deployment rules that we changed during the work (Section~\ref{sec:testfaults}).
 \end{itemize}
 
-The limits are large and we state them early.
 Every score in this report is a machine score unless we say ``by ear''.
 ``By ear'' means one adult listener from the project team, who is not a phonics teacher and could see which clip came from which model.
-There is no ear count for the released speaker, so we cannot say whether it beats the 33-of-46 mix above.
-The released listener accepts about twice as many near-miss sounds from children as the model it replaced (15.4\% against 8.3\%). % src: RUNLOG 2026-12-20 10:55
-No child was tested.
-The phone-channel tests are simulated.
-Most comparisons are single training runs without repeated seeds.
+There is no ear count for the final VITS speaker, so we cannot say whether it beats the 33-of-46 mix above.
+The research listener (td5b) was trained partly on children's speech and unlicensed clips (Section~\ref{sec:task}), and at its packaged thresholds it accepts about twice as many near-miss sounds from children as the model it replaced (15.4\% against 8.3\%). % src: RUNLOG 2026-12-20 10:55
+No child was tested, the phone-channel tests are simulated, and most comparisons are single training runs.
 The headline listener numbers are oracle numbers on a test set that was also used to choose among candidates (Section~\ref{sec:limits}).
 
 \section{Related work}
 
 \textbf{Pronunciation scoring.}
 Goodness of Pronunciation (GOP) scores a phone by the posterior of the intended phone under an acoustic model, after forced alignment with the known text \citep{witt2000gop}.
-Current systems fine-tune a self-supervised encoder such as wav2vec~2.0 \citep{baevski2020wav2vec2} or XLSR \citep{conneau2021xlsr} for mispronunciation detection \citep{xu2021explore}, or feed GOP features to a transformer \citep{gong2022gopt}.
+Current systems fine-tune a self-supervised encoder such as wav2vec~2.0 \citep{baevski2020wav2vec2} or XLSR \citep{conneau2021xlsr} for mispronunciation detection \citep{xu2021explore}.
 All of this work scores phones inside words and sentences, on corpora such as L2-ARCTIC \citep{zhao2018l2arctic} and speechocean762 \citep{zhang2021speechocean}.
-Reported results there are moderate: for example a phone-score correlation of 0.612 on speechocean762 \citep{gong2022gopt} and an F1 near 0.61 for detection on L2-ARCTIC \citep{xu2021explore}. % src: BA fix 5 [S26] 0.612; [S28] 0.610
-These are different metrics on sentence data and cannot be compared with our numbers; they show only that the field has no solved recipe to copy.
+Reported results there are moderate, for example an F1 near 0.61 for detection on L2-ARCTIC \citep{xu2021explore}, on metrics that cannot be compared with ours. % src: BA fix 5 [S28] 0.610
 We found no benchmark for judging an isolated phone, where there is no neighbouring context and no alignment to lean on.
 
 \textbf{Speech synthesis.}
 VITS \citep{kim2021vits} is an end-to-end TTS model with a stochastic duration predictor; Piper \citep{piper} packages VITS for small devices and accepts phoneme ids.
 We found no published test of any neural TTS system on single-phoneme input.
-Older methods are relevant because the target is a small fixed set of sounds: unit selection \citep{hunt1996unit} plays stored pieces of real speech, and PSOLA \citep{moulines1990psola} lengthens voiced speech by repeating pitch periods.
-Voice conversion can move a correct human recording into another voice; kNN-VC \citep{baas2023knnvc} does this by replacing each frame with nearest frames from the target speaker.
-We used voice conversion to make training data. Human cut-outs are future work, with a caveat: an early finding of this project was that a phone cut from joined speech is not a teacher's sound. % src: README "Headline findings" item 5
+Older methods are relevant because the target is a small fixed set of sounds: unit selection \citep{hunt1996unit} plays stored pieces of real speech (our cut-outs are its simplest form), and PSOLA \citep{moulines1990psola} lengthens voiced speech by repeating pitch periods.
+Voice conversion, for example kNN-VC \citep{baas2023knnvc}, can move a correct human recording into another voice; we used it to make training data. We ended by replacing synthesis with human cut-outs (Section~\ref{sec:cutouts}), although an early finding of this project was that a phone cut from joined speech is not a teacher's sound. % src: README "Headline findings" item 5
 
 \textbf{Small models and metrics.}
 Our listener is trained by knowledge distillation \citep{hinton2015distilling}, and we tried weight averaging (``model soups'') \citep{wortsman2022soups}.
@@ -118,16 +118,25 @@ This definition comes from a phonics teacher's earlier rulings on other clips; t
 Table~\ref{tab:data} lists the sources.
 Real recordings of isolated sounds are scarce.
 After two searches we held about 1,040 unique isolated clips (13 minutes, 23 speakers, 46 of the 47 sounds); the rarest sounds had two to five clips. % src: RUNLOG 2026-12-15 15:00 "Data count for speaker r10"
-The largest real set of isolated sounds, a crowd-recorded set we call Chaski, has 840 clips from 54 speakers but covers only 12 consonants, and many of its ``correct'' clips contain an added vowel (Section~\ref{sec:testfaults}). % src: RUNLOG 2026-12-12 midday listener v6: "Chaski = 54 speakers, 840 clips, 12 consonants only"
+The largest real set, a crowd-recorded set we call Chaski, has 840 clips from 54 speakers but only 12 consonants, and many of its ``correct'' clips contain an added vowel (Section~\ref{sec:testfaults}). % src: RUNLOG 2026-12-12 midday listener v6: "Chaski = 54 speakers, 840 clips, 12 consonants only"
 We therefore also used phone segments cut from connected speech by forced alignment (VCTK \citep{vctk}, and a public corpus of children's speech), voice-converted copies of approved clips, and mild augmentation.
-Some sources have non-commercial or unclear licences, so the released weights are research previews (Section~\ref{sec:licence}).
-We recorded no children ourselves. Child speech in the listener's training data comes from two downloaded sets: the CC0 corpus, used as anonymous phone segments, and an early-literacy screening set (children doing blending and repetition tasks) whose licence and consent terms we could not verify. The run log shows about 61,000 cuts from the second set in the training of the run behind the previous release (X1), and the same set in one teacher (v8) that was not used for the release. The log does not establish whether the released student or its teacher saw this set; the model card lists early-literacy data among the teacher's training sets, so we treat the released model as having seen it. % src: RUNLOG 2026-12-14 ("Early literacy screening ... licence doubtful -> internal only"); RUNLOG 2026-12-14 evening ("Run F (+61k early-literacy cuts)"); HF-L "Licence and data"
+
+\textbf{Data lineage of the research listener.}
+After the first draft of this report we traced, from the training logs and data indexes, every source that the listener (called td5b below) and its teacher (tf5) saw. % src: LIN "Method"
+Both were trained with the project's licence filter off. % src: LIN section 1 ("--list all")
+They saw 106,009 rows of children's speech from four downloaded sets: an early-literacy screening set (45,022 phone cuts; a re-upload whose owner and licence we could not establish), NNCES (31,831; CC0), the children in speechocean762 (28,784; its two licence statements disagree) and the children in the Hillenbrand vowel recordings (372). % src: LIN section 2, table "Child speech in td5b's training, counted"
+By the mixing weights this is about 13\% of training draws, which is an estimate and was not measured from a run. % src: LIN section 2 ("about 13% of all draws"); section 5 caveats
+They also saw non-commercial sets (L2-ARCTIC, letter names by Hindi speakers), a GPL set of unknown origin, web-collected phonics clips with unaudited licences, 180 clips harvested from videos under the standard YouTube licence, voice conversions of some of these, and rights-reserved clips from a commercial course (47) and from a teacher (41). % src: LIN section 2 table (ReadingCraft 47, human_teacher 41, harvest_r2:research 180, vc_aug)
+The packaged thresholds were fitted on a pool that includes five NNCES children and 60 Hillenbrand child clips. % src: LIN section 2 ("threshold fit: NNCES val (5 children) and Hillenbrand val (incl. 60 child clips)")
+We recorded no children and hold no audio in our repositories, but the weights derive from this data.
+For that reason the model repositories were made private, and td5b is reported here as a research model; Section~\ref{sec:licence} says where copies remain.
+Licences are from the project's own records and were not re-checked on the dataset pages. % src: LIN section 5
 
 \begin{table*}[t]
 \centering\footnotesize
-\caption{Data sources and licences as recorded in the project README. ``Speaker'' and ``listener'' show which model used the source.}
+\caption{Data sources and licences as recorded in the project README and its lineage note. ``Speaker'' and ``listener'' show which research model used the source. The clean listener of Section~\ref{sec:clean} uses only VCTK, Common Phone and L2-ARCTIC.}
 \label{tab:data}
-% src (whole table): README "Licence of each part"; HF-M "Training data and licences"; Chaski licence RUNLOG 2026-12-12 afternoon (Kaggle); sizes: VCTK RUNLOG 2026-12-15 afternoon r10; NNCES RUNLOG 2026-12-12 15:10
+% src (whole table): LIN section 2 table; README "Licence of each part"; HF-M "Training data and licences"; Chaski licence RUNLOG 2026-12-12 afternoon (Kaggle); sizes: VCTK RUNLOG 2026-12-15 afternoon r10; NNCES RUNLOG 2026-12-12 15:10
 \begin{tabularx}{\linewidth}{@{}Xlll@{}}
 \toprule
 Source & Licence or status & Speaker & Listener \\
@@ -135,44 +144,39 @@ Source & Licence or status & Speaker & Listener \\
 CSTR VCTK 0.92 (109 speakers, 16.1\,h) \citep{vctk} & CC BY 4.0 & yes & yes (cuts) \\
 Piper \texttt{en\_GB} alba base checkpoint \citep{piper} & checkpoint MIT; data CC BY 4.0 & yes & -- \\
 Children's speech corpus (NNCES, from Kaggle; 50 children, 43,512 phone cuts) & CC0 & -- & yes \\
-Common Phone & CC0 & -- & yes \\
-Crowd-recorded isolated consonants (``Chaski'', from Kaggle) & CC BY 4.0 (as listed there) & yes & yes \\
-Vowel recordings \citep{hillenbrand1995}; speechocean762 \citep{zhang2021speechocean} & not listed in the README & -- & yes \\
+Common Phone \citep{klumpp2022commonphone} & CC0 & -- & yes \\
+Crowd-recorded isolated consonants (``Chaski'', from Kaggle) & listed as CC BY 4.0; not verified & yes & yes \\
+Vowel recordings \citep{hillenbrand1995} (adults and children) & not verified & -- & yes \\
+speechocean762 \citep{zhang2021speechocean} (adults and children) & two licence statements disagree & -- & yes \\
 L2-ARCTIC \citep{zhao2018l2arctic} & CC BY-NC & -- & yes \\
 Letter names by Hindi speakers & CC BY-NC-SA & -- & yes \\
 Kaggle phoneme sound collection (43 clips) & GPL-3.0, origin unknown & yes & yes \\
-Early-literacy screening set (children; from Kaggle) & licence doubtful & -- & yes \\
+Early-literacy screening set (children; a Kaggle re-upload) & licence doubtful & -- & yes \\
 Website, video-harvest, reference-course and teacher clips & rights reserved; private research use only & some & some \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \textbf{Test sets.}
-All test sets hold out whole speakers and whole source clips; converted clips copy their source's timing, so a voice-only split leaks. % src: RUNLOG "Rules that must not be broken" 2
+The test sets hold out whole speakers and whole source clips for the research models; converted clips copy their source's timing, so a voice-only split leaks. % src: RUNLOG "Rules that must not be broken" 2
 \begin{itemize}
 \item \textbf{T1c}: 76 correct clean web clips from two held-out speakers, plus wrong clips. It is small: one clip is 1.3 points. % src: RUNLOG 2026-12-12 midday "cleaned test (76 clips, 2 speakers)"; REL section 3 listener 2 "one clip = 1.3 points"
 \item \textbf{T2}: 6,585 rows (1,037 correct, 5,548 wrong) from 51 held-out speakers over all 47 sounds. % src: RUNLOG 2026-12-19 Listener T2
 Wrong rows are of five kinds: a neighbouring sound, a random sound, a clip with an added vowel, a schwa (``muh'') clip, and an artefact clip. The added-vowel rows are built by splicing a vowel tail onto a consonant clip. % src: RUNLOG 2026-12-19 Listener T2 (wrong-accept types); RUNLOG 2026-12-19 17:50 ("same construction recipe as T2's AV clips")
-We report the \emph{oracle accept at 10\% wrong accept (threshold selected on the test set)}: the share of correct clips accepted when the threshold is picked on T2 itself so that 10\% of wrong clips pass. This is optimistic. We call it ``T2 oracle'' below and always mean this. With thresholds fitted on calibration speakers only, the previous release X1 accepts 80.4\% of correct T2 rows and 17.1\% of wrong ones; the log has no such calibrated T2 pair for the released model. % src: RUNLOG 2026-12-19 Listener T2 (X1 80.4 / 17.1)
-\item \textbf{Natural added vowel}: 140 real crowd-recorded consonant clips from 11 speakers in which a phone recogniser hears a vowel after the target. Nothing is spliced, and we expect a good listener to reject them. They are a subset of T2's rows and are labelled ``correct'' there (Section~\ref{sec:testfaults}); the set was chosen by a recogniser, not by ear. % src: RUNLOG 2026-12-19 NATURAL ADDED-VOWEL CHECK
+We report the \emph{oracle accept at 10\% wrong accept (threshold selected on the test set)}: the share of correct clips accepted when the threshold is picked on T2 itself so that 10\% of wrong clips pass. This is optimistic. We call it ``T2 oracle'' below and always mean this. Non-oracle T2 numbers are in Section~\ref{sec:clean}. T2's correct rows are dominated by one corpus: 696 are held vowels from the Hillenbrand recordings, and other speakers of that corpus were in td5b's training data. % src: CARD "How to read these numbers" (696 of the 897)
+\item \textbf{Natural added vowel}: 140 real crowd-recorded consonant clips from 11 speakers in which a phone recogniser hears a vowel after the target. Nothing is spliced; a good listener should reject them. They are a subset of T2's rows and are labelled ``correct'' there (Section~\ref{sec:testfaults}); the set was chosen by a recogniser, not by ear. % src: RUNLOG 2026-12-19 NATURAL ADDED-VOWEL CHECK
 \item \textbf{Clean phone-quality set}: 442 correct clips from 41 held-out speakers (adult vowels and web clips, plus children's phone cuts), each confirmed by a phone recogniser and passed through a simulated phone channel (300--3400\,Hz band-pass, $\mu$-law, 15\,dB noise). % src: REL section 3 item 2c; RUNLOG 2026-12-20 GAUNTLET A
 \end{itemize}
-``Shipped thresholds'' are the per-sound thresholds packaged with a model, fitted on separate calibration speakers. Intervals are 95\% bootstrap intervals over speakers.
+``Packaged thresholds'' are the per-sound thresholds stored with a model, fitted on separate calibration speakers. Intervals are 95\% bootstrap intervals over speakers.
 
 \section{Speaker}
 \label{sec:speaker}
 
-\subsection{What we tried before VITS}
-
-We first trained our own small speaker (2.06\,M parameters, 4.8\,MB at 16-bit) on clips in converted voices. % src: HF-M "Rounds", speaker/tiny_r2
-Its small vocoder was one limit: a listener model accepted 83--89\% of real clips but only 17--43\% of the same clips after that vocoder. % src: RUNLOG 2026-12-12 15:00 speaker r7 ceiling test
-With a larger vocoder it ran about five times slower than real time on one CPU thread, and by ear 29 of 47 sounds were correct and 30 were marked robotic. We stopped this line. % src: RUNLOG 2026-12-14 night round 9 (5x slower); RUNLOG 2026-12-15 15:00 "Owner ear review of speaker r9b"
-
 \subsection{VITS on connected speech plus isolated clips}
 
-The released speaker is a Piper-medium VITS model \citep{kim2021vits,piper}, multi-speaker, warm-started from a public British English checkpoint and trained on VCTK sentences (16,092 utterances) mixed with the isolated clips. % src: RUNLOG 2026-12-15 afternoon speaker round 10
+The VITS speaker is a Piper-medium VITS model \citep{kim2021vits,piper}, multi-speaker, warm-started from a public British English checkpoint and trained on VCTK sentences (16,092 utterances) mixed with the isolated clips. % src: RUNLOG 2026-12-15 afternoon speaker round 10
 A flag in the input marks a sound said alone.
-The first run used batch size 32 and a learning rate of $10^{-4}$. The released checkpoint comes from a long chain of warm-started fine-tunes from intermediate checkpoints of that run, each on a changed data mix and at a lower rate ($5\times10^{-5}$ down to $3\times10^{-6}$); it is step 250 of the last one. The run log lists every link. % src: RUNLOG 2026-12-15 afternoon r10 (lr 1e-4, batch 32, 8000 steps); RUNLOG 2026-12-18 15:20 (Yg: lr 3e-6/5e-6/1e-5, warm start from current best); HF-S (Yg9_250_step250)
+The first run used batch size 32 and a learning rate of $10^{-4}$. The final checkpoint comes from a long chain of warm-started fine-tunes from intermediate checkpoints of that run, each on a changed data mix and at a lower rate ($5\times10^{-5}$ down to $3\times10^{-6}$); it is step 250 of the last one.  % src: RUNLOG 2026-12-15 afternoon r10 (lr 1e-4, batch 32, 8000 steps); RUNLOG 2026-12-18 15:20 (Yg: lr 3e-6/5e-6/1e-5, warm start from current best); HF-S (Yg9_250_step250)
 The 77\,MB ONNX export runs in a browser. % src: HF-S first paragraph
 We use VCTK voice p228. % src: HF-S Files table
 For each sound we store one \emph{take}: the noise seed and the three VITS inference settings (noise scale, length scale, duration noise) chosen by a search over generated candidates, with the model's noise inputs fixed so that the take is reproducible. % src: HF-S Files table (takes.json, noise_z, noise_dp); RUNLOG 2026-12-16 09:45 "fixed-noise export"
@@ -183,7 +187,6 @@ The main fault was an added vowel: \snd{m}, \snd{n} and \snd{sh} ended in ``a''.
 \subsection{The added vowel came from the training clips}
 
 Our listener did not see the fault: it scored the \snd{m} and \snd{n} takes 0.93 and 0.95 while the human listener heard ``ma'' and ``na''. % src: RUNLOG 2026-12-16 11:40
-An energy-based tail test also failed.
 A phone recogniser that neither model had been trained with, a wav2vec~2.0 CTC model with phone output \citep{xu2022zeroshot}, agreed with the ear on the examples we checked: it transcribed our \snd{m} take as a nasal followed by a long vowel, and the human reference for \snd{n} as the nasal alone. This agreement rests on a handful of sounds, not on a measured rate. % src: RUNLOG 2026-12-16 11:40 (phonrec10: m "n a:", refs n "n")
 We used it as a ``vowel test'': generate plain takes of 17 consonants in three voices and count the takes in which the recogniser hears a vowel after the consonant. % src: RUNLOG 2026-12-16 12:00 "Gauntlet vowel metric"
 Single draws were noisy, so we moved to three noise draws per voice (153 takes). % src: RUNLOG 2026-12-17 "vowtest10.sh: DRAWS=3 ... 153 takes"
@@ -201,7 +204,7 @@ The largest later step came from another data change, cutting the share of VCTK 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_speaker_vowel.pdf}
-\caption{Speaker versions on the three-draw vowel test (dates are in December 2026). The released version is in orange. Differences of a few takes are within noise; no version is close to zero.}
+\caption{Speaker versions on the three-draw vowel test (dates are in December 2026). The final version is in orange. Differences of a few takes are within noise; no version is close to zero.}
 \label{fig:speaker}
 \end{figure}
 
@@ -209,16 +212,32 @@ The largest later step came from another data change, cutting the share of VCTK 
 
 After these data fixes, training changes stopped helping.
 Thirty runs that varied only learning rate and seed were all worse than their starting point. % src: RUNLOG 2026-12-19 12:00 "30 Yg lr/seed runs were all worse"
-A fresh start from the base checkpoint did not converge in the step budget, and single-voice fine-tuning, a ``sound alone'' input flag variant, a decoder-only run and a prior-only run gave nothing. % src: RUNLOG 2026-12-19 16:05 (Yf dropped); RUNLOG 2026-12-15/16 loop states 05:30 (voice specialisation no gain), 04:00 (T discarded); RUNLOG 2026-12-17 12:15 (flag 249 worse)
-In total, 92 training runs and about 480 scored checkpoints over the last three days found nothing better than the released version. % src: README "Speaker training has plateaued"
+In total, 92 training runs and about 480 scored checkpoints over the last three days found nothing better than the final version. % src: README "Speaker training has plateaued"
 That version has an extra vowel in 75 of 153 test takes and in 18 of 45 takes of \snd{m}, \snd{n}, \snd{sh}, \snd{l}, \snd{y}. % src: RUNLOG 2026-12-19 Yg9_250 deployed
-Its margin over the previous version is two takes on each count, and a second machine measure went down slightly, so the last step is not a clear gain.
-The released checkpoint is also the best of about 480 on this same test, so its count is biased downward. % src: HF-M "Scores": "2 of 153 and 2 of 45 takes ... marginal change"
-Our bar for a replacement was a sum of the two counts of 89 or less, against 93 for the released version; no candidate reached it. % src: REL section 3 Speaker 1
-On a second measure, the mean score that the teacher listener gives to 564 generated clips, the models sat at 0.51--0.57, against 0.82 for human reference clips and 0.65--0.67 for real clips passed through the model's own encoder and decoder, so the decoder is not the main limit. % src: RUNLOG loop state 03:00 PKT ("human refs 0.819, enc_q+dec 0.65-0.67"); 0.51-0.53 there and ruler up to 0.57 at RUNLOG 12-17 09:55
+Its margin over the previous version is two takes on each count, so the last step is not a clear gain.
+The final checkpoint is also the best of about 480 on this same test, so its count is biased downward. % src: HF-M "Scores": "2 of 153 and 2 of 45 takes ... marginal change"
+Our bar for a replacement was a sum of the two counts of 89 or less, against 93 for the final version; no candidate reached it. % src: REL section 3 Speaker 1
 The sounds \snd{l}, \snd{y}, \snd{ng}, \snd{r}, \snd{w}, \snd{qu}, \snd{zh} and unvoiced \snd{th} remain weak. % src: HF-S "How good is it"
 For \snd{l} and \snd{y} the recogniser heard a vowel in every test take of every run, and we had almost no vowel-free training clips of them.
 The counts above are for unselected samples. For the 47 stored takes, the recogniser hears the target sound in 34, and among 17 held or glide consonants it hears a vowel in 5 and judges 10 clean. % src: RUNLOG 2026-12-19 07:45 (current Yg9_250 p228 best_clean: vowel heard 5/17, clean 10/17, target heard 34/47) % src: RUNLOG 2026-12-16 15:20 "l and y are 3/3 at every step in every run"; RUNLOG 2026-12-17 12:15 data count
+
+\subsection{Human cut-outs in place of synthesis}
+\label{sec:cutouts}
+
+On 21 December the listener heard takes generated at natural settings and judged them ``robotic, not clear''. We then stopped using the model for the 47 fixed sounds. % src: RUNLOG 2026-12-21 10:20
+Instead we cut each sound from real speech of VCTK speaker p228. All 364 of her recordings were phonemised and aligned with the CTC phone recogniser. Stops were left untouched (burst and aspiration), voiced sounds were lengthened with PSOLA \citep{moulines1990psola} by at most three times, and unvoiced hiss was extended by tiling the real audio at most three times. No vocoder or model re-makes the audio. % src: RUNLOG 2026-12-21 GAUNTLET S round 1 (364 recordings, stops untouched, hiss tiled at most 3x, no vocoder); rounds 2-3 (PSOLA <= 3x)
+Of the final 47, 45 come from p228, two from other VCTK speakers (\snd{zh} and the vowel of ``ear''), and the vowel of ``cure'', which p228 never says, is a join of two of her vowels. % src: RUNLOG 2026-12-21 GAUNTLET S rounds 2-3 ("45 sounds p228, 1 p230, 1 s5"; r-ure join)
+
+An automatic judge compared the cut-outs with the model takes. It was a separate agent that did not see how the set was built and was not told which clip was which, using measures that it first validated on human clips.
+The first set scored 24 better, 15 the same and 8 worse. We then re-picked the losing sounds twice and kept a change only when the judge did not rate it worse, so the set was tuned against its own judge. The final verdicts were 31 better, 14 the same and 2 worse (\snd{r} and the vowel of ``fork''). % src: RUNLOG 2026-12-21 GAUNTLET S round 1 (24 / 15 / 8); rounds 2-3 (28 / 15 / 4, then "FINAL vs LIVE ... better 31, same 14, worse 2")
+The judge's measures also overlap those used to select the cut-outs (both use the teacher listener), which is the pattern we warn about in Section~\ref{sec:goodhart}. % src: RUNLOG 2026-12-21 GAUNTLET S round 1 (selection critic = teacher_tf5 + phones + tail; judge kept "teacher wrong-sound flag")
+By ear, the project's listener called the first cut-out set ``good''; nobody has listened to the final set in a recorded review. That is one listener who was not blind, with no count per sound. % src: RUNLOG 2026-12-21 10:40
+On 22 December the project decided to use the cut-outs in the demo, keeping the model takes for the two losing sounds, and to publish them as a dataset under VCTK's CC BY 4.0 terms. % src: RUNLOG 2026-12-22 10:10
+
+The evidence is thin.
+The judge marked 36 of its 47 verdicts as resting on weak evidence, and its sound-identification tool was trained on VCTK cut-outs, so it may favour them. % src: RUNLOG 2026-12-21 GAUNTLET S rounds 2-3 (Caveats)
+Thirteen held cut-outs are still shorter than 0.20\,s, far below the 0.65--0.8\,s of the teacher's ruling. % src: RUNLOG 2026-12-21 GAUNTLET S rounds 2-3 ("13 held cut-outs are still under 0.20 s")
+An early finding of this project was that a phone cut from joined speech is not a teacher's sound; no teacher has checked the cut-outs against that. % src: README "Headline findings" item 5
 
 \section{Listener}
 \label{sec:listener}
@@ -227,25 +246,25 @@ The counts above are for unselected samples. For the 47 stored takes, the recogn
 
 The listener answers one question: is this clip the sound that was asked for?
 It returns ``correct'', ``not sure'' or ``wrong'' using per-sound thresholds.
-The released model is a convolutional network on a log-mel input of at most two seconds, with 752k parameters, 3\,MB as ONNX, and about 1\,ms per clip on a laptop CPU. % src: HF-L first paragraph and Files table ("log-mel CNN, 752k parameters"; "about 1 ms")
-It is distilled \citep{hinton2015distilling} from a teacher: an XLSR-based encoder \citep{conneau2021xlsr,xu2022zeroshot} fine-tuned on phone segments from connected speech and then on isolated clips, with a separate small verifier head. % src: HF-M Rounds listener/v4_tiny; RUNLOG 2026-12-12 midday listener v6 (per-sound verifier); R08 section 1 "Teacher: the v6/v8 big teacher is XLSR-300M initialised from the xlsr espeak model"
+The student is a convolutional network on a log-mel input of at most two seconds, with 752k parameters, 3\,MB as ONNX, and about 1\,ms per clip on a laptop CPU. % src: HF-L first paragraph and Files table ("log-mel CNN, 752k parameters"; "about 1 ms")
+It is distilled \citep{hinton2015distilling} from a teacher. The teacher is a pretrained self-supervised model, the XLSR-53 phone-recogniser checkpoint (about 300\,M parameters) \citep{conneau2021xlsr,xu2022zeroshot}, fine-tuned on phone segments from connected speech and then on isolated clips, with a learned mix of layers, pooling over time, a 48-way sound head and a verifier that is conditioned on the sound asked for. % src: RUNLOG 2026-12-21 GAUNTLET L (round 0)
+% % src: HF-M Rounds listener/v4_tiny; RUNLOG 2026-12-12 midday listener v6 (per-sound verifier); R08 section 1 "Teacher: the v6/v8 big teacher is XLSR-300M initialised from the xlsr espeak model"
 The teacher fix described below fine-tuned the old teacher for 800 steps with added-vowel, ``muh'', letter-name and artefact clips as an extra class and a KL term that anchors it to the old teacher, and then retrained the verifier with 12,000 such negative rows. % src: RUNLOG 2026-12-19 12:00 (tf: class 47 + KL anchor; verify11 12k rows); 17:50 (800 steps)
-Students train for 3,000 steps. % src: RUNLOG 2026-12-19 22:15 ("td5b at step ~500/3000")
 Thresholds are fitted on calibration speakers only.
 Our target was 80\% of correct clips accepted with 10\% of wrong clips accepted. No model met it. % src: RUNLOG 2026-12-12 15:10 "Target (80% at 10%) still not met by any model"; HF-M "the 80% target was not met"
 
 \subsection{Early rounds: more of the wrong data did not help}
 
 Table~\ref{tab:listener} gives the history on the small clean test.
-Three early findings held up.
+Two early findings held up.
 First, voice-converted copies of real clips did not help the listener generalise to new speakers; an apparent gain from 15 converted voices was a leak of validation speakers into training. % src: RUNLOG 2026-12-12 about 08:30
-Second, training on thousands of real speakers of connected speech improved sound naming but not verification. % src: RUNLOG 2026-12-12 about 04:00
-Third, the accept ceiling near 57\% for 3\,MB students did not move with size: 10\,MB and 20\,MB students scored 51\% and 42\%. % src: RUNLOG 2026-12-18 19:45
-A student trained from scratch on clean-licence data only accepted 28\% of clean correct clips, so the restricted-licence data matters for now. % src: RUNLOG 2026-12-18 10:35 v9clean 3 MB T1c 28/5
+Second, the accept ceiling near 57\% for 3\,MB students did not move with size: 10\,MB and 20\,MB students scored 51\% and 42\%. % src: RUNLOG 2026-12-18 19:45
+A student trained from scratch on a first ``clean-licence'' list accepted 28\% of clean correct clips. That list still contained child speech and unverified sets; Section~\ref{sec:clean} reports a properly filtered retrain. % src: LIN section 1 (the old clean filter was not enough); RUNLOG 2026-12-21 CLEAN RETRAIN step 2
+% % src: RUNLOG 2026-12-18 10:35 v9clean 3 MB T1c 28/5
 
 \begin{table*}[t]
 \centering\footnotesize
-\caption{Listener versions. T1c: \% of correct clean clips accepted / \% of wrong clips accepted, calibrated thresholds (76 correct clips, so $\pm$5 points is noise). T2: oracle accept at 10\% wrong accept (threshold selected on the test set). Phone: \% accepted on the clean phone-quality set at shipped thresholds. Nat.: \% of 140 real added-vowel clips accepted (lower is better). ``--'': not measured.}
+\caption{Listener versions. T1c: \% of correct clean clips accepted / \% of wrong clips accepted, calibrated thresholds (76 correct clips, so $\pm$5 points is noise). T2: oracle accept at 10\% wrong accept (threshold selected on the test set). Phone: \% accepted on the clean phone-quality set at packaged thresholds. Nat.: \% of 140 real added-vowel clips accepted (lower is better). ``--'': not measured.}
 \label{tab:listener}
 \begin{tabular}{@{}llcccc@{}}
 \toprule
@@ -253,15 +272,13 @@ Model & What changed & T1c & T2 oracle & Phone & Nat. \\
 \midrule
 Teacher v6 (large) & isolated-sound data, per-sound verifier & 74 / 7 & 74.5 & -- & 72.9 \\ % src: RUNLOG 2026-12-12 15:10 (74/7); RUNLOG 2026-12-19 Listener T2 (74.5); RUNLOG 2026-12-19 NATURAL (72.9)
 F (3\,MB) & first student kept as app default & 49 / 7 & 66.4 & -- & -- \\ % src: RUNLOG 2026-12-15 afternoon (49/7); RUNLOG 2026-12-19 Listener T2 (66.4)
-X1 (3\,MB) & F plus 4,000 steps; previous release & 57 / 9 & 68.0 & 53.2 & 58.6 \\ % src: RUNLOG 2026-12-15 afternoon (57/9); RUNLOG 2026-12-19 Listener T2 (68.0); NATURAL (58.6); Phone: RUNLOG 2026-12-20 GAUNTLET A
-v9all (3\,MB) & X1 plus new adult positives & 47 / 6 & -- & -- & -- \\ % src: RUNLOG 2026-12-17 14:10
-v9clean (3\,MB) & clean-licence data only, from scratch & 28 / 5 & -- & -- & -- \\ % src: RUNLOG 2026-12-18 10:35
-v10b (3\,MB) & X1 plus recall weight on the loss & 50 / 9 & -- & -- & -- \\ % src: RUNLOG 2026-12-18 12:45
+X1 (3\,MB) & F plus 4,000 steps; earlier model in the demo & 57 / 9 & 68.0 & 53.2 & 58.6 \\ % src: RUNLOG 2026-12-15 afternoon (57/9); RUNLOG 2026-12-19 Listener T2 (68.0); NATURAL (58.6); Phone: RUNLOG 2026-12-20 GAUNTLET A
+v9clean (3\,MB) & first ``clean'' list (still had child speech), from scratch & 28 / 5 & -- & -- & -- \\ % src: RUNLOG 2026-12-18 10:35
 v11big (10\,MB) & larger student & 51 / 5 & -- & -- & -- \\ % src: RUNLOG 2026-12-18 19:45
 pd1 (3\,MB) & X1 plus teacher pseudo-labels on 26k VCTK cuts & 50 / 11 & 68.4 & -- & -- \\ % src: RUNLOG 2026-12-19 09:40
 \midrule
 Teacher tf5 (large) & v6 plus real-phone added-vowel negatives & -- & 80.1 & -- & 31.4 \\ % src: RUNLOG 2026-12-20 13:15 (tf5 80.1); NATURAL (31.4)
-td5b (3\,MB) & student of tf5; \textbf{released} & 53 / 9 & 78.1 & 58.4 & 0.0 \\ % src: HF-L table (53/9, 78.1, 0%); RUNLOG 2026-12-20 00:30; Phone: RUNLOG 2026-12-20 GAUNTLET A
+td5b (3\,MB) & student of tf5; \textbf{research model} & 53 / 9 & 78.1 & 58.4 & 0.0 \\ % src: HF-L table (53/9, 78.1, 0%); RUNLOG 2026-12-20 00:30; Phone: RUNLOG 2026-12-20 GAUNTLET A
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -275,38 +292,35 @@ More distillation from that teacher on 26,000 new clips therefore changed nothin
 We tried two fixes.
 The first was a separate added-vowel detector, a 0.34\,MB network trained on synthetic splices and combined with the old student.
 It raised the T2 oracle to 78.0, a paired gain of $+9.2$ points (interval $+5.1$ to $+13.3$). % src: RUNLOG 2026-12-19 12:30
-But it flagged 73.5\% of the 147 real phone consonant clips labelled correct, and after retraining with phone-channel augmentation it still flagged 71.4\% of one group of phone-processed correct clips. % src: RUNLOG 2026-12-19 12:30 (73.5% of 147); RUNLOG 2026-12-19 ADDED-VOWEL DETECTOR v3 (chk_vc phone-ised 71.4%)
-We did not ship it.
+But after retraining with phone-channel augmentation it still flagged 71.4\% of one group of phone-processed correct clips, and we did not use it. % src: RUNLOG 2026-12-19 ADDED-VOWEL DETECTOR v3 (chk_vc phone-ised 71.4%)
 
 The second fix was to retrain the teacher with added-vowel negatives.
 The first attempts used negatives spliced from clean VCTK studio speech and failed for a simple reason: the old teacher already rejected 95\% of those negatives, so they taught nothing. % src: RUNLOG 2026-12-19 17:50
-The teacher's real errors were on crowd-recorded phone audio.
 Building the negatives from real phone clips of training speakers (a real phone consonant plus a vowel tail) changed the result within 400 steps. % src: RUNLOG 2026-12-19 17:50 (tfc1, 400 steps)
 The teacher trained this way for 800 steps (tf5) reaches a T2 oracle of 80.1, against 74.5 before. % src: RUNLOG 2026-12-19 17:50 (800 steps); RUNLOG 2026-12-20 13:15 (80.1)
 
 Because the T2 added-vowel rows are built with the same splice recipe, part of that gain could be recipe matching.
 The natural set tests this with no splicing: the old teacher accepted 72.9\% of real added-vowel clips, the new teacher 31.4\%, a relative drop close to the one on T2's spliced rows (57\% against 60\%). % src: RUNLOG 2026-12-19 NATURAL ADDED-VOWEL CHECK
-The same check found that accept of clean control clips did not fall, but the control set has only 30 clips.
-This check is not independent of T2: the 140 clips are T2 rows, and T2 was used to choose the teacher. % src: RUNLOG 2026-12-19 NATURAL (NAT_CLEAN 70.0 -> 76.7, 30 clips / 3 speakers)
+Accept of clean control clips did not fall, but there are only 30 of them, and the check is not independent of T2: the 140 clips are T2 rows. % src: RUNLOG 2026-12-19 NATURAL (NAT_CLEAN 70.0 -> 76.7, 30 clips / 3 speakers)
 
 \subsection{Students of the new teacher}
 
-Every 3\,MB student distilled from tf5 has a T2 oracle of 76.3--78.1, against 66--68 for every student of the old teacher (Figure~\ref{fig:t2}). % src: RUNLOG 2026-12-20 00:30 (td5c 76.3, td5b 78.1); 2026-12-20 04:05 (se4-6 ~66)
-The best, td5b, accepts none of the 140 real added-vowel clips, where the previous release X1 accepted 59\% (58.6--65\% in the log, depending on the threshold rule; one sentence of the model card says 49\%). On the 30-clip clean control td5b accepts 67--73\% and X1 57--63\%. % src: RUNLOG 2026-12-20 00:30; HF-L weaknesses ("49% for X1") % src: HF-L table ("59%" / "0% (small set, 140 clips, 11 speakers)")
-Six students of tf5 with different seeds, learning rates and initialisations all landed in that range, so the gain is replicated across runs. % src: RUNLOG 2026-12-19 22:15 to 2026-12-20 09:54 (td5a-f)
+The first six 3\,MB students distilled from tf5 (td5a to td5f) have a T2 oracle of 76.3--78.1, against 66--68 for every student of the old teacher (Figure~\ref{fig:t2}). % src: RUNLOG 2026-12-20 00:30 (td5c 76.3, td5b 78.1); 2026-12-20 04:05 (se4-6 ~66)
+The best, td5b, accepts none of the 140 real added-vowel clips at its packaged thresholds, where the earlier model X1 accepted 59\% (58.6--65\% in the log, depending on the threshold rule; one sentence of the model card says 49\%). On the 30-clip clean control td5b accepts 67--73\% and X1 57--63\%. % src: RUNLOG 2026-12-20 00:30; HF-L weaknesses ("49% for X1") % src: HF-L table ("59%" / "0% (small set, 140 clips, 11 speakers)")
+They differ in seed, learning rate and initialisation, so the gain is replicated across runs. % src: RUNLOG 2026-12-19 22:15 to 2026-12-20 09:54 (td5a-f)
 It is not a clean ablation. The new teacher differs from the old one in its negatives, its extra class and its verifier together. The closest control, a student distilled from the old teacher on 26,000 new clips, stayed at 68.4; students given harder negatives without distillation stayed at 66--67, but their recipe differs from the tf5 students' in more than the teacher. % src: RUNLOG 2026-12-19 09:40 (pd1); RUNLOG 2026-12-20 04:05 (se4-6); REL section 4 (se: no distillation on those clips)
-We read the result as: the teacher change is what mattered, and the real-phone negatives are the most likely reason.
+We read it as: the teacher change mattered, most likely through the real-phone negatives.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.66\linewidth]{figures/fig_t2_progression.pdf}
+\includegraphics[width=0.58\linewidth]{figures/fig_t2_progression.pdf}
 \caption{T2 oracle accept at 10\% wrong accept (threshold selected on the test set) for listener versions, in the order they were trained. Each point is one training run with one seed, or one weight average (``soup''), or X1 combined with the detector. Only runs with a T2 oracle in the cited log entries are shown; a few queued runs are not. T2 was used to choose among these models, so the values are biased upward.}
 \label{fig:t2}
 \end{figure*}
 
 These are oracle numbers, and T2 was also the set on which we chose tf5 and td5b from more than 20 candidates, so they overstate what a user would see. % src: BA "Do first: measurement hygiene"
-The numbers at shipped thresholds, which were fitted on calibration speakers, are more modest.
-On the clean phone-quality set (442 clips), td5b accepts 58.4\% against 53.2\% for X1, a paired difference of $+5.2$ points ($+1.9$ to $+8.3$). % src: RUNLOG 2026-12-20 GAUNTLET A
+The numbers at packaged thresholds, which were fitted on calibration speakers, are more modest.
+On the clean phone-quality set (442 clips), td5b accepts 58.4\% against 53.2\% for X1 (59.0 and 54.2 on a second scorer of the same set, which is the one used in Figure~\ref{fig:tradeoff} and Table~\ref{tab:clean}), a paired difference of $+5.2$ points ($+1.9$ to $+8.3$). % src: RUNLOG 2026-12-20 GAUNTLET A; second scorer RUNLOG 2026-12-20 10:55 ("own proxy gives X1 54.2, td5b 59.0")
 The gain is on consonants (58.1\% against 32.3\%, 124 clips from 12 speakers); vowels are slightly worse (58.5\% against 61.3\%; difference $-2.8$, interval $-4.9$ to $-0.7$). % src: RUNLOG 2026-12-20 GAUNTLET A; HF-L table
 On the small clean web test the two are within noise (53/9 against 57/9). % src: HF-L table
 
@@ -314,23 +328,78 @@ On the small clean web test the two are within noise (53/9 against 57/9). % src:
 \label{sec:tradeoff}
 
 td5b has a clear weakness.
-On children's phone-processed clips, when asked about a \emph{neighbouring} sound, it accepts 15.4\% at its shipped thresholds; X1 accepts 8.3\%. % src: RUNLOG 2026-12-20 10:55
-So part of td5b's higher accept on that set is a looser operating point (the model card gives a range of 15--18\% against 8\%). % src: HF-L weaknesses
+On children's phone-processed clips, when asked about a \emph{neighbouring} sound, it accepts 15.4\% at its packaged thresholds; X1 accepts 8.3\%. % src: RUNLOG 2026-12-20 10:55
+So part of td5b's higher accept on that set is a looser operating point.
 When thresholds are scaled so that both models accept the same share of clean correct clips (59.0\%), td5b still lets through more near-miss sounds than X1 (15.4\% against 11.0\%). % src: RUNLOG 2026-12-20 15:00
 On this one axis the older model has the better curve (Figure~\ref{fig:tradeoff}); td5b's advantage is on added vowels and on T2.
 
-We spent three further rounds trying to get both.
-Students with phone-channel positives and child-voice augmentation, weight averages of td5b with them \citep{wortsman2022soups}, and short fine-tunes of td5b all reduced near-miss accepts from 15.4\% to 10--14\%. Each paid for it at shipped thresholds: accept of clean correct clips fell from 59.0\% by 0.6 to 4.3 points, and accept of clean consonants fell from 55.1\% to between 45\% and 53\%; the fine-tunes lost about ten points on consonants. % src: RUNLOG 2026-12-20 10:55 (td6a CLEAN 54.7), 16:40 (td6h 58.4, cons 51.3), 23:05 (f1 cons 45.2), 2026-12-21 01:00 (f2 45.8, f12 45.5)
-Weight averages fell on the straight line between their parents. % src: RUNLOG 2026-12-20 21:40 "Soups sit on the straight line between td5b and td6"
-No candidate beat td5b on every axis, and td5b stayed as the release.
-These were single-seed runs, and the equal-accept points were fitted on the test set, so small differences between candidates should not be read as real.
+Students with phone-channel positives and child-voice augmentation, weight averages \citep{wortsman2022soups} and short fine-tunes of td5b all reduced near-miss accepts from 15.4\% to 10--14\%. Each paid for it at packaged thresholds: accept of clean correct clips fell from 59.0\% by 0.6 to 4.3 points, and accept of clean consonants fell from 55.1\% to between 45\% and 53\%. % src: RUNLOG 2026-12-20 10:55 (td6a CLEAN 54.7), 16:40 (td6h 58.4, cons 51.3), 23:05 (f1 cons 45.2), 2026-12-21 01:00 (f2 45.8, f12 45.5)
+No candidate beat td5b on every axis. These were single-seed runs, so small differences should not be read as real.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.6\linewidth]{figures/fig_tradeoff.pdf}
-\caption{Trade-off on the clean phone-quality set. Up and to the left is better. Points are models at their shipped thresholds; lines show a model as all its thresholds are scaled by one factor (only the sweep points recorded in the run log are drawn). Both axes use simulated phone audio and children's clips cut from words.}
+\includegraphics[width=0.56\linewidth]{figures/fig_tradeoff.pdf}
+\caption{Trade-off on the clean phone-quality set. Up and to the left is better. Points are models at their packaged thresholds; lines show a model as all its thresholds are scaled by one factor (only the sweep points recorded in the run log are drawn). Both axes use simulated phone audio and children's clips cut from words.}
 \label{fig:tradeoff}
 \end{figure*}
+
+\section{A clean-data listener}
+\label{sec:clean}
+
+After the lineage finding (Section~\ref{sec:task}) we retrained the listener on an allow-list that is enforced in code: a row from any other source stops the run. % src: CARD "Training data (complete list)"
+The list has three sources: phone cut-outs that we made from VCTK (CC BY 4.0; 25,113 cut-outs, 49 training speakers), the English part of Common Phone \citep{klumpp2022commonphone} (CC0; 138,472 phone cuts, with the ``teens'' age bracket removed), and L2-ARCTIC (CC BY-NC 4.0; 17,506 cuts from 15 adult speakers). % src: CARD training-data table
+No source labelled as child speech, no crowd-recorded or web clips, no voice conversions and no weights from an earlier listener were used. % src: CARD "Not used"
+``Adult'' rests on the corpora's own labels: Common Voice age brackets are self-reported, and L2-ARCTIC gives no ages per speaker. We did not audit the pretraining data of the public encoder, which includes Common Voice speakers in the ``teens'' bracket, and a second public recogniser set the cut-out boundaries. % src: CARD "Things a reader should know about the data"; CARD "Pretrained models"
+The teacher starts again from the public XLSR phone-recogniser checkpoint (1,000 steps on phone cuts, two 800-step stages, then a verifier). The 3\,MB student starts from random weights and trains for 7,000 and then 8,000 steps. % src: CARD "How it was trained"
+Thresholds and the choice between candidates use ten further VCTK speakers only. % src: CARD "Validation data"
+
+Table~\ref{tab:clean} compares the clean student, cls2, with td5b on one scorer.
+With thresholds from the same validation speakers, cls2 accepts 27.7\% of T2's correct clips (interval 22.7 to 32.3) and td5b accepts 73.6\%.
+Without the 140 recogniser-flagged rows described in Section~\ref{sec:testfaults} the numbers are 32.0\% and 84.8\%.
+The clean model lets through about half as many wrong clips (4.5\% against 8.0\%), rejects all real added-vowel clips, and accepts fewer near-miss sounds from children (11.8\% against 16.0\% at these thresholds).
+It also rejects most correct clips.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Clean listener cls2 against the research listener td5b, one scorer. ``Val.'': thresholds fitted on ten VCTK validation speakers. ``Own'': td5b's packaged thresholds, whose fitting pool includes children. Accept and wrong accept in \%; wrong accept is a macro average over wrong-clip types. The 897 rows leave out the 140 recogniser-flagged added-vowel clips; the 855 also leave out voice-converted clips that use six of cls2's training voices. T2 is not a blind test for either model, and we did not check whether td5b was trained on the validation speakers.}
+\label{tab:clean}
+% src (whole table): CARD "Results" table; chk_vc voices RUNLOG 2026-12-21 14:55 critic objection (3); same numbers in RUNLOG 2026-12-21 17:10 CLEAN RETRAIN final candidate cls2
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}
+\toprule
+ & cls2 & td5b & td5b \\
+ & Val. & Val. & Own \\
+\midrule
+T2 accept, 1,037 rows & 27.7 & 73.6 & 70.3 \\
+T2 accept, 897 rows & 32.0 & 84.8 & 81.3 \\
+T2 accept, 855 rows & 32.9 & 87.0 & 83.3 \\
+T2 wrong accept & 4.5 & 8.0 & 6.4 \\
+Real ``muh'' accepted & 0.0 & 1.4 & 0.0 \\
+T1c acc.\ / wrong acc.\ & 39.5 / 6.6 & 54.6 / 8.0 & 53.3 / 8.7 \\
+Phone set, all & 38.0 & 67.3 & 59.0 \\
+Phone set, consonants & 29.3 & 52.2 & 55.1 \\
+Child near-miss accepted & 11.8 & 16.0 & 15.4 \\
+T2 oracle, all / 897 & 44.6 / 51.5 & \multicolumn{2}{c}{78.1 / 90.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Where it fails.}
+On T2's held vowels cls2 accepts 0 of 62 correct clips of the short ``i'' and 0 of 62 of the short ``u''; td5b accepts 52 to 61 clips of each vowel class in that group. % src: CARD "Known gaps" item 3
+Fourteen of the 47 sounds have no checked isolated example in its training or validation data: \snd{w}, \snd{qu}, \snd{x}, unvoiced \snd{th}, three short vowels, schwa and six r-coloured vowels. % src: CARD "Known gaps" item 3 (w, qu, x, quiet th, short i, short o, short u, ar, or, er, ear, air, schwa, ure)
+We see three causes.
+The clean data has no real recording of a sound said alone, only cut-outs of 0.1--0.2\,s from read sentences. % src: CARD "Known gaps" item 1
+Most of T2 is one corpus that td5b had heard and cls2 had not: 696 of the 897 correct rows are held American vowels from the Hillenbrand recordings. % src: CARD "How to read these numbers"
+And the student is still below its own teacher (oracle 44.6 against 51.2). % src: CARD "Known gaps" item 4
+
+\textbf{Caveats.}
+T2 is not a blind test for this build either. Two decisions were taken after looking at T2 scores: a time-stretch step that was tried and dropped, and the decision to give the student a second training stage. The choice between the two students used the validation speakers only (63.8\% against 60.1\% accept there). % src: CARD "How to read these numbers"; "Other candidates"
+The validation speakers do not predict T2: the model accepts about 64\% of correct clips on them and 27.7\% on T2. % src: CARD "How to read these numbers"
+cls2 has not been published, and nobody has checked it by ear. % src: RUNLOG 2026-12-21 17:12 ("NOT published, NOT deployed")
+
+\textbf{What this shows.}
+The research listener's accuracy came largely from data we cannot release.
+The gap is about 46 points on T2 (53 on the 897 rows) and 14 to 30 points on T1c and the phone-quality set, and T2 favours td5b. It is not all due to children's speech: the unreleasable data also held the only real isolated sounds, the phone recordings, and speakers of the corpus that dominates the test.
+We cannot separate these with one retrain.
 
 \section{Machine critics and human ears}
 \label{sec:goodhart}
@@ -339,89 +408,79 @@ We used machine critics for every decision because a human listener could not re
 The log records where this went wrong.
 
 \textbf{A possible case of Goodhart's law in take selection.}
-The 47 released takes were chosen to minimise the vowel heard by the phone recogniser.
+The 47 stored takes of the VITS speaker were chosen to minimise the vowel heard by the phone recogniser.
 The takes that won this selection use flat settings: duration noise 0, a low noise scale (0.2 for 20 sounds) and durations squeezed to a target length. % src: README "The speaker sounds robotic"
 Nothing in the selection rewarded natural sound, and a listener judged the takes robotic. % src: README "The speaker sounds robotic (a listener's ear, 2026-12-21)"
 Our reading is that the measure (no vowel heard by a recogniser) became the target, and the selection found settings that satisfy the recogniser while losing what the measure stood for.
-Three facts fit this reading.
+Two facts fit this reading.
 A wider search over about 20,000 takes improved the selection critics again, but a held-out tail-energy measure that the selection did not use showed no gain. % src: RUNLOG 2026-12-19 07:45
-Raising the noise settings is reported to sound more natural and brings the vowel back. % src: HF-S "It sounds robotic"
 And when we built a naturalness measure and selected for it, a blind machine critic rated 18 of 35 new takes more natural and none less natural, while the listener's verdict on them was ``robotic, not clear''. % src: RUNLOG 2026-12-21 GAUNTLET F; RUNLOG 2026-12-21 10:20
-The same facts also weaken it.
-Takes at natural settings were still robotic by ear, and our earlier speakers were marked robotic with no take selection at all, so the model itself is at least part of the cause. % src: RUNLOG 2026-12-21 10:20; RUNLOG 2026-12-12 afternoon (r4 ear review: robotic on about half the clips)
-This is one listener, no blind comparison, and no count for the released takes. We offer it as a hypothesis with a clear lesson either way: a selection critic was satisfied twice while the listener was not.
+Other facts weaken it.
+Those takes at natural settings were still robotic by ear, and our earlier speakers were marked robotic with no take selection at all, so the model itself is at least part of the cause. % src: RUNLOG 2026-12-21 10:20; RUNLOG 2026-12-12 afternoon (r4 ear review: robotic on about half the clips)
+This is one listener, no blind comparison, and no count for the stored takes. We offer it as a hypothesis: a selection critic was satisfied twice while the listener was not.
 
 \textbf{Other disagreements.}
 \begin{itemize}
 \item A learned quality predictor (UTMOS \citep{saeki2022utmos}) did not predict the listener's ``robotic'' marks, and it barely separates human isolated sounds from our model's (1.76 against 1.65). % src: RUNLOG 2026-12-12 afternoon speaker r5 "Finding"; RUNLOG 2026-12-21 GAUNTLET F
-\item In a separate app-audio task, machine checks passed all 43 replacement clips; by ear, 19 failed. % src: RUNLOG 2026-12-14 evening
-\item A zero-shot check in the spirit of GOP, the CTC likelihood of the intended phone under a sentence-trained phone recogniser, reached an AUC of only 0.58 against ear labels (two sets of 47 model outputs sharing one set of labels), and at its best threshold it still rejected 12 of 47 human reference clips; our fine-tuned verifier reached an AUC of 0.83. Thresholds were fitted on the same labels, so both are optimistic. % src: R08 "Result of the experiment" table (espeak S1 0.58, 35/47 refs accepted; v6 0.83); 94 = 47 sounds x 2 models (A and B)
+\item In a separate app-audio task, machine checks passed all 43 new clips; by ear, 19 failed. % src: RUNLOG 2026-12-14 evening
+\item A zero-shot check in the spirit of GOP, the CTC likelihood of the intended phone under a sentence-trained phone recogniser, reached an AUC of only 0.58 against ear labels (two sets of 47 model outputs sharing one set of labels); our fine-tuned verifier reached 0.83. Both are fitted on the same labels and so optimistic. % src: R08 "Result of the experiment" table (espeak S1 0.58, 35/47 refs accepted; v6 0.83); 94 = 47 sounds x 2 models (A and B)
 \end{itemize}
 
-What worked was narrower.
-A critic was useful when it was independent of the training signal, when it was first validated on human clips, and when it was used to \emph{reject}.
-The phone recogniser found the added vowel that the listener missed, and found it in the training data.
+A critic was useful when it was independent of the training signal, first validated on human clips, and used to \emph{reject}: the phone recogniser found the added vowel that the listener missed.
 It also has blind spots: it hears a vowel after human cut-outs of \snd{th}, \snd{p} and \snd{g}, and often names no phone at all for an isolated consonant. % src: RUNLOG 2026-12-20 23:05 GAUNTLET E; RUNLOG 2026-12-16 12:00 cleanvow10 result
-We conclude that a machine can reject a sound but cannot approve one. % src: README "Headline findings" item 8
+A machine can reject a sound but cannot approve one. % src: README "Headline findings" item 8
 
 \section{Faults in our own test sets}
 \label{sec:testfaults}
 
-We found label faults in our tests, and we changed release rules while the work was running. Both matter for how far the listener result can be trusted.
+We found label faults in our tests, and we changed deployment rules while the work was running. Both matter for how far the listener result can be trusted.
 
-First, a release check on 84 phone-processed ``correct'' clips showed the new student 14 points below the old one, and we blocked the release. % src: RUNLOG 2026-12-19 22:15 (36.9 vs 51.2, n=84)
+First, a pre-deployment check on 84 phone-processed ``correct'' clips showed the new student 14 points below the old one, and we did not deploy it. % src: RUNLOG 2026-12-19 22:15 (36.9 vs 51.2, n=84)
 The phone recogniser then heard a vowel in 33 of the 42 source clips of the worst subgroup. % src: RUNLOG 2026-12-19 GATE 3 RELABEL CHECK (33 of 42, 79%)
-The new model was possibly rejecting clips that deserved rejection; the recogniser has blind spots and this subgroup is voice-converted audio, so we cannot be sure.
-Only seven clips of that subgroup were confirmed clean (the old model accepted five, the new one three), too few to decide anything, so we replaced the check with a recogniser-confirmed set. % src: RUNLOG 2026-12-19 GATE 3 RELABEL CHECK ("7 clean strict")
+The new model was possibly rejecting clips that deserved rejection; the recogniser has blind spots and this subgroup is voice-converted audio, so we cannot be sure. Only seven clips of the subgroup were confirmed clean, too few to decide anything, so we replaced the check with a recogniser-confirmed set. % src: RUNLOG 2026-12-19 GATE 3 RELABEL CHECK ("7 clean strict")
 
-Second, the crowd-recorded isolated consonants are labelled leniently.
+Second, the crowd-recorded consonants are labelled leniently.
 All 147 held-out ``correct'' clips of that source contain a vowel phone for the recogniser, with four to five phones per clip; they are closer to ``buh'' or a letter name than to a pure sound. % src: RUNLOG 2026-12-19 CHASKI CAVEAT CHECK
 Even on clean web clips labelled correct, the recogniser hears a final vowel in 36\% of consonant clips. % src: RUNLOG 2026-12-19 CHASKI CAVEAT CHECK (control, n=84)
 Some of that is recogniser error, but the consequence is the same: accept rates measured on such labels have a ceiling below 100\%, and a model that correctly rejects ``muh'' is penalised.
-We cannot say how much of the remaining gap to the 80\% target is label noise, because nobody has re-labelled the test sets by ear.
+Nobody has re-labelled the test sets by ear, so we cannot say how much of the gap to the 80\% target is label noise.
+
+Third, the main test probably counts ``muh'' as correct.
+The 140 natural added-vowel clips, flagged by the recogniser and not by ear, are among T2's 1,037 correct rows, so a model that rejects all of them cannot score above 86.5 on the T2 oracle. % src: RUNLOG 2026-12-21 GAUNTLET L round 1 finding (1)
+Without them (897 correct rows) the T2 oracle is 73.7 for X1, 78.7 for the old teacher, 88.1 for tf5 and 90.3 for td5b (90.2 on the later scorer of Table~\ref{tab:clean}). % src: RUNLOG 2026-12-21 GAUNTLET L round 1; CARD table (90.2)
+If the flags are right, the test was penalising the behaviour we wanted. On the 897 rows the student is ahead of its teacher, and the step from X1 to td5b is 16.6 points, not 10.1.
+On those rows td5b's own packaged thresholds give 81.3\% accept at 6.4\% wrong accept (Table~\ref{tab:clean}), which would meet our 80/10 target. We do not claim the target as met: the rows were removed by a recogniser and not by ear, after we had seen results; T2 had already been used for selection; 696 of the 897 rows come from a corpus td5b was trained on; and the same thresholds accept only 59.0\% on the phone-quality set.
 
 \textbf{Rules changed during the work.}
-The clean-test rule for release was first ``at least 55\% accepted and at most 10\% wrong accepted'' on T1c. It was relaxed to 52 and 12 after a candidate missed it narrowly; the released model (53/9) passes the relaxed rule and fails the first one. % src: REL section 3 listener item 2 ("revised 2026-12-19 ... replaces the stricter T1c >= 55 / <= 10")
-The phone check was replaced after the failure described above.
+The clean-test rule for deployment was first ``at least 55\% accepted and at most 10\% wrong accepted'' on T1c. It was relaxed to 52 and 12 after a candidate missed it narrowly; td5b (53/9) passes the relaxed rule and fails the first one. % src: REL section 3 listener item 2 ("revised 2026-12-19 ... replaces the stricter T1c >= 55 / <= 10")
 On the first version of the replacement set the difference to the old model was $+1.4$ points ($-3.0$ to $+6.7$), not distinguishable from zero. % src: RUNLOG 2026-12-20 GAUNTLET A (round 1 set)
 A critic agent objected to that set; we dropped speakers that had been used to fit thresholds and added phone-processed children's clips, and the difference on the final 442-clip set became $+5.2$ ($+1.9$ to $+8.3$). % src: RUNLOG 2026-12-20 GAUNTLET A
-Another student of the same teacher scores higher than td5b on that set (61.8\%); td5b was released because the rule set in advance was ``best T2 oracle''. % src: RUNLOG 2026-12-20 GAUNTLET A (td5e 61.8; "td5b picked by the pre-set rule")
-Each change had a stated reason, but the test sets and rules were shaped while we looked at results, and the reader should weigh the listener numbers with that in mind.
+Another student of the same teacher scores higher than td5b on that set (61.8\%); td5b was chosen because the rule set in advance was ``best T2 oracle''. % src: RUNLOG 2026-12-20 GAUNTLET A (td5e 61.8; "td5b picked by the pre-set rule")
+Each change had a reason, but tests and rules were shaped while we looked at results.
 
-We also record two leaks that we found and fixed: validation speakers present in voice-converted training data, and augmented copies of validation and test speakers in a new training list, caught before training (1,247 of 2,507 variants were dropped). % src: RUNLOG 2026-12-12 about 08:30; RUNLOG 2026-12-17 10:10
+We also found and fixed two leaks: validation speakers in voice-converted training data, and augmented copies of validation and test speakers in a new training list, caught before training (1,247 of 2,507 variants dropped). % src: RUNLOG 2026-12-12 about 08:30; RUNLOG 2026-12-17 10:10
 
 \section{Other negative results}
 \label{sec:negative}
 
-Besides the cases above (existing TTS, pseudo-labels from a faulty teacher, the vowel detector, soups and fine-tunes, UTMOS and zero-shot CTC scores as judges), the following did not help. Each is one or a few runs, so each is weak evidence.
+Besides the cases above (existing TTS, pseudo-labels from a faulty teacher, the vowel detector, bigger students, soups and fine-tunes, more steps and other seeds, UTMOS and zero-shot CTC scores as judges), the following did not help. Each is weak evidence from a few runs.
 \begin{itemize}[itemsep=0pt]
-\item \textbf{A very small vocoder}: six replacement variants, each stopped at about half its step budget, did no better. % src: RUNLOG 2026-12-12 afternoon speaker r5 (vocoder ladder, stopped at ~6k of 12k steps)
-\item \textbf{Lengthening VCTK cut-outs for speaker training}: voiced sounds lost much of their checker pass rate and re-taught the vowel. % src: RUNLOG 2026-12-16 10:40 (m 139->74/97, ng 123->46); 13:30
-\item \textbf{More steps, other learning rates, other seeds}: for both models the best checkpoint came early and extensions were flat or worse. % src: RUNLOG 2026-12-15 morning "Lesson"; 2026-12-19 12:00
-\item \textbf{Bigger students, a recall-weighted loss and test-time augmentation}: no gain. % src: RUNLOG 2026-12-18 19:45; 2026-12-18 12:45; 2026-12-19 Listener T2 (TTA within 1.5 points)
+\item \textbf{Our own small speaker} (2.06\,M parameters) with a very small vocoder: by ear 29 of 47 sounds were correct and 30 were marked robotic; six replacement vocoder variants, each stopped at about half its step budget, did no better. % src: HF-M "Rounds", speaker/tiny_r2; RUNLOG 2026-12-15 15:00 "Owner ear review of speaker r9b"
+% % src: RUNLOG 2026-12-12 afternoon speaker r5 (vocoder ladder, stopped at ~6k of 12k steps)
+\item \textbf{Lengthening VCTK cut-outs for speaker training}: it re-taught the vowel. % src: RUNLOG 2026-12-16 10:40 (m 139->74/97, ng 123->46); 13:30
+\item \textbf{A pretrained self-supervised teacher}: we planned this as a new experiment and found that the teacher already was one (Section~\ref{sec:listener}), so it was not the missing piece. Equal-weight ensembles of our teachers scored a T2 oracle of 80.4--80.7 against 80.1 for tf5 alone. No new teacher was trained. % src: RUNLOG 2026-12-21 GAUNTLET L (round 0; ensembles tf5+tf6 80.7, tf5+tfc1 80.4)
 \item \textbf{Synthetic negatives from clean studio speech}: the teacher already rejected them. % src: RUNLOG 2026-12-19 17:50
 \end{itemize}
-
-\section{Experiments in progress}
-\label{sec:running}
-
-Two experiments were running when this draft was written. Their results are not in this report.
-
-\todo{\textbf{Human cut-outs as the stored takes.} Replace the 47 synthesised takes with pieces of real VCTK p228 speech, selected with a two-recogniser judge and then checked by ear. This goes against one of the project's own early findings, that a phone cut from joined speech is not a teacher's sound (README, headline finding~5), so the ear check decides it. Report: sounds covered, recogniser vowel count, and a blind listening comparison against the released takes. A first cut-out set was heard by the project's listener on 21 December and judged good; no counts or blind comparison exist yet. Do not fill in numbers until the run log has them.}
-% src: RUNLOG 2026-12-21 10:40 ("yes the cutout voices are good")
-
-\todo{\textbf{A pretrained self-supervised teacher.} Train a small head on frozen features from a large pretrained encoder and compare it with tf5 on T2, the natural added-vowel set and the clean phone-quality set, with speaker bootstrap intervals. Do not fill in until the run log has the numbers.}
 
 \section{Limitations and ethics}
 \label{sec:limits}
 
 \begin{itemize}
-\item \textbf{No human approval.} No phonics teacher has reviewed the released models. Ear judgements come from one adult listener who was not blind. The models cover one British accent and one voice.
-\item \textbf{No real phone test data.} We have no real phone recordings of clean isolated sounds, from adults or children. Phone audio is simulated, and the clean phone-quality set covers 40 of 47 sounds and is thin on stops and nasals. % src: REL section 3 item 2c "40 of 47 sounds are covered"; HF-L weaknesses
-\item \textbf{Children.} The child speech in our tests is phone segments cut from words in a public corpus, with labels from alignment that were not checked by ear. A sound cut from a word is not a sound said alone. Training data also includes a children's screening set with a doubtful licence (Section~\ref{sec:task}). The listener was never tested on children saying isolated sounds. % src: RUNLOG 2026-12-12 15:10 "Labels not ear-checked"; HF-M "never tested on real children saying isolated sounds on real phones"
-\item \textbf{Oracle numbers and selection bias.} The headline listener numbers (68.0, 78.1, 80.1) are oracle numbers: the threshold is selected on T2 itself. T2 was also used to choose the teacher and the released student from more than 20 candidates, so these numbers are biased upward twice, and T2 should now be treated as used. The shipped-threshold results are the ones to rely on: 58.4\% against 53.2\% on the simulated phone-quality set, 53/9 against 57/9 on T1c, and 0\% against 59\% on real added-vowel clips. The last of these is itself a subset of T2 chosen by a recogniser. A threshold cross-fitted by speaker and a fresh test set are still owed. Most runs have one seed. % src: BA "Do first: measurement hygiene"; HF-L table
-\item \textbf{Speaker metric.} The vowel test uses the recogniser that also filtered the training data and selected the takes, and the released checkpoint is the best of about 480 on it.
-\item \textbf{Use.} The listener must not be used alone to tell a child ``wrong''. At shipped thresholds it fails to accept about four in ten clean correct sounds on our phone-quality test and accepts about 15\% of near-miss sounds from children. Any future recording of children needs guardian consent and a safeguarding process; none was done here.
+\item \textbf{No human approval.} No phonics teacher has reviewed any model output or cut-out. Ear judgements come from one adult listener who was not blind. The models cover one British accent and one voice.
+\item \textbf{No real phone test data.} Phone audio is simulated, and the clean phone-quality set covers 40 of 47 sounds and is thin on stops and nasals.  % src: REL section 3 item 2c "40 of 47 sounds are covered"; HF-L weaknesses
+\item \textbf{Children.} The research listener was trained on about 106,000 rows of children's speech from downloaded sets, one of them with a doubtful licence (Section~\ref{sec:task}); we did not obtain consent from anyone and rely on the terms of those sets where they exist. Our tests also contain child speech, used for evaluation only: phone segments cut from words in the CC0 corpus, with alignment labels that were not checked by ear, and child speakers of the vowel recordings. A sound cut from a word is not a sound said alone. The listener was never tested on children saying isolated sounds. % src: RUNLOG 2026-12-12 15:10 "Labels not ear-checked"; HF-M "never tested on real children saying isolated sounds on real phones"
+\item \textbf{Oracle numbers and selection bias.} The headline listener numbers for the research models (68.0, 78.1, 80.1) are oracle numbers: the threshold is selected on T2 itself. T2 was also used to choose the teacher and the student from more than 20 candidates, so these numbers are biased upward twice, and T2 should now be treated as used. The results at fitted thresholds are the ones to rely on: Table~\ref{tab:clean}, and for td5b against X1, 58.4\% against 53.2\% on the simulated phone-quality set, 53/9 against 57/9 on T1c, and 0\% against 59\% on real added-vowel clips. A fresh test set is still owed. Most runs have one seed. % src: BA "Do first: measurement hygiene"; HF-L table
+\item \textbf{Use.} No listener here should be used alone to tell a child ``wrong''. At packaged thresholds td5b fails to accept about four in ten clean correct sounds on our phone-quality test and accepts about 15\% of near-miss sounds from children. 
 \end{itemize}
 
 \section{Lessons and future work}
@@ -429,28 +488,37 @@ Two experiments were running when this draft was written. Their results are not 
 \textbf{Data quality beat hyperparameters.}
 The two real gains came from looking at clips: removing vowel-carrying clips from the speaker's training data, and giving the listener's teacher negatives that match the real error on real phone audio.
 About thirty listener candidates after that gain (about twenty trained, the rest weight averages) did not beat it on every axis, and 92 speaker runs found no better speaker. % src: BA "Short answer" item 4; README (92 runs)
-A stop rule would have saved days: after two or three flat results, change the data.
+
+\textbf{Accuracy came from data we cannot release.}
+A model trained only on data that we may share accepted about 46 points fewer correct clips on the main test, and 14 to 30 fewer on the others. Check the lineage of every training row before the first release, not after it.
 
 \textbf{Machine critics need human ears.}
 Critics were useful for rejection, but takes selected against a critic passed the critic and failed a listener. An ear check has to sit inside the loop.
 
-\textbf{There is no real phone test data.}
-Both models were limited by a simulated test. A small set of consented real phone recordings, labelled blind by two listeners and split by speaker, would be worth more than further training.
-
-Future work follows from this: (1) human audio for the fixed set of sounds in place of synthesis: either new recordings by a person coached to the teacher's rulings, or cut-outs from connected speech, with the caveat from the project README (headline finding~5) that a phone cut from joined speech is not a teacher's sound; % src: README "Headline findings" item 5; BA fix 1 routes A and B
- (2) a pretrained self-supervised teacher; (3) real phone recordings of the 47 sounds from adults and, with consent, children, with a frozen test half; (4) cleaning the test labels by ear \citep{northcutt2021confident}; and (5) retraining on clean-licence data only.
+Future work follows from this.
+(1) Human-checked cut-outs: 313 VCTK cut-outs that could give the clean listener examples for some of its 14 missing sounds were put on a review page. On 22 December the project's listener approved all of them in bulk, without a verdict per clip, and a further clean retrain was started; its results are not in this report, whose data cutoff is 22 December 2026, 10:40. % src: RUNLOG 2026-12-22 REVIEW PAGES built; RUNLOG 2026-12-22 10:40; CARD "Known gaps" item 3
+(2) Adult recordings of all 47 sounds, collected with consent and a clear licence through a recording page that has also been built, as training data and as a frozen real-phone test half. % src: RUNLOG 2026-12-22 10:10 ("adult record47 page"); CARD "Known gaps" item 1
+(3) Test labels cleaned by ear \citep{northcutt2021confident}.
+(4) A teacher's review of the cut-outs.
+Recordings of children would need guardian consent and safeguarding, and are not planned.
 
 \section{Availability and licences}
 \label{sec:licence}
 
-The models are released as research previews under CC BY-NC 4.0: \url{https://huggingface.co/oyekamal/phonics-speaker}, \url{https://huggingface.co/oyekamal/phonics-listener}, and all versions at \url{https://huggingface.co/oyekamal/phonics-models}. % src: HF-S, HF-L, HF-M front matter "license: cc-by-nc-4.0"
-They are non-commercial because the weights saw non-commercial, share-alike, GPL and rights-reserved data (Table~\ref{tab:data}). Whether CC BY-NC 4.0 is a valid licence for weights trained on such data is unresolved and is not legal advice; a model that can be shipped must be retrained on clean-licence data. % src: README licence table, last row
+No model is offered as a release with this report, but the research models were public for a few days, copies may have been downloaded, and inference files of both are still served.
+The speaker, the listener and a history repository of earlier versions were public on Hugging Face as research previews under CC BY-NC 4.0 from 18 and 19 December 2026. % src: RUNLOG 2026-12-18 14:10; RUNLOG 2026-12-19 14:00; HF-S, HF-L, HF-M front matter "license: cc-by-nc-4.0"
+The history repository included a folder of the models that saw the most restricted data. % src: HF-M "The internal/ folder and the *_internal folders hold the models that saw the most restricted data"
+The listener and history repositories were made private on 21 December, after the lineage finding, and the speaker repository on 22 December. % src: RUNLOG 2026-12-21 11:20; RUNLOG 2026-12-22 10:10
+The log gives no reason for the speaker; its training clips include unverified, GPL and rights-reserved sources (Table~\ref{tab:data}), and it has had no lineage audit like the listener's.
+When this draft was built, the project's public browser demo still served the 3\,MB inference file of td5b and the speaker's inference file, so both remained downloadable. % src: checked 2026-12-22 by fetching the demo's listener model file (HTTP 200, md5 04752c60 = the live td5b ONNX of RUNLOG 2026-12-20 GAUNTLET A) and the first bytes of its speaker.onnx (HTTP 206)
+The clean listener is not published; because of L2-ARCTIC it could only be non-commercial. % src: RUNLOG 2026-12-21 17:12; CARD "Decisions on non-commercial sets"
+The human cut-outs derive from VCTK (CC BY 4.0, attribution required) and are planned as a public dataset. % src: RUNLOG 2026-12-22 10:10
 The Piper training code is GPL-3.0. % src: README licence table
 Plans, scripts and the full run log are at \url{https://github.com/Orenda-Project/phonics-model}; the repository has no licence file yet, so the code is all rights reserved until one is added. % src: README licence table, first row
-No dataset audio is in the repositories. % src: README first paragraph
+No dataset audio and no model weights are in that repository. % src: README first paragraph
 
 \paragraph{Use of AI tools.}
-Training runs, scoring and analysis were carried out by LLM coding agents under the author's direction, each claimed result was checked by a separate critic agent against a bar fixed before the run, and this report was drafted with an LLM from the project's run log. The author is responsible for the content. % src: README "Every result below was checked by a separate critic agent against a fixed bar"
+Training runs, scoring and analysis were carried out by LLM coding agents under the author's direction, each claimed result was checked by a separate critic agent, and this report was drafted with an LLM from the run log. The author is responsible for the content. % src: README "Every result below was checked by a separate critic agent against a fixed bar"
 
 \setlength{\bibsep}{0.5pt}\footnotesize
 \bibliographystyle{unsrtnat}

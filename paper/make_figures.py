@@ -28,7 +28,7 @@ T2 = [
     # students of the old teacher (v6)
     ("old", "F", 66.4),          # RUNLOG 2026-12-19 Listener T2
     ("old", "v10a", 66.1),       # RUNLOG 2026-12-19 Listener T2
-    ("old", "X1 (previous release)", 68.0),  # RUNLOG 2026-12-19 Listener T2
+    ("old", "X1 (earlier model)", 68.0),  # RUNLOG 2026-12-19 Listener T2
     ("old", "pd1 (pseudo-labels)", 68.4),    # RUNLOG 2026-12-19 09:40
     ("old", "se4 (hard negatives)", 66.8),   # RUNLOG 2026-12-20 04:05
     ("old", "se5", 66.2),        # RUNLOG 2026-12-20 04:05
@@ -37,7 +37,7 @@ T2 = [
     ("det", "X1 + vowel detector", 78.0),    # RUNLOG 2026-12-19 12:30
     # students of teacher tf5 (real-phone added-vowel negatives)
     ("tf5", "td5a", 77.8),       # RUNLOG 2026-12-19 22:15
-    ("tf5", "td5b (released)", 78.1),        # RUNLOG 2026-12-20 00:30
+    ("tf5", "td5b (research model)", 78.1),        # RUNLOG 2026-12-20 00:30
     ("tf5", "td5c", 76.3),       # RUNLOG 2026-12-20 00:30
     ("tf5", "td5d", 77.7),       # RUNLOG 2026-12-20 06:30
     ("tf5", "td5e", 76.8),       # RUNLOG 2026-12-20 08:00
@@ -117,7 +117,7 @@ SWEEP = {
     "td5b": [(10.8, 51.9), (15.4, 59.0)],
     "td6f": [(10.8, 55.7), (13.6, 59.0), (15.4, 61.5)],
 }
-S2 = {"base": (INK, "o", "X1 and td5b (released)"),
+S2 = {"base": (INK, "o", "X1 and td5b"),
       "td6": (GREEN, "^", "phone/child-aware students (td6)"),
       "soup": (PINK, "D", "weight averages"),
       "ft": (ORANGE, "s", "short fine-tunes of td5b")}
