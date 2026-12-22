@@ -512,7 +512,7 @@ The listener and history repositories were made private on 21 December, after th
 The log gives no reason for the speaker; its training clips include unverified, GPL and rights-reserved sources (Table~\ref{tab:data}), and it has had no lineage audit like the listener's.
 When this draft was built, the project's public browser demo still served the 3\,MB inference file of td5b and the speaker's inference file, so both remained downloadable. % src: checked 2026-12-22 by fetching the demo's listener model file (HTTP 200, md5 04752c60 = the live td5b ONNX of RUNLOG 2026-12-20 GAUNTLET A) and the first bytes of its speaker.onnx (HTTP 206)
 The clean listener is not published; because of L2-ARCTIC it could only be non-commercial. % src: RUNLOG 2026-12-21 17:12; CARD "Decisions on non-commercial sets"
-The human cut-outs derive from VCTK (CC BY 4.0, attribution required) and are planned as a public dataset. % src: RUNLOG 2026-12-22 10:10
+The human cut-outs derive from VCTK (CC BY 4.0, attribution required) and are released as a public dataset at \url{https://huggingface.co/datasets/oyekamal/phonics-sounds} (45 sounds; /r/ and the `or' vowel keep model takes and are not in the set). % src: RUNLOG 2026-12-22 ship (commit 3fd27b5); HF logged-out 45/45 md5 match
 The Piper training code is GPL-3.0. % src: README licence table
 Plans, scripts and the full run log are at \url{https://github.com/Orenda-Project/phonics-model}; the repository has no licence file yet, so the code is all rights reserved until one is added. % src: README licence table, first row
 No dataset audio and no model weights are in that repository. % src: README first paragraph
