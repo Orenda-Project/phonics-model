@@ -1,0 +1,26 @@
+{
+ "3mb": {
+  "onnx_mb": 3.01107,
+  "params": 752353,
+  "ops": [
+   "Concat",
+   "Constant",
+   "Conv",
+   "Gather",
+   "GatherElements",
+   "Gemm",
+   "LogSoftmax",
+   "ReduceMax",
+   "ReduceMean",
+   "Relu",
+   "Sigmoid",
+   "Slice",
+   "Squeeze",
+   "Sub",
+   "Unsqueeze"
+  ],
+  "parity_max_abs_diff": 9.5367431640625e-07,
+  "cpu_ms_model_1thread": 1.3777796427408855,
+  "cpu_ms_features_numpy": 0.2671519915262858
+ }
+}

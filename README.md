@@ -2,6 +2,8 @@
 
 
 > **2026-12-22: human cut-out sounds released.** The 47 sounds in the [Phonics lab](https://orenda-project.github.io/tinkering-rnd/phonics-lab/) now play human recordings: 45 are cut from real VCTK speech (CC BY 4.0, no speech model touched the audio), and `cons-r` and `r-or` stay the older model takes because the blind judge rated their cut-outs worse. The 45 human sounds are a public dataset, [oyekamal/phonics-sounds](https://huggingface.co/datasets/oyekamal/phonics-sounds). Credits per sound (VCTK speaker, recording, word, lengthening): [release/sounds/CREDITS.md](release/sounds/CREDITS.md); machine-readable source of each take: [release/sounds/takes.json](release/sounds/takes.json). The speaker model is now labelled experimental in the lab.
+> **2026-12-23: clean listener released.** r4b (3 MB) is trained only on licence-checked adult data (VCTK, Common Phone, L2-ARCTIC), no child speech: https://huggingface.co/oyekamal/phonics-listener-clean , weights also in [exports/clean_listener_r4b/](exports/clean_listener_r4b/). Licence CC BY-NC 4.0. It is weaker than td5b (36% vs 85% of correct sounds accepted on T2 at about 4.5% wrong accepted; short vowels are the main gap).
+>
 > **2026-12-21: the listener is temporarily private.** We found that the released listener (td5b) and the history repo were trained partly on children's speech and other data we cannot release. `oyekamal/phonics-listener` and `oyekamal/phonics-models` are private until a clean retrain (adult, licence-checked data only) is ready. The speaker is still at https://huggingface.co/oyekamal/phonics-speaker and the demo at https://orenda-project.github.io/tinkering-rnd/phonics-lab/ . Lineage report: research/2026-12-21-td5b-data-lineage.md
 
 > **Research preview. Not for commercial use.** The models trained in this project (speaker and listener, published at https://huggingface.co/oyekamal/phonics-models) were trained partly on non-commercial or unclear-licence data. Nobody has approved their sound by ear, and their scores are machine scores. Do not use them in a commercial product. The code, plans and notes in this repo contain no audio and no model weights.
@@ -28,7 +30,7 @@
 A tiny model that says the pure English phonics sounds ("mmm", not "em") and a tiny listener that checks them. Both run in a browser, offline. The models are on Hugging Face; this repo holds the plans, scripts and logs used to train them. We couldn't find an open model that says or judges isolated phonics sounds.
 
 - **Live demo:** https://orenda-project.github.io/tinkering-rnd/phonics-lab/
-- **Models (Hugging Face):** speaker https://huggingface.co/oyekamal/phonics-speaker ; listener and history repo private until the clean retrain (see note above)
+- **Models (Hugging Face):** speaker https://huggingface.co/oyekamal/phonics-speaker ; clean listener https://huggingface.co/oyekamal/phonics-listener-clean ; the old listener (td5b) and history repo stay private (see note above)
 - **Write-up:** https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/
 
 ## Quickstart

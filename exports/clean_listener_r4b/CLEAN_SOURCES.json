@@ -1,0 +1,334 @@
+{
+ "model": "r4b",
+ "licence": "CC BY-NC 4.0",
+ "allowlist": {
+  "version": "2026-12-22.1",
+  "decided_by": "Kamal, 2026-12-21: 'Retrain clean + hide now'",
+  "release_licence": "CC BY-NC 4.0",
+  "rule": "A public listener may train, calibrate (thresholds) and select checkpoints ONLY on the sources below. Anything else is refused by listener_v9/scripts/allowlist.py. Child speech and ReadingCraft/Taleemabad teacher clips are refused even if a source id is added here by mistake. Sources not on this list may be used for EVALUATION only (never training, never threshold fitting).",
+  "sources": {
+   "vctk": {
+    "name": "CSTR VCTK Corpus 0.92 (phone cut-outs made by this project)",
+    "licence": "CC BY 4.0",
+    "commercial": true,
+    "speakers": "adult (corpus metadata ages 18-38); speaker s5 (no metadata) excluded",
+    "row_src": [
+     "vctk_cut",
+     "vctk_cut_unapproved"
+    ],
+    "path_roots": [
+     "round2/vctk_cuts/wavs_approved/",
+     "round2/vctk_cuts/work/cut3/cand_wavs/"
+    ],
+    "deny_speakers": [
+     "s5"
+    ],
+    "dev_speakers": [
+     "p241",
+     "p258",
+     "p261",
+     "p283",
+     "p288",
+     "p298",
+     "p303",
+     "p314",
+     "p316",
+     "p374"
+    ],
+    "use": "train speakers: isolated-sound positives, pseudo-label positives, pitch-raised adult copies, added-vowel / letter-name / artefact negatives. dev speakers: threshold fitting and model selection only. Includes the 313 human-approved (bulk, Kamal 2026-12-22) cut-outs."
+   },
+   "common_phone": {
+    "name": "Common Phone (phone-aligned subset of Mozilla Common Voice), English part",
+    "licence": "CC0-1.0",
+    "commercial": true,
+    "speakers": "adult age brackets twenties to eighties; every row with age bracket 'teens' is excluded",
+    "pack": "round2/listener_v4/work/cp",
+    "pack_src": "cp",
+    "row_rule": {
+     "grp": [
+      "adult"
+     ],
+     "age_allowed": [
+      "twenties",
+      "thirties",
+      "fourties",
+      "fifties",
+      "sixties",
+      "seventies",
+      "eighties",
+      "nineties"
+     ]
+    },
+    "use": "stage-1 phone cuts and replay (train split only)"
+   },
+   "l2_arctic": {
+    "name": "L2-ARCTIC v5 (non-native adult English, 24 speakers; 15 used for training)",
+    "licence": "CC BY-NC 4.0",
+    "commercial": false,
+    "speakers": "adult",
+    "pack": "round2/listener_v7/work/l2arctic",
+    "pack_src": "l2arctic",
+    "row_rule": {
+     "grp": [
+      "adult"
+     ]
+    },
+    "use": "stage-1 phone cuts and replay (train split only). NON-COMMERCIAL: accepted only because the model is released CC BY-NC 4.0."
+   },
+   "synthetic_dsp": {
+    "name": "Project-generated signal processing (noise, reverb, band-limit, mu-law codec, clipping, hum); no external audio",
+    "licence": "project-made",
+    "commercial": true,
+    "speakers": "none",
+    "use": "augmentation of the sources above"
+   }
+  },
+  "pretrained_models": {
+   "facebook/wav2vec2-xlsr-53-espeak-cv-ft": {
+    "licence": "Apache-2.0",
+    "use": "teacher encoder initialisation only (the 3 MB student starts from random weights)",
+    "note": "upstream self-supervised + Common Voice phoneme fine-tune by its authors; its pretraining data is not re-audited here"
+   },
+   "facebook/wav2vec2-lv-60-espeak-cv-ft": {
+    "licence": "Apache-2.0",
+    "use": "time-aligned the VCTK sentences (decides where each cut-out starts and ends); no weights reused",
+    "note": "added to this list 2026-12-22 (was disclosed in the card only)"
+   }
+  },
+  "decisions": {
+   "l2_arctic": "INCLUDED as non-commercial (CC BY-NC 4.0 matches the release licence).",
+   "hindi_letter_names": "EXCLUDED. CC BY-NC-SA: the ShareAlike term does not fit a CC BY-NC 4.0 release, and it is only 78 clips.",
+   "speechocean762": "EXCLUDED entirely (adult part too). OpenSLR says CC BY 4.0, the HF card says Apache-2.0 (unsettled), and the corpus calls speakers of 16+ 'adult'.",
+   "common_phone_teens": "EXCLUDED (29,957 train rows). 'No child speech of any kind'; the teens bracket can hold minors."
+  },
+  "denied": {
+   "early_literacy": "child speech; Kaggle re-upload of doubtful licence",
+   "nnces": "child speech (CC0, but children)",
+   "so762": "child speech + licence conflict (see decisions)",
+   "hillenbrand": "licence not found; includes children",
+   "chaski": "licence unclear (evaluation only)",
+   "web_r2_r3_github_phonics": "web-collected GitHub / Oxford Owl phonics audio, licences not audited",
+   "web_polyu_and_aug": "web audio, not audited",
+   "readingcraft": "all rights reserved",
+   "human_teacher": "Taleemabad teacher recordings, not cleared",
+   "phoneme_sound_collection": "GPL-3.0, origin unknown",
+   "harvest_r2": "YouTube harvest (standard licence / unaudited CC BY)",
+   "vc_aug_and_voices": "voice conversions of teacher / web / TTS clips",
+   "neg6_piper_jugnu_web": "Piper TTS negatives (voice licence not recorded), Jugnu app clips, web letter names",
+   "hindi_letter_names": "CC BY-NC-SA (see decisions)"
+  },
+  "human_approved_cutouts": {
+   "what": "the 313 VCTK cut-outs with basis 'v6_top1_agree' in round2/vctk_cuts/manifest_approved.jsonl (10 hard sound classes)",
+   "approval": "human-approved (bulk, Kamal 2026-12-22)",
+   "count": 313,
+   "evidence": "Kamal listened on the review page phonics-review-pages/cutout313_review/ and said 'i think all is good' (relayed by the coordinator; RUNLOG 2026-12-22, commit 74e5a79). A BULK approval of the set, not a verdict per clip.",
+   "history": "These cut-outs were first chosen with the help of the old v6 teacher (top-1 agreed with the label). Rounds 3 (cls, cls2) left them out for that reason. From round 4 they are approved positives again because a person approved the set by ear."
+  }
+ },
+ "allowlist_md5": "9d6699c39b2ae9882610dfb073780ad8",
+ "chain": [
+  {
+   "run": "r4b",
+   "kind": "student",
+   "sources": {
+    "vctk": 25113,
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": {
+    "ISO": 0.14,
+    "DYN": 0.06,
+    "REP": 0.22,
+    "PL": 0.1,
+    "PITCH": 0.05,
+    "MUH": 0.09,
+    "AVN": 0.05,
+    "AVC": 0.13,
+    "LN": 0.05,
+    "PHP": 0.11,
+    "HOLD": 0.0,
+    "v6_gated_cutouts_used": false,
+    "cutouts_313": "human-approved (bulk, Kamal 2026-12-22)"
+   },
+   "pretrained": null,
+   "weights_sha256": {
+    "3mb.pt": "b7466e19fbbae14a4658bfa8fde0843bd5f41fabc2e2283a00d02dd1d55b92a8"
+   }
+  },
+  {
+   "run": "tfr4",
+   "kind": "teacher",
+   "sources": {
+    "vctk": 25113,
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": {
+    "ISO": 0.14,
+    "DYN": 0.06,
+    "REP": 0.22,
+    "PL": 0.1,
+    "PITCH": 0.05,
+    "MUH": 0.09,
+    "AVN": 0.05,
+    "AVC": 0.13,
+    "LN": 0.05,
+    "PHP": 0.11,
+    "HOLD": 0.0,
+    "v6_gated_cutouts_used": false,
+    "cutouts_313": "human-approved (bulk, Kamal 2026-12-22)"
+   },
+   "pretrained": null,
+   "weights_sha256": {
+    "final.pt": "7704ee095e58b1c62e62b25debceb67173fcb295622ad68b955188e5815c6769",
+    "verifier.pt": "f5e22010f0892a5acdd936b9a4c6bb34de6a76014a7d47727fde8606153450d1",
+    "teacher_tfr4.pt": "0436b2c315bcb0eb394aa7b9904909642d552765a77ccb81852d86c247b7c5d1"
+   }
+  },
+  {
+   "run": "c5r4",
+   "kind": "teacher",
+   "sources": {
+    "vctk": 25113,
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": {
+    "ISO": 0.14,
+    "DYN": 0.06,
+    "REP": 0.22,
+    "PL": 0.1,
+    "PITCH": 0.05,
+    "MUH": 0.09,
+    "AVN": 0.05,
+    "AVC": 0.13,
+    "LN": 0.05,
+    "PHP": 0.11,
+    "HOLD": 0.0,
+    "v6_gated_cutouts_used": false,
+    "cutouts_313": "human-approved (bulk, Kamal 2026-12-22)"
+   },
+   "pretrained": null,
+   "weights_sha256": {
+    "final.pt": "a70d69c1325140de816cc68e850ea5806d0fffde06bda67fbe15f19a553b27b2"
+   }
+  },
+  {
+   "run": "s1r4",
+   "kind": "stage1",
+   "sources": {
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": null,
+   "pretrained": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+   "weights_sha256": {
+    "final.pt": "76168784fec3e3c973f7257ab4e2d4c142409b79d94d5e969af76d6ce099dc1a"
+   }
+  },
+  {
+   "run": "r4a",
+   "kind": "student",
+   "sources": {
+    "vctk": 25113,
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": {
+    "ISO": 0.14,
+    "DYN": 0.06,
+    "REP": 0.22,
+    "PL": 0.1,
+    "PITCH": 0.05,
+    "MUH": 0.09,
+    "AVN": 0.05,
+    "AVC": 0.13,
+    "LN": 0.05,
+    "PHP": 0.11,
+    "HOLD": 0.0,
+    "v6_gated_cutouts_used": false,
+    "cutouts_313": "human-approved (bulk, Kamal 2026-12-22)"
+   },
+   "pretrained": null,
+   "weights_sha256": {
+    "3mb.pt": "06192a4c7a5f9a477ef3ceddea3e0f354ef31fa7fd0b41ea8250c034c583f808"
+   }
+  },
+  {
+   "run": "tfr4",
+   "kind": "teacher",
+   "sources": {
+    "vctk": 25113,
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": {
+    "ISO": 0.14,
+    "DYN": 0.06,
+    "REP": 0.22,
+    "PL": 0.1,
+    "PITCH": 0.05,
+    "MUH": 0.09,
+    "AVN": 0.05,
+    "AVC": 0.13,
+    "LN": 0.05,
+    "PHP": 0.11,
+    "HOLD": 0.0,
+    "v6_gated_cutouts_used": false,
+    "cutouts_313": "human-approved (bulk, Kamal 2026-12-22)"
+   },
+   "pretrained": null,
+   "weights_sha256": {
+    "final.pt": "7704ee095e58b1c62e62b25debceb67173fcb295622ad68b955188e5815c6769",
+    "verifier.pt": "f5e22010f0892a5acdd936b9a4c6bb34de6a76014a7d47727fde8606153450d1",
+    "teacher_tfr4.pt": "0436b2c315bcb0eb394aa7b9904909642d552765a77ccb81852d86c247b7c5d1"
+   }
+  },
+  {
+   "run": "c5r4",
+   "kind": "teacher",
+   "sources": {
+    "vctk": 25113,
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": {
+    "ISO": 0.14,
+    "DYN": 0.06,
+    "REP": 0.22,
+    "PL": 0.1,
+    "PITCH": 0.05,
+    "MUH": 0.09,
+    "AVN": 0.05,
+    "AVC": 0.13,
+    "LN": 0.05,
+    "PHP": 0.11,
+    "HOLD": 0.0,
+    "v6_gated_cutouts_used": false,
+    "cutouts_313": "human-approved (bulk, Kamal 2026-12-22)"
+   },
+   "pretrained": null,
+   "weights_sha256": {
+    "final.pt": "a70d69c1325140de816cc68e850ea5806d0fffde06bda67fbe15f19a553b27b2"
+   }
+  },
+  {
+   "run": "s1r4",
+   "kind": "stage1",
+   "sources": {
+    "common_phone": 138472,
+    "l2_arctic": 17506
+   },
+   "mix": null,
+   "pretrained": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+   "weights_sha256": {
+    "final.pt": "76168784fec3e3c973f7257ab4e2d4c142409b79d94d5e969af76d6ce099dc1a"
+   }
+  }
+ ],
+ "md5": {
+  "listener_v7_tiny_3mb.onnx": "7f1067fa487e9ab16d0bc3029a5c5b94",
+  "thresholds.json": "237deb9e65896bfb14f215ddd4aaed8d",
+  "sids.json": "b90d87a4614f36c1649ab54e02080f50"
+ }
+}
