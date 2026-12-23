@@ -8,7 +8,8 @@ Writes clean/ANALYSIS_CLEAN.json and listener_v7/preds/calib_NAME_cd_3mb.json (s
 import os, sys, json, pickle, hashlib, collections, numpy as np
 R = os.path.expanduser("~/kamal/phonics-model/round2"); V9 = R + "/listener_v9"; V7 = R + "/listener_v7"; T = V9 + "/t2"; C = V9 + "/clean"
 SIDS = json.load(open(V7 + "/export/sids.json")); NEGT = ["NEAR", "RAND", "AV", "ART", "LN"]; NEGT2 = NEGT + ["SCHWA"]
-M2 = pickle.load(open(T + "/meta_cache.pkl", "rb"))["t2"]; MD = pickle.load(open(C + "/cdev_meta.pkl", "rb"))
+POOL = os.environ.get("CDEV", "cdev")   # cdev = current dev pool (round 4: with the 313 human-approved cut-outs); cdevv2 = the pool cls2 was calibrated on
+M2 = pickle.load(open(T + "/meta_cache.pkl", "rb"))["t2"]; MD = pickle.load(open(C + ("/cdev_meta.pkl" if POOL == "cdev" else "/cdev_meta_v2.pkl"), "rb"))
 assert set(MD["src"]) == {"vctk_dev"} and not (set(MD["spk"]) & set(M2["spk"])), "dev pool must be allow-listed VCTK dev speakers, disjoint from T2"
 TY2, ST2, ASK2, SP2 = M2["type"], M2["stratum"], M2["ask"].astype(int), M2["spk"]; N2 = len(TY2)
 G = np.array([""] * N2, dtype=object)
@@ -82,19 +83,21 @@ for arg in sys.argv[1:]:
     name, mode = (arg.split("=") + ["cdev"])[:2]; sc = np.load(f"{T}/preds/{name}__t2.npz")["pc"][:, 0].astype(float); res = {}
     if mode == "ship": sh = json.load(open(f"{V7}/preds/calib_{name}_3mb.json"))["shipped_thresholds"]; tag = name + " [own packaged thresholds]"
     else:
-        dev = Dev(np.load(f"{T}/preds/{name}__cdev.npz")["pc"][:, 0]); sh = dev.ship(); tag = name + " [thresholds from clean dev]"
-        json.dump({"name": name, "shipped_thresholds": sh, "detector_dev_acc": dev.det_acc}, open(f"{V7}/preds/calib_{name}_cd_3mb.json", "w"), indent=1)
+        dev = Dev(np.load(f"{T}/preds/{name}__{POOL}.npz")["pc"][:, 0]); sh = dev.ship(); tag = name + " [thresholds from clean dev]"
+        json.dump({"name": name, "shipped_thresholds": sh, "detector_dev_acc": dev.det_acc}, open(f"{V7}/preds/calib_{name}_{'cd' if POOL == 'cdev' else POOL}_3mb.json", "w"), indent=1)
         res["dev"] = {"nominal_x": sh["x"]["0.1"]["nominal_x"], "cv_wa_acc_at_nominal": sh["cv"]["0.1"][str(sh["x"]["0.1"]["nominal_x"])], "detector_acc": dev.det_acc}
     for tg in ("0.1", "0.05"):
         ok = apply(sh, sc, tg); m = metrics(ok); m["acc_all_ci"] = boot(ok, POS); m["acc_897_ci"] = boot(ok, POS897); m["real_muh_accept"] = float(ok[MUH].mean()); m["real_muh_ci"] = boot(ok, MUH); m["natural_clean_accept"] = float(ok[NATC].mean())
         m["acc_855_noVC"] = float(ok[POS897 & NOVC].mean()); m["acc_855_noVC_ci"] = boot(ok, POS897 & NOVC); m["wa_noVC"] = metrics(ok, NOVC)["wa"]; m["acc_t1c_real_isolated"] = float(ok[POS & (ST2 == "t1c")].mean()); m["wa_t1c"] = metrics(ok, ST2 == "t1c")["wa"]
+        m["per_sound_897"] = {SIDS[k]: [int(ok[POS897 & (ASK2 == k)].sum()), int((POS897 & (ASK2 == k)).sum())] for k in range(47) if (POS897 & (ASK2 == k)).any()}
         m["consonant_pos_897"] = float(ok[POS897 & np.array([SIDS[a].startswith(("stop", "cons", "digraph", "extra")) for a in ASK2])].mean()); m["subsets"] = {k: metrics(ok, v) for k, v in SUB.items()}; res["x" + tg] = m
-    res["oracle_acc_all_at_T2_wa10"] = oracle(sc, POS); res["oracle_acc_897_at_T2_wa10"] = oracle(sc, POS897); OUT[name + ("|ship" if mode == "ship" else "|cdev")] = res
+    res["oracle_acc_all_at_T2_wa10"] = oracle(sc, POS); res["oracle_acc_897_at_T2_wa10"] = oracle(sc, POS897); OUT[name + ("|ship" if mode == "ship" else "|" + POOL)] = res
     m = res["x0.1"]; print(f"\n== {tag}" + (f" | dev nominal x {res['dev']['nominal_x']} (dev CV wrong-accept, accept: {res['dev']['cv_wa_acc_at_nominal']}), detector {res['dev']['detector_acc']:.2f}" if "dev" in res else ""))
     print(f"  T2 accept all 1037: {f(m['acc_all'])} [{f(m['acc_all_ci'][0])}-{f(m['acc_all_ci'][1])}] | on 897 (no real-muh): {f(m['acc_897'])} [{f(m['acc_897_ci'][0])}-{f(m['acc_897_ci'][1])}] | consonants (897 part) {f(m['consonant_pos_897'])}")
     print(f"  without the voice-converted chk_vc stratum: accept on 855: {f(m['acc_855_noVC'])} [{f(m['acc_855_noVC_ci'][0])}-{f(m['acc_855_noVC_ci'][1])}] wrong accept {f(m['wa_noVC'])} | T1c real isolated clips (2 speakers, n=152): accept {f(m['acc_t1c_real_isolated'])} wrong accept {f(m['wa_t1c'])}")
     print(f"  wrong accept macro {f(m['wa'])} | " + " ".join(f"{t}:{f(v)}" for t, v in m["wa_by_type"].items()))
     print(f"  real-muh accept (140 Chaski clips, lower is better): {f(m['real_muh_accept'])} [{f(m['real_muh_ci'][0])}-{f(m['real_muh_ci'][1])}] | natural clean accept (n=30): {f(m['natural_clean_accept'])}")
     print(f"  ORACLE (threshold picked on T2, upper bound): all {f(res['oracle_acc_all_at_T2_wa10'])} | 897: {f(res['oracle_acc_897_at_T2_wa10'])}")
+    print("  per sound (T2, 897): " + " ".join(f"{k}:{v[0]}/{v[1]}" for k, v in m["per_sound_897"].items() if k in ("short-i", "short-u", "short-a", "short-e", "short-o", "digraph-th-quiet", "schwa", "aw-au", "long-oo")))
     print("  subsets: " + " | ".join(f"{k} acc {f(v['acc_all'])} wa {f(v['wa'])}" for k, v in m["subsets"].items()))
 json.dump(OUT, open(OUTF, "w"), indent=1)

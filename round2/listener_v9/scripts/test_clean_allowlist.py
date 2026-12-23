@@ -57,7 +57,12 @@ assert len(tr) > 20000 and len(dv) > 500
 assert all(AL.check(r) == "vctk" for r in tr + dv) and not ({AL.vspk(r["spk"]) for r in tr} & AL.DEV) and {AL.vspk(r["spk"]) for r in dv} <= AL.DEV
 # 4b. no cut-out chosen by the old v6 teacher is an approved positive (train or dev); they are ordinary pseudo-label candidates
 gated = DC.model_gated(); assert 200 < len(gated) < 2000, len(gated)
-assert not ({os.path.basename(r["path"]) for r in DC.approved("train") + DC.approved("dev")} & gated)
+appr_files = {os.path.basename(r["path"]) for r in DC.approved("train") + DC.approved("dev")}
+if AL.A.get("human_approved_cutouts", {}).get("approval"):   # round 4: in only because the allow-list records a human approval of exactly this set (count must match)
+    assert AL.A["human_approved_cutouts"]["count"] == len(gated) == 313 and "human-approved (bulk, Kamal 2026-12-22)" == AL.A["human_approved_cutouts"]["approval"] and not DC.excluded_cutouts()
+    assert len(appr_files & gated) > 250 and DC.cutouts_313_status().startswith("human-approved")
+    os.environ["CLEAN_DROP_313"] = "1"; assert DC.excluded_cutouts() == gated; del os.environ["CLEAN_DROP_313"]
+else: assert not (appr_files & gated)
 # 4c. fail-closed defaults: the trainers default to --list clean; a manifest is tied to its weights
 for f in ("train_teacher11.py", "train_tiny11.py"): assert 'add_argument("--list", default="clean")' in open(os.path.join(HERE, f)).read(), f
 import tempfile, shutil

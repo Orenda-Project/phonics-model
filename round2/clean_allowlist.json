@@ -1,40 +1,96 @@
 {
- "version": "2026-12-21.1",
+ "version": "2026-12-22.1",
  "decided_by": "Kamal, 2026-12-21: 'Retrain clean + hide now'",
  "release_licence": "CC BY-NC 4.0",
  "rule": "A public listener may train, calibrate (thresholds) and select checkpoints ONLY on the sources below. Anything else is refused by listener_v9/scripts/allowlist.py. Child speech and ReadingCraft/Taleemabad teacher clips are refused even if a source id is added here by mistake. Sources not on this list may be used for EVALUATION only (never training, never threshold fitting).",
  "sources": {
   "vctk": {
    "name": "CSTR VCTK Corpus 0.92 (phone cut-outs made by this project)",
-   "licence": "CC BY 4.0", "commercial": true, "speakers": "adult (corpus metadata ages 18-38); speaker s5 (no metadata) excluded",
-   "row_src": ["vctk_cut", "vctk_cut_unapproved"],
-   "path_roots": ["round2/vctk_cuts/wavs_approved/", "round2/vctk_cuts/work/cut3/cand_wavs/"],
-   "deny_speakers": ["s5"],
-   "dev_speakers": ["p241", "p258", "p261", "p283", "p288", "p298", "p303", "p314", "p316", "p374"],
-   "use": "train speakers: isolated-sound positives, pseudo-label positives, pitch-raised adult copies, added-vowel / letter-name / artefact negatives. dev speakers: threshold fitting and model selection only."
+   "licence": "CC BY 4.0",
+   "commercial": true,
+   "speakers": "adult (corpus metadata ages 18-38); speaker s5 (no metadata) excluded",
+   "row_src": [
+    "vctk_cut",
+    "vctk_cut_unapproved"
+   ],
+   "path_roots": [
+    "round2/vctk_cuts/wavs_approved/",
+    "round2/vctk_cuts/work/cut3/cand_wavs/"
+   ],
+   "deny_speakers": [
+    "s5"
+   ],
+   "dev_speakers": [
+    "p241",
+    "p258",
+    "p261",
+    "p283",
+    "p288",
+    "p298",
+    "p303",
+    "p314",
+    "p316",
+    "p374"
+   ],
+   "use": "train speakers: isolated-sound positives, pseudo-label positives, pitch-raised adult copies, added-vowel / letter-name / artefact negatives. dev speakers: threshold fitting and model selection only. Includes the 313 human-approved (bulk, Kamal 2026-12-22) cut-outs."
   },
   "common_phone": {
    "name": "Common Phone (phone-aligned subset of Mozilla Common Voice), English part",
-   "licence": "CC0-1.0", "commercial": true, "speakers": "adult age brackets twenties to eighties; every row with age bracket 'teens' is excluded",
-   "pack": "round2/listener_v4/work/cp", "pack_src": "cp",
-   "row_rule": {"grp": ["adult"], "age_allowed": ["twenties", "thirties", "fourties", "fifties", "sixties", "seventies", "eighties", "nineties"]},
+   "licence": "CC0-1.0",
+   "commercial": true,
+   "speakers": "adult age brackets twenties to eighties; every row with age bracket 'teens' is excluded",
+   "pack": "round2/listener_v4/work/cp",
+   "pack_src": "cp",
+   "row_rule": {
+    "grp": [
+     "adult"
+    ],
+    "age_allowed": [
+     "twenties",
+     "thirties",
+     "fourties",
+     "fifties",
+     "sixties",
+     "seventies",
+     "eighties",
+     "nineties"
+    ]
+   },
    "use": "stage-1 phone cuts and replay (train split only)"
   },
   "l2_arctic": {
    "name": "L2-ARCTIC v5 (non-native adult English, 24 speakers; 15 used for training)",
-   "licence": "CC BY-NC 4.0", "commercial": false, "speakers": "adult",
-   "pack": "round2/listener_v7/work/l2arctic", "pack_src": "l2arctic",
-   "row_rule": {"grp": ["adult"]},
+   "licence": "CC BY-NC 4.0",
+   "commercial": false,
+   "speakers": "adult",
+   "pack": "round2/listener_v7/work/l2arctic",
+   "pack_src": "l2arctic",
+   "row_rule": {
+    "grp": [
+     "adult"
+    ]
+   },
    "use": "stage-1 phone cuts and replay (train split only). NON-COMMERCIAL: accepted only because the model is released CC BY-NC 4.0."
   },
   "synthetic_dsp": {
    "name": "Project-generated signal processing (noise, reverb, band-limit, mu-law codec, clipping, hum); no external audio",
-   "licence": "project-made", "commercial": true, "speakers": "none",
+   "licence": "project-made",
+   "commercial": true,
+   "speakers": "none",
    "use": "augmentation of the sources above"
   }
  },
  "pretrained_models": {
-  "facebook/wav2vec2-xlsr-53-espeak-cv-ft": {"licence": "Apache-2.0", "use": "teacher encoder initialisation only (the 3 MB student starts from random weights)", "note": "upstream self-supervised + Common Voice phoneme fine-tune by its authors; its pretraining data is not re-audited here"}
+  "facebook/wav2vec2-xlsr-53-espeak-cv-ft": {
+   "licence": "Apache-2.0",
+   "use": "teacher encoder initialisation only (the 3 MB student starts from random weights)",
+   "note": "upstream self-supervised + Common Voice phoneme fine-tune by its authors; its pretraining data is not re-audited here"
+  },
+  "facebook/wav2vec2-lv-60-espeak-cv-ft": {
+   "licence": "Apache-2.0",
+   "use": "time-aligned the VCTK sentences (decides where each cut-out starts and ends); no weights reused",
+   "note": "added to this list 2026-12-22 (was disclosed in the card only)"
+  }
  },
  "decisions": {
   "l2_arctic": "INCLUDED as non-commercial (CC BY-NC 4.0 matches the release licence).",
@@ -57,5 +113,12 @@
   "vc_aug_and_voices": "voice conversions of teacher / web / TTS clips",
   "neg6_piper_jugnu_web": "Piper TTS negatives (voice licence not recorded), Jugnu app clips, web letter names",
   "hindi_letter_names": "CC BY-NC-SA (see decisions)"
+ },
+ "human_approved_cutouts": {
+  "what": "the 313 VCTK cut-outs with basis 'v6_top1_agree' in round2/vctk_cuts/manifest_approved.jsonl (10 hard sound classes)",
+  "approval": "human-approved (bulk, Kamal 2026-12-22)",
+  "count": 313,
+  "evidence": "Kamal listened on the review page phonics-review-pages/cutout313_review/ and said 'i think all is good' (relayed by the coordinator; RUNLOG 2026-12-22, commit 74e5a79). A BULK approval of the set, not a verdict per clip.",
+  "history": "These cut-outs were first chosen with the help of the old v6 teacher (top-1 agreed with the label). Rounds 3 (cls, cls2) left them out for that reason. From round 4 they are approved positives again because a person approved the set by ear."
  }
 }

@@ -31,14 +31,21 @@ def model_gated():
     """file names of approved cut-outs that were kept only because the OLD (dirty) v6 teacher's top-1 agreed with the label (basis v6_top1_agree, 10 hard classes). Critic objection 1 (12-21): a dirty model must not choose clean clips.
     They are NOT used as approved positives; they go back into the pseudo-label pool like every other machine-passed cut (the CLEAN teacher decides)."""
     return {json.loads(l)["file"] for l in open(os.path.join(R2, "vctk_cuts", "manifest_approved.jsonl")) if json.loads(l).get("basis") != "ear_confirmed_class" and json.loads(l).get("basis") != "unmarked_class"}
+HUMAN_OK = AL.A.get("human_approved_cutouts", {})   # round 4 (12-22): Kamal approved the 313 as a set by ear -> they are approved positives again, recorded as a BULK human approval
+def excluded_cutouts():
+    """model-gated cut-outs that may NOT be approved positives: all of them, unless the allow-list records a human approval of exactly that set."""
+    g = model_gated()
+    if HUMAN_OK.get("approval") and HUMAN_OK.get("count") == len(g) and os.environ.get("CLEAN_DROP_313") != "1": return set()
+    return g
+def cutouts_313_status(): return HUMAN_OK["approval"] if not excluded_cutouts() and HUMAN_OK.get("approval") else "left out (chosen by the old v6 teacher, no human approval)"
 def approved(split, log=print):
     """approved VCTK cut-outs (v9_pos rows with src vctk_cut) of the wanted speaker split, WITHOUT the model-gated ones. Every row is checked against the allow-list."""
-    gated = model_gated() if os.environ.get("CLEAN_KEEP_V6_GATED") != "1" else set()   # CLEAN_KEEP_V6_GATED=1 only reproduces rounds 1-2 (cl1 / cl2); never for a release
+    gated = excluded_cutouts() if os.environ.get("CLEAN_KEEP_V6_GATED") != "1" else set()   # CLEAN_KEEP_V6_GATED=1 only reproduces rounds 1-2 (cl1 / cl2); never for a release
     rows = [json.loads(l) for l in open(os.path.join(V9, "work", "v9_pos.jsonl"))]; rows = [r for r in rows if r["src"] == "vctk_cut" and AL.vspk(r["spk"]) not in AL.DENY_SPK and AL.split_of(r["spk"]) == split and r["sid"] in S2I and os.path.basename(r["path"]) not in gated]
     return AL.guard_split(rows, split, "ds_clean.approved")
 def cuts(split, log=print):
     """machine-passed VCTK cuts that were never approved (as ds11.unused_cuts), wanted speaker split only."""
-    appr = set(); gated = model_gated() if os.environ.get("CLEAN_KEEP_V6_GATED") != "1" else set()
+    appr = set(); gated = excluded_cutouts() if os.environ.get("CLEAN_KEEP_V6_GATED") != "1" else set()
     for l in open(os.path.join(R2, "vctk_cuts", "manifest_approved.jsonl")):
         m = json.loads(l)
         if m["file"] not in gated: appr.add((m["utterance"].replace(".wav", ""), round(float(m["start"]), 3), m["sound"]))   # a model-gated cut is an ordinary candidate again
@@ -143,5 +150,5 @@ def build(data="", mix_s="", log=print, extra_packs=(), lst="clean", newmix=0.15
     mix = [float(m) for m in (os.environ.get("CLEANMIX") or MIX_DEFAULT).split(",")]; assert len(mix) == len(parts)
     counts = collections.Counter(AL.check(r) for r in everything); counts.update(collections.Counter(pk[i[0]].clean_source for i in parts[2].items))
     spk = {AL.vspk(r["spk"]) for r in everything}; assert not (spk & AL.DEV), "dev speaker in training"
-    log("CLEAN mixture", dict(zip(NAMES, mix)), "HOLD", HOLD, "| rows by source", dict(counts), "| VCTK train speakers", len(spk), "| sizes", {n: len(p) for n, p in zip(NAMES, parts)}, "| allow-list", AL.A["version"], AL.ALLOW_MD5)
-    keep = [i for i, m in enumerate(mix) if m > 0]; mx = Mixed([parts[i] for i in keep], [mix[i] for i in keep]); mx.clean_counts = dict(counts); mx.clean_mix = dict(zip(NAMES, mix), HOLD=HOLD, v6_gated_cutouts_used=os.environ.get("CLEAN_KEEP_V6_GATED") == "1"); mx.clean_speakers = len(spk); return mx
+    log("CLEAN mixture", dict(zip(NAMES, mix)), "HOLD", HOLD, "| rows by source", dict(counts), "| VCTK train speakers", len(spk), "| sizes", {n: len(p) for n, p in zip(NAMES, parts)}, "| 313 cut-outs:", cutouts_313_status(), "| allow-list", AL.A["version"], AL.ALLOW_MD5)
+    keep = [i for i, m in enumerate(mix) if m > 0]; mx = Mixed([parts[i] for i in keep], [mix[i] for i in keep]); mx.clean_counts = dict(counts); mx.clean_mix = dict(zip(NAMES, mix), HOLD=HOLD, v6_gated_cutouts_used=os.environ.get("CLEAN_KEEP_V6_GATED") == "1", cutouts_313=cutouts_313_status()); mx.clean_speakers = len(spk); return mx
